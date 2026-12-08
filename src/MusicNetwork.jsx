@@ -18,6 +18,7 @@ import Header from "./components/Header.jsx";
 import Legend from "./components/Legend.jsx";
 import DetailPanel from "./components/DetailPanel.jsx";
 import { MapHints, Credits, HoverCard } from "./components/Overlays.jsx";
+import { TapModeSwitch, FanPicker, Loupe, LOUPE_SIZE, TAP_MODES } from "./components/TouchPick.jsx";
 
 /* ----------------------------------------------------------------
    New Release Atlas v2 — force-directed map by inferred GENRE
@@ -58,6 +59,19 @@ const MOBILE_MAP_MARGINS = { l: 10, r: 10, t: 112, b: 72 };
 const HOVER_LINKS_DELAY = 450; // ms
 // quota di brani con un video YouTube oltre la quale YouTube è la sorgente di default
 const YOUTUBE_DEFAULT_MIN = 0.8;
+// Touch picking (see components/TouchPick.jsx). A tap counts the tracks whose
+// disc lies within TOUCH_SLOP screen px of the fingertip; COMFORT_GAP is the
+// on-screen distance between neighbouring tracks above which a fingertip can
+// tell them apart, so a tap may pick directly.
+const TOUCH_SLOP = 20;   // px
+const COMFORT_GAP = 30;  // px
+const initialTapMode = () => {
+  try {
+    const q = new URLSearchParams(window.location.search).get("tap");
+    if (TAP_MODES.some((m) => m.id === q)) return q;
+  } catch { /* no URL */ }
+  return "zoom";
+};
 
 function MusicNetworkInner() {
   const canvasRef = useRef(null);
@@ -74,6 +88,16 @@ function MusicNetworkInner() {
   const userMovedRef = useRef(false);
   const [selected, setSelected] = useState(null);
   const [hovered, setHovered] = useState(null);
+  // touch picking prototype: which of the three strategies is active
+  const [tapMode, setTapMode] = useState(initialTapMode);
+  const tapModeRef = useRef(tapMode);
+  tapModeRef.current = tapMode;
+  const [fan, setFan] = useState(null);       // B: open fan, or null
+  const pickRef = useRef(null);               // touch tap handler (set below)
+  const suppressClickRef = useRef(0);         // C: ignore the click a loupe release emits
+  const loupeBoxRef = useRef(null);
+  const loupeCanvasRef = useRef(null);
+  const loupeLabelRef = useRef(null);
   // id of the hovered track once the pointer has rested on it (full highlight)
   const [hoverLinks, setHoverLinks] = useState(null);
   useEffect(() => {
@@ -92,6 +116,8 @@ function MusicNetworkInner() {
 
   // Phone-sized viewport: switch to a single-column, touch-first layout.
   const isMobile = dims.w > 0 && dims.w <= 640;
+  const isMobileRef = useRef(isMobile);
+  isMobileRef.current = isMobile;
   const showLegend = !isMobile || legendOpen;
   const dimsRef = useRef(dims);
   dimsRef.current = dims;
@@ -296,7 +322,9 @@ function MusicNetworkInner() {
     // synthetic hover of a tap would restyle the map before every click.
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     let hoverNode = null;
+    let lastPointer = "mouse";
     view
+      .on("pointerdown.pick", (e) => { lastPointer = e.pointerType; })
       .on("pointermove.hover", (e) => {
         if (!canHover || e.pointerType !== "mouse") return;
         const [x, y] = d3.pointer(e, canvas);
@@ -309,6 +337,12 @@ function MusicNetworkInner() {
       })
       .on("click", (e) => {
         const [x, y] = d3.pointer(e, canvas);
+        if (performance.now() < suppressClickRef.current) return;
+        // touch (or a phone-sized window): one of the picking strategies
+        if ((lastPointer !== "mouse" || isMobileRef.current) && tapModeRef.current !== "off" && pickRef.current) {
+          pickRef.current(x, y);
+          return;
+        }
         const d = map.nodeAt(x, y);
         setSelected((prev) => (d && !(prev && prev.id === d.id) ? d : null));
       });
@@ -320,6 +354,9 @@ function MusicNetworkInner() {
         .drag()
         .container(canvas)
         .subject((e) => {
+          // with a touch picking strategy on, a finger pans instead of
+          // grabbing whichever of the ~30 tracks under it is nearest
+          if (e.sourceEvent && e.sourceEvent.type.startsWith("touch") && tapModeRef.current !== "off") return null;
           const d = map.nodeAt(e.x, e.y);
           return d ? { node: d, x: e.x, y: e.y } : null;
         })
@@ -412,6 +449,19 @@ function MusicNetworkInner() {
       view.call(zoom.transform, toZoom({ x: c.x + (f.x - c.x) * a, y: c.y + (f.y - c.y) * a, k: c.k + (f.k - c.k) * a }));
     };
 
+    // Median distance between a track and its nearest neighbour, in graph
+    // units: times the zoom it is the typical on-screen gap inside a cluster.
+    let nnCache = null;
+    const nnGap = () => {
+      if (nnCache) return nnCache;
+      const ds = nodes.map((a) => {
+        let m = Infinity;
+        for (const b of nodes) if (b !== a) { const dd = (a.x - b.x) ** 2 + (a.y - b.y) ** 2; if (dd < m) m = dd; }
+        return Math.sqrt(m);
+      }).sort((p, q) => p - q);
+      return (nnCache = ds[Math.floor(ds.length / 2)] || 10);
+    };
+
     const sim = d3
       .forceSimulation(nodes)
       .force(
@@ -456,6 +506,7 @@ function MusicNetworkInner() {
           .iterations(3)
       )
       .on("tick", () => {
+        nnCache = null;
         map.requestDraw();
         if (autoFitRef.current) followFit();
       })
@@ -527,7 +578,7 @@ function MusicNetworkInner() {
       if (emphRef.current && emphRef.current.length > 1) placeLabels();
     });
 
-    simRef.current = { sim, map, zoom, view, canvas, nodes, links, nodesById, collideRadius, placeLabels, labelScreenPx, setFocusLinks, mapFit, toZoom };
+    simRef.current = { sim, map, zoom, view, canvas, nodes, links, nodesById, collideRadius, placeLabels, labelScreenPx, setFocusLinks, mapFit, toZoom, nnGap };
     // dev-only handle for the browser smoke tests
     if (import.meta.env.DEV) window.__atlasMap = simRef.current;
     return () => sim.stop();
@@ -708,6 +759,142 @@ function MusicNetworkInner() {
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected, playlist, neighbors, isMobile]);
+
+  // ---- touch picking strategies (prototype) ------------------------------
+  // A tap at screen point (x, y). Every strategy first collects the tracks
+  // within a fingertip of the point; when the map is zoomed in enough for a
+  // finger to tell neighbours apart (gap >= COMFORT_GAP) or only one track is
+  // there, the nearest is picked directly. Otherwise:
+  //   A zoom — animated zoom toward the tap, to a comfortable gap
+  //   B fan  — the 8 nearest tracks open as a fan to choose from
+  //   C loupe — a quick tap picks only a track right under the finger
+  //            (the loupe itself is the press-and-hold gesture below)
+  pickRef.current = (x, y) => {
+    const S = simRef.current;
+    if (!S) return;
+    const { map, view, zoom, toZoom, nnGap } = S;
+    const t = map.transform;
+    const gap = nnGap() * t.k;
+    const mode = tapModeRef.current;
+    const near = map.nodesNear(x, y, TOUCH_SLOP, 8);
+    const choose = (d) => setSelected((prev) => (d && !(prev && prev.id === d.id) ? d : null));
+    if (!near.length) { choose(null); return; }
+    const easy = near.length === 1 || gap >= COMFORT_GAP;
+    if (easy || mode === "loupe") {
+      if (mode === "loupe" && !easy) {
+        // only a direct hit counts; anything else is a hint to hold
+        if (near[0].dist <= 2) choose(near[0].d);
+        return;
+      }
+      choose(near[0].d);
+      return;
+    }
+    if (mode === "zoom") {
+      autoFitRef.current = false;
+      userMovedRef.current = true;
+      const k2 = Math.min(6, Math.max(t.k * 1.6, (COMFORT_GAP + 6) / nnGap()));
+      const gx = (x - t.x) / t.k, gy = (y - t.y) / t.k;
+      // the tapped point slides toward the middle of the free area
+      const tx = dims.w / 2, ty = isMobile ? dims.h * 0.45 : dims.h / 2;
+      view.transition().duration(450).call(zoom.transform, toZoom({ k: k2, x: tx - gx * k2, y: ty - gy * k2 }));
+      return;
+    }
+    if (mode === "fan") {
+      setFan({
+        x, y,
+        items: near.map(({ d }) => ({ d, sx: d.x * t.k + t.x, sy: d.y * t.k + t.y })),
+      });
+    }
+  };
+  useEffect(() => { if (tapMode !== "fan") setFan(null); }, [tapMode]);
+
+  // C — loupe: press and hold (~200 ms without moving) on the map shows a
+  // magnified view above the finger; sliding moves it, the track nearest the
+  // crosshair is ringed and named; lifting picks it. While the loupe is up
+  // its touchmoves are stopped in the capture phase so d3-zoom does not pan.
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (tapMode !== "loupe" || !wrap) return;
+    let timer = null, active = false, start = null, cand = null, raf = 0, last = null;
+    const pt = (tch) => {
+      const r = wrap.getBoundingClientRect();
+      return { x: tch.clientX - r.left, y: tch.clientY - r.top };
+    };
+    const paint = () => {
+      raf = 0;
+      const S = simRef.current;
+      if (!S || !last) return;
+      const { map, nodesById, nnGap } = S;
+      const k = map.transform.k;
+      // ~24 px between neighbours inside the lens: ~6 tracks across it
+      const mag = Math.max(2, Math.min(5, 24 / (nnGap() * k)));
+      const near = map.nodesNear(last.x, last.y, 16 / mag, 1);
+      cand = near.length ? near[0].d : null;
+      map.setHover(cand ? { index: nodesById.get(cand.id).index, nbr: new Set(), light: true } : null);
+      map.renderLoupe(loupeCanvasRef.current, last.x, last.y, mag, LOUPE_SIZE);
+      const box = loupeBoxRef.current;
+      const above = last.y - LOUPE_SIZE - 70 > 0;
+      const left = Math.max(6, Math.min(dimsRef.current.w - LOUPE_SIZE - 6, last.x - LOUPE_SIZE / 2));
+      box.style.left = left + "px";
+      box.style.top = (above ? last.y - LOUPE_SIZE - 64 : last.y + 48) + "px";
+      box.style.display = "block";
+      const lab = loupeLabelRef.current;
+      lab.textContent = cand ? `${cand.title} — ${cand.artist}` : "slide onto a track";
+      lab.style.color = cand ? INK : MUTED;
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    const cancel = () => { clearTimeout(timer); timer = null; };
+    const hide = () => {
+      active = false; cand = null; last = null;
+      if (loupeBoxRef.current) loupeBoxRef.current.style.display = "none";
+      simRef.current?.map.setHover(null);
+    };
+    const onStart = (e) => {
+      cancel();
+      if (e.touches.length !== 1) { if (active) hide(); return; }
+      start = pt(e.touches[0]);
+      timer = setTimeout(() => {
+        timer = null;
+        active = true;
+        autoFitRef.current = false;
+        last = start;
+        queue();
+        if (navigator.vibrate) navigator.vibrate(8);
+      }, 200);
+    };
+    const onMove = (e) => {
+      if (!active) {
+        if (timer && start) {
+          const p = pt(e.touches[0]);
+          if (Math.hypot(p.x - start.x, p.y - start.y) > 8) cancel();
+        }
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      last = pt(e.touches[0]);
+      queue();
+    };
+    const onEnd = () => {
+      cancel();
+      if (!active) return;
+      const d = cand;
+      hide();
+      suppressClickRef.current = performance.now() + 500;
+      if (d) setSelected(d);
+    };
+    wrap.addEventListener("touchstart", onStart, { capture: true, passive: true });
+    wrap.addEventListener("touchmove", onMove, { capture: true, passive: false });
+    wrap.addEventListener("touchend", onEnd, { capture: true });
+    wrap.addEventListener("touchcancel", onEnd, { capture: true });
+    return () => {
+      cancel(); hide(); cancelAnimationFrame(raf);
+      wrap.removeEventListener("touchstart", onStart, { capture: true });
+      wrap.removeEventListener("touchmove", onMove, { capture: true });
+      wrap.removeEventListener("touchend", onEnd, { capture: true });
+      wrap.removeEventListener("touchcancel", onEnd, { capture: true });
+    };
+  }, [tapMode]);
 
   const resetView = useCallback(() => {
     if (!simRef.current) return;
@@ -933,6 +1120,19 @@ function MusicNetworkInner() {
           }}
         />
       </div>
+
+      {fan && (
+        <FanPicker
+          fan={fan}
+          dims={dims}
+          onPick={(d) => { setFan(null); setSelected(d); }}
+          onClose={() => setFan(null)}
+        />
+      )}
+      <Loupe boxRef={loupeBoxRef} canvasRef={loupeCanvasRef} labelRef={loupeLabelRef} />
+      {isMobile && !selected && !chatOpen && (
+        <TapModeSwitch mode={tapMode} setMode={setTapMode} top={isMobile ? 118 : 16} />
+      )}
 
       {selected && (
         <DetailPanel
