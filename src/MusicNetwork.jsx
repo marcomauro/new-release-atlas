@@ -18,7 +18,7 @@ import Header from "./components/Header.jsx";
 import Legend from "./components/Legend.jsx";
 import DetailPanel from "./components/DetailPanel.jsx";
 import { MapHints, Credits, HoverCard } from "./components/Overlays.jsx";
-import { TapModeSwitch, FanPicker, TAP_MODES } from "./components/TouchPick.jsx";
+import FanPicker from "./components/FanPicker.jsx";
 
 /* ----------------------------------------------------------------
    New Release Atlas v2 — force-directed map by inferred GENRE
@@ -59,25 +59,18 @@ const MOBILE_MAP_MARGINS = { l: 10, r: 10, t: 112, b: 72 };
 const HOVER_LINKS_DELAY = 450; // ms
 // quota di brani con un video YouTube oltre la quale YouTube è la sorgente di default
 const YOUTUBE_DEFAULT_MIN = 0.8;
-// Touch picking (see components/TouchPick.jsx): ZOOM + FAN. All distances
+// Touch picking (fan: components/FanPicker.jsx): ZOOM + FAN. All distances
 // are SCREEN px. A tap whose fingertip lands right on one disc, with no other
 // track within DIRECT_MARGIN of it, picks it at once. Any other tap in a
 // populated spot first brings the camera closer (until neighbouring tracks
 // sit ~ZOOM_GAP apart), then fans out the FAN_MAX tracks nearest to it
-// within FAN_REACH. The fan's centre button zooms in one more step.
+// within FAN_REACH. The fan's centre button leaves it for a 2x closer map.
 const TOUCH_SLOP = 20;     // a tap "touches" tracks this close to the finger
 const DIRECT_MARGIN = 8;   // runner-up must be this much farther for a direct pick
 const ZOOM_GAP = 20;       // typical on-screen gap the first zoom aims for
 const FAN_REACH = 46;      // tracks gathered into the fan
 const FAN_MAX = 8;
 const MAX_K = 6;           // = the zoom's scaleExtent max
-const initialTapMode = () => {
-  try {
-    const q = new URLSearchParams(window.location.search).get("tap");
-    if (TAP_MODES.some((m) => m.id === q)) return q;
-  } catch { /* no URL */ }
-  return "combo";
-};
 
 function MusicNetworkInner() {
   const canvasRef = useRef(null);
@@ -94,10 +87,6 @@ function MusicNetworkInner() {
   const userMovedRef = useRef(false);
   const [selected, setSelected] = useState(null);
   const [hovered, setHovered] = useState(null);
-  // touch picking prototype: which of the three strategies is active
-  const [tapMode, setTapMode] = useState(initialTapMode);
-  const tapModeRef = useRef(tapMode);
-  tapModeRef.current = tapMode;
   const [fan, setFan] = useState(null);       // open fan, or null
   const fanRef = useRef(null);
   fanRef.current = fan;
@@ -343,8 +332,8 @@ function MusicNetworkInner() {
       .on("click", (e) => {
         const [x, y] = d3.pointer(e, canvas);
         if (performance.now() - fanClosedAtRef.current < 600) return;
-        // touch (or a phone-sized window): one of the picking strategies
-        if ((lastPointer !== "mouse" || isMobileRef.current) && tapModeRef.current !== "off" && pickRef.current) {
+        // touch (or a phone-sized window): zoom + fan picking
+        if ((lastPointer !== "mouse" || isMobileRef.current) && pickRef.current) {
           pickRef.current(x, y);
           return;
         }
@@ -359,9 +348,9 @@ function MusicNetworkInner() {
         .drag()
         .container(canvas)
         .subject((e) => {
-          // with a touch picking strategy on, a finger pans instead of
-          // grabbing whichever of the ~30 tracks under it is nearest
-          if (e.sourceEvent && e.sourceEvent.type.startsWith("touch") && tapModeRef.current !== "off") return null;
+          // a finger pans instead of grabbing whichever of the ~30 tracks
+          // under it happens to be nearest (touch picks via zoom + fan)
+          if (e.sourceEvent && e.sourceEvent.type.startsWith("touch")) return null;
           const d = map.nodeAt(e.x, e.y);
           return d ? { node: d, x: e.x, y: e.y } : null;
         })
@@ -769,7 +758,7 @@ function MusicNetworkInner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected, playlist, neighbors, isMobile]);
 
-  // ---- touch picking: zoom + fan (prototype) ------------------------------
+  // ---- touch picking: zoom + fan ------------------------------
   // fan state: { gx, gy } the tapped GRAPH point, and the candidates with
   // their screen positions at the moment it opened (the camera does not move
   // while it is open: any gesture on the map closes it).
@@ -828,7 +817,6 @@ function MusicNetworkInner() {
     setFan(null);
     flyTo(f.gx, f.gy, Math.min(MAX_K, S.map.transform.k * 2), false);
   };
-  useEffect(() => { if (tapMode === "off") setFan(null); }, [tapMode]);
 
   const resetView = useCallback(() => {
     if (!simRef.current) return;
@@ -1062,9 +1050,6 @@ function MusicNetworkInner() {
           onPick={(d) => { setFan(null); setSelected(d); }}
           onZoomIn={fanZoomIn}
         />
-      )}
-      {isMobile && !selected && !chatOpen && (
-        <TapModeSwitch mode={tapMode} setMode={setTapMode} top={118} />
       )}
 
       {selected && (

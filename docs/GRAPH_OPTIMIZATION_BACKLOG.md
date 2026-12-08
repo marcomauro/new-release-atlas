@@ -23,6 +23,7 @@ Legenda: ✅ fatto · 🟡 parziale · ⏳ aperto · 🔬 prototipo in valutazio
 | 9 | `metadata.history[]` al posto delle chiavi ad-hoc (`extended_at_35`, `renumber_note_extra1`, …) | Piano 01/07, Fase 4/F | ⏳ rinviato — flusso dati |
 | 10 | Ricalibrazione dei pesi dell'algoritmo; codifica visiva mood/bpm o filtro per mood | Proposta di inizio giugno (non scelta) | ⏳ nota solo da un riassunto: testo originale non recuperato |
 | 11 | **Hover a due tempi** su desktop: nome subito, vicini e legami dopo ~0,5 s fermi sul pallino | Richiesta 20/10 | ✅ PR in arrivo — vedi [sotto](#hover-a-due-tempi) |
+| 12 | **Selezione al tocco nei cluster densi** (mobile): tocco preciso → selezione diretta, altrimenti zoom verso il punto + ventaglio dei brani vicini | Richiesta 08/12 | ✅ PR in arrivo, scelta fra tre prototipi (zoom, ventaglio, lente) — vedi [sotto](#selezione-al-tocco-zoom--ventaglio) |
 
 ## Possibili modifiche in attesa
 
@@ -141,6 +142,30 @@ muovendo il mouse sulla mappa lampeggiava di continuo. Ora:
   `MusicNetwork.jsx`): vicini, etichette e legami, con il resto che sfuma,
   come prima;
 - il clic resta immediato; su touch l'hover non c'è.
+
+### Selezione al tocco: zoom + ventaglio
+
+Sul telefono, a mappa intera (iPhone 13, zoom ≈ 0,43), un pallino è largo
+~5 px e il vicino più prossimo sta a ~6 px, mentre un polpastrello copre
+~44 px: sotto il dito finivano 30–40 brani, e un tocco che cadeva fra due
+pallini (quasi sempre) deselezionava. Allargare solo l'area di tocco non
+basta: serve disambiguare. Valutati tre prototipi sul telefono (zoom al
+tocco, ventaglio, lente tieni-premuto); scelta la combinazione dei primi due.
+
+- **tocco preciso** (dito sul disco e nessun altro entro 8 px in più): seleziona;
+- **altrimenti** la mappa si avvicina al punto (vicini a ~20 px) e lo porta al
+  centro; all'arrivo si apre il **ventaglio** con gli 8 brani più vicini, in due
+  colonne curve con nome, artista e linea verso il pallino vero; se la mappa è
+  già abbastanza vicina il ventaglio si apre subito;
+- il **＋** al centro chiude il ventaglio e avvicina la mappa ×2, dove i pallini
+  si toccano direttamente;
+- il ventaglio lascia passare i gesti: pan o pinch sulla mappa lo chiudono;
+- su touch il dito non trascina più i singoli nodi: sposta sempre la mappa.
+
+Soglie (px di schermo) in cima a `MusicNetwork.jsx`: `TOUCH_SLOP`,
+`DIRECT_MARGIN`, `ZOOM_GAP`, `FAN_REACH`, `FAN_MAX`. Il ventaglio è
+`src/components/FanPicker.jsx`; `canvasMap.nodesNear()` trova i brani vicini
+con tolleranza in px di schermo. Il mouse su desktop resta invariato.
 
 ## Storico: già fatto
 

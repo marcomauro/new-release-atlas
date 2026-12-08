@@ -6,56 +6,7 @@ import { INK, PAPER, MUTED, ACCENT, gColor } from "../theme.js";
 // covers ~44 px: a tap lands on dozens of tracks at once. ZOOM + FAN: a tap
 // in a crowded spot brings the camera closer, then fans the nearest tracks
 // out with their names; a precise tap on a lone disc picks it directly.
-// (The logic lives in MusicNetwork; these are the presentational parts.)
-export const TAP_MODES = [
-  { id: "off", short: "Now", hint: "Current behaviour: the tap must hit the 5 px dot" },
-  { id: "combo", short: "Zoom + Fan", hint: "Tap: zoom in + pick from the fan · ＋ closer, then tap a dot" },
-];
-
-// Prototype-only switch to compare the new behaviour with the current one.
-export function TapModeSwitch({ mode, setMode, top }) {
-  const cur = TAP_MODES.find((m) => m.id === mode) || TAP_MODES[0];
-  return (
-    <div
-      style={{
-        position: "absolute", top, left: 10, right: 10, zIndex: 6,
-        display: "flex", flexDirection: "column", alignItems: "center", gap: 4,
-        pointerEvents: "none",
-      }}
-    >
-      <div
-        style={{
-          display: "flex", gap: 2, padding: 2, borderRadius: 999,
-          background: "rgba(43,39,36,0.9)", pointerEvents: "auto",
-          boxShadow: "0 4px 14px rgba(0,0,0,0.18)",
-        }}
-      >
-        {TAP_MODES.map((m) => (
-          <button
-            key={m.id}
-            onClick={() => setMode(m.id)}
-            style={{
-              border: "none", borderRadius: 999, padding: "6px 12px",
-              font: "500 12px Inter, system-ui, sans-serif", cursor: "pointer",
-              background: m.id === mode ? PAPER : "transparent",
-              color: m.id === mode ? INK : PAPER,
-            }}
-          >
-            {m.short}
-          </button>
-        ))}
-      </div>
-      <div
-        style={{
-          font: "11px Inter, system-ui, sans-serif", color: INK,
-          background: "rgba(244,241,234,0.85)", padding: "2px 8px", borderRadius: 6,
-        }}
-      >
-        {cur.hint}
-      </div>
-    </div>
-  );
-}
+// (The picking logic lives in MusicNetwork; this is the fan itself.)
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ITEM = 34;     // disc diameter of a fan entry (finger-sized)
@@ -75,7 +26,7 @@ const FAN_RING = 46; // dashed ring: the area the fan gathered (= FAN_REACH)
 //
 // The layer itself lets every touch through (pointer-events: none) except
 // on its buttons: a pan or pinch on the map still works and closes the fan.
-export function FanPicker({ fan, dims, onPick, onZoomIn }) {
+export default function FanPicker({ fan, dims, onPick, onZoomIn }) {
   const byX = [...fan.items].sort((a, b) => a.sx - b.sx);
   const half = Math.floor(byX.length / 2);
   const cols = [byX.slice(0, half), byX.slice(half)].map((c) => c.sort((a, b) => a.sy - b.sy));
