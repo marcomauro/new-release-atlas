@@ -184,19 +184,21 @@ function findSeed(msg, graph, { explicit, mood }) {
   return null;
 }
 
-// Pesi default dei legami — gerarchia ORIGINALE con cui è disegnato il grafo:
-// artista condiviso > genere primario > genere secondario > stessa playlist.
+// Pesi default dei legami — gerarchia con cui è disegnato il grafo:
+// artista condiviso > genere primario > genere secondario. L'essere nella stessa
+// playlist non è un legame (rimosso dal grafo, formato 3).
 // DEVONO combaciare con build_graph.py / graph.json `meta.linkWeights`: sono il
 // fallback se `meta.linkWeights` manca E i valori a cui torna il pulsante "reset"
 // dei cursori (così reset == stato iniziale del grafo). Sovrascrivibili a runtime.
-export const DEFAULT_LINK_WEIGHTS = { primary: 1.2, artist: 3.0, secondary: 0.6, playlist: 0.3 };
+export const DEFAULT_LINK_WEIGHTS = { primary: 1.2, artist: 3.0, secondary: 0.6 };
 
-// peso effettivo di un arco dati i componenti c=[artista,primario,secondario,playlist]
+// peso effettivo di un arco dati i componenti c=[artista,primario,secondario]
+// (un eventuale 4° componente "playlist" di un graph.json formato 2 è ignorato)
 // e i pesi scelti. Fallback al peso pre-calcolato se mancano i componenti.
 function linkWeight(l, w) {
   const c = l.c;
   if (!c) return l.weight || 1;
-  return c[0] * w.artist + c[1] * w.primary + c[2] * w.secondary + c[3] * w.playlist;
+  return c[0] * w.artist + c[1] * w.primary + c[2] * w.secondary;
 }
 
 function resolveWeights(graph, weights) {

@@ -13,13 +13,12 @@ const MOOD_ROWS = [
 
 // Slider per i pesi dei legami + varieta' + (opzionale) mood. Condiviso tra il
 // pannello del brano e la chat. Gerarchia default: artista > genere primario >
-// genere secondario > stessa playlist (= graph.json meta.linkWeights).
+// genere secondario (= graph.json meta.linkWeights).
 export default function WeightControls({ weights, setWeights, randomness, setRandomness, mood, setMood, liveRegen, setLiveRegen, onRegenerate, canRegenerate }) {
   const rows = [
     ["primary", "Primary genre"],
     ["artist", "Artist"],
     ["secondary", "Secondary genre"],
-    ["playlist", "Same playlist"],
   ];
   const set = (k, v) => setWeights((w) => ({ ...w, [k]: v }));
   const setInfluence = (v) => setMood((m) => ({ ...m, influence: v }));
