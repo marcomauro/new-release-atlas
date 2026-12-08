@@ -252,6 +252,22 @@ export function createCanvasMap(canvas, { nodes, links, radius }) {
       }
       return best;
     },
+    // Touch picking: the interactive nodes whose disc comes within rPx SCREEN
+    // pixels of the point, nearest first (distance to the disc's edge, so a
+    // big node is as easy to hit as it looks). At most `max`.
+    nodesNear(px, py, rPx, max = 12) {
+      const x = (px - t.x) / t.k, y = (py - t.y) / t.k;
+      const out = [];
+      for (let i = 0; i < N; i++) {
+        if (!interactive(i)) continue;
+        const d = nodes[i];
+        const edge = Math.max(0, Math.hypot(d.x - x, d.y - y) - radius(d)) * t.k;
+        if (edge <= rPx) out.push({ d, dist: edge });
+      }
+      out.sort((p, q) => p.dist - q.dist);
+      return out.slice(0, max);
+    },
+    get transform() { return t; },
     get dims() { return dims; },
   };
   // Spectral arrives after the first paint: repaint the labels with it

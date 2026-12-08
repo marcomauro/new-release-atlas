@@ -18,6 +18,7 @@ import Header from "./components/Header.jsx";
 import Legend from "./components/Legend.jsx";
 import DetailPanel from "./components/DetailPanel.jsx";
 import { MapHints, Credits, HoverCard } from "./components/Overlays.jsx";
+import FanPicker from "./components/FanPicker.jsx";
 
 /* ----------------------------------------------------------------
    New Release Atlas v2 — force-directed map by inferred GENRE
@@ -58,6 +59,18 @@ const MOBILE_MAP_MARGINS = { l: 10, r: 10, t: 112, b: 72 };
 const HOVER_LINKS_DELAY = 450; // ms
 // quota di brani con un video YouTube oltre la quale YouTube è la sorgente di default
 const YOUTUBE_DEFAULT_MIN = 0.8;
+// Touch picking (fan: components/FanPicker.jsx): ZOOM + FAN. All distances
+// are SCREEN px. A tap whose fingertip lands right on one disc, with no other
+// track within DIRECT_MARGIN of it, picks it at once. Any other tap in a
+// populated spot first brings the camera closer (until neighbouring tracks
+// sit ~ZOOM_GAP apart), then fans out the FAN_MAX tracks nearest to it
+// within FAN_REACH. The fan's centre button leaves it for a 2x closer map.
+const TOUCH_SLOP = 20;     // a tap "touches" tracks this close to the finger
+const DIRECT_MARGIN = 8;   // runner-up must be this much farther for a direct pick
+const ZOOM_GAP = 20;       // typical on-screen gap the first zoom aims for
+const FAN_REACH = 46;      // tracks gathered into the fan
+const FAN_MAX = 8;
+const MAX_K = 6;           // = the zoom's scaleExtent max
 
 function MusicNetworkInner() {
   const canvasRef = useRef(null);
@@ -74,6 +87,11 @@ function MusicNetworkInner() {
   const userMovedRef = useRef(false);
   const [selected, setSelected] = useState(null);
   const [hovered, setHovered] = useState(null);
+  const [fan, setFan] = useState(null);       // open fan, or null
+  const fanRef = useRef(null);
+  fanRef.current = fan;
+  const pickRef = useRef(null);               // touch tap handler (set below)
+  const fanClosedAtRef = useRef(0);           // a tap that closed the fan does nothing else
   // id of the hovered track once the pointer has rested on it (full highlight)
   const [hoverLinks, setHoverLinks] = useState(null);
   useEffect(() => {
@@ -92,6 +110,8 @@ function MusicNetworkInner() {
 
   // Phone-sized viewport: switch to a single-column, touch-first layout.
   const isMobile = dims.w > 0 && dims.w <= 640;
+  const isMobileRef = useRef(isMobile);
+  isMobileRef.current = isMobile;
   const showLegend = !isMobile || legendOpen;
   const dimsRef = useRef(dims);
   dimsRef.current = dims;
@@ -296,7 +316,9 @@ function MusicNetworkInner() {
     // synthetic hover of a tap would restyle the map before every click.
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     let hoverNode = null;
+    let lastPointer = "mouse";
     view
+      .on("pointerdown.pick", (e) => { lastPointer = e.pointerType; })
       .on("pointermove.hover", (e) => {
         if (!canHover || e.pointerType !== "mouse") return;
         const [x, y] = d3.pointer(e, canvas);
@@ -309,6 +331,12 @@ function MusicNetworkInner() {
       })
       .on("click", (e) => {
         const [x, y] = d3.pointer(e, canvas);
+        if (performance.now() - fanClosedAtRef.current < 600) return;
+        // touch (or a phone-sized window): zoom + fan picking
+        if ((lastPointer !== "mouse" || isMobileRef.current) && pickRef.current) {
+          pickRef.current(x, y);
+          return;
+        }
         const d = map.nodeAt(x, y);
         setSelected((prev) => (d && !(prev && prev.id === d.id) ? d : null));
       });
@@ -320,6 +348,9 @@ function MusicNetworkInner() {
         .drag()
         .container(canvas)
         .subject((e) => {
+          // a finger pans instead of grabbing whichever of the ~30 tracks
+          // under it happens to be nearest (touch picks via zoom + fan)
+          if (e.sourceEvent && e.sourceEvent.type.startsWith("touch")) return null;
           const d = map.nodeAt(e.x, e.y);
           return d ? { node: d, x: e.x, y: e.y } : null;
         })
@@ -347,7 +378,11 @@ function MusicNetworkInner() {
       .scaleExtent([0.12, 6])
       .on("start", (e) => {
         // a real gesture (wheel, pan, pinch) — not a programmatic transform
-        if (e.sourceEvent) { userMovedRef.current = true; autoFitRef.current = false; }
+        if (e.sourceEvent) {
+          userMovedRef.current = true; autoFitRef.current = false;
+          // touching the map (pan, pinch, or a tap beside the fan) closes the fan
+          if (fanRef.current) { fanClosedAtRef.current = performance.now(); fanRef.current = null; setFan(null); }
+        }
       })
       .on("zoom", (e) => {
         map.setTransform(e.transform);
@@ -412,6 +447,19 @@ function MusicNetworkInner() {
       view.call(zoom.transform, toZoom({ x: c.x + (f.x - c.x) * a, y: c.y + (f.y - c.y) * a, k: c.k + (f.k - c.k) * a }));
     };
 
+    // Median distance between a track and its nearest neighbour, in graph
+    // units: times the zoom it is the typical on-screen gap inside a cluster.
+    let nnCache = null;
+    const nnGap = () => {
+      if (nnCache) return nnCache;
+      const ds = nodes.map((a) => {
+        let m = Infinity;
+        for (const b of nodes) if (b !== a) { const dd = (a.x - b.x) ** 2 + (a.y - b.y) ** 2; if (dd < m) m = dd; }
+        return Math.sqrt(m);
+      }).sort((p, q) => p - q);
+      return (nnCache = ds[Math.floor(ds.length / 2)] || 10);
+    };
+
     const sim = d3
       .forceSimulation(nodes)
       .force(
@@ -456,6 +504,7 @@ function MusicNetworkInner() {
           .iterations(3)
       )
       .on("tick", () => {
+        nnCache = null;
         map.requestDraw();
         if (autoFitRef.current) followFit();
       })
@@ -527,7 +576,7 @@ function MusicNetworkInner() {
       if (emphRef.current && emphRef.current.length > 1) placeLabels();
     });
 
-    simRef.current = { sim, map, zoom, view, canvas, nodes, links, nodesById, collideRadius, placeLabels, labelScreenPx, setFocusLinks, mapFit, toZoom };
+    simRef.current = { sim, map, zoom, view, canvas, nodes, links, nodesById, collideRadius, placeLabels, labelScreenPx, setFocusLinks, mapFit, toZoom, nnGap };
     // dev-only handle for the browser smoke tests
     if (import.meta.env.DEV) window.__atlasMap = simRef.current;
     return () => sim.stop();
@@ -708,6 +757,66 @@ function MusicNetworkInner() {
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected, playlist, neighbors, isMobile]);
+
+  // ---- touch picking: zoom + fan ------------------------------
+  // fan state: { gx, gy } the tapped GRAPH point, and the candidates with
+  // their screen positions at the moment it opened (the camera does not move
+  // while it is open: any gesture on the map closes it).
+  const openFanAt = (gx, gy) => {
+    const S = simRef.current;
+    if (!S) return;
+    const t = S.map.transform;
+    const x = gx * t.k + t.x, y = gy * t.k + t.y;
+    const near = S.map.nodesNear(x, y, FAN_REACH, FAN_MAX + 1);
+    if (!near.length) { setFan(null); return; }
+    if (near.length === 1) { setFan(null); setSelected(near[0].d); return; }
+    setFan({
+      x, y, gx, gy,
+      more: t.k < MAX_K * 0.95,
+      items: near.slice(0, FAN_MAX).map(({ d }) => ({ d, sx: d.x * t.k + t.x, sy: d.y * t.k + t.y })),
+    });
+  };
+  // Camera to zoom k around graph point (gx, gy), which slides to the
+  // middle of the free area; then (withFan) the fan opens there. A gesture
+  // that interrupts the flight cancels the fan.
+  const flyTo = (gx, gy, k, withFan) => {
+    const { view, zoom, toZoom } = simRef.current;
+    autoFitRef.current = false;
+    userMovedRef.current = true;
+    const tx = dims.w / 2, ty = isMobile ? dims.h * 0.46 : dims.h / 2;
+    view.transition().duration(420)
+      .call(zoom.transform, toZoom({ k, x: tx - gx * k, y: ty - gy * k }))
+      .on("end", () => { if (withFan) openFanAt(gx, gy); });
+  };
+  pickRef.current = (x, y) => {
+    const S = simRef.current;
+    if (!S) return;
+    const { map, nnGap } = S;
+    const t = map.transform;
+    const near = map.nodesNear(x, y, TOUCH_SLOP, 2);
+    const choose = (d) => setSelected((prev) => (d && !(prev && prev.id === d.id) ? d : null));
+    // nothing within a fingertip: same as before, a tap on the void clears
+    if (!near.length) { choose(null); return; }
+    // a precise hit: finger on the disc and the runner-up clearly farther
+    if (near[0].dist === 0 && (near.length === 1 || near[1].dist - near[0].dist >= DIRECT_MARGIN)) {
+      choose(near[0].d);
+      return;
+    }
+    const gx = (x - t.x) / t.k, gy = (y - t.y) / t.k;
+    const target = Math.min(MAX_K, ZOOM_GAP / nnGap());
+    if (target > t.k * 1.15) flyTo(gx, gy, target, true);  // too far: come closer first
+    else openFanAt(gx, gy);                                // already close: fan right here
+  };
+  // fan's centre button: leave the fan for the map, two times closer,
+  // where the discs are big enough to tap directly (an ambiguous tap there
+  // still fans out)
+  const fanZoomIn = () => {
+    const f = fanRef.current;
+    const S = simRef.current;
+    if (!f || !S) return;
+    setFan(null);
+    flyTo(f.gx, f.gy, Math.min(MAX_K, S.map.transform.k * 2), false);
+  };
 
   const resetView = useCallback(() => {
     if (!simRef.current) return;
@@ -933,6 +1042,15 @@ function MusicNetworkInner() {
           }}
         />
       </div>
+
+      {fan && (
+        <FanPicker
+          fan={fan}
+          dims={dims}
+          onPick={(d) => { setFan(null); setSelected(d); }}
+          onZoomIn={fanZoomIn}
+        />
+      )}
 
       {selected && (
         <DetailPanel

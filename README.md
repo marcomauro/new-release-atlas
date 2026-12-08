@@ -72,6 +72,10 @@ npm run preview    # serves dist/ locally for a realistic check
   the whole map ends up inside the free area (clear of header, legend and the
   Playlist pill). Any pan, zoom or drag hands the camera back to you; **Reset**
   returns to the framed overview.
+- **Zoom + fan picking** (touch): a precise tap on a lone dot selects it; a tap
+  in a crowded cluster zooms toward it, then fans the 8 nearest tracks out
+  with their names to pick from. The fan's **＋** brings the map 2× closer,
+  where dots can be tapped directly; a pan or pinch closes the fan.
 - **Two-step hover** (desktop): the track's name shows at once; its
   neighbours and edges light up only after the pointer rests ~0.5 s on it,
   so sweeping the mouse across the map no longer flashes it.
@@ -503,6 +507,7 @@ new-release-atlas/
 │   │   ├── Legend.jsx                   # genre legend / filter
 │   │   ├── DetailPanel.jsx              # track card (mood, actions, embed)
 │   │   ├── PlaylistHub.jsx              # prompt bar + active playlist card + history
+│   │   ├── FanPicker.jsx                # touch fan: nearby tracks to pick from in dense clusters
 │   │   └── Overlays.jsx                 # map hints, credits, hover tooltip
 │   ├── theme.js                         # palette: genre colours + ink/paper/accent
 │   ├── playlist.js                      # rule engine: prompt → playlist
