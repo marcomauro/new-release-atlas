@@ -24,6 +24,7 @@ Legenda: ✅ fatto · 🟡 parziale · ⏳ aperto · 🔬 prototipo in valutazio
 | 10 | Ricalibrazione dei pesi dell'algoritmo; codifica visiva mood/bpm o filtro per mood | Proposta di inizio giugno (non scelta) | ⏳ nota solo da un riassunto: testo originale non recuperato |
 | 11 | **Hover a due tempi** su desktop: nome subito, vicini e legami dopo ~0,5 s fermi sul pallino | Richiesta 20/10 | ✅ PR in arrivo — vedi [sotto](#hover-a-due-tempi) |
 | 12 | **Selezione al tocco nei cluster densi** (mobile): tocco preciso → selezione diretta, altrimenti zoom verso il punto + ventaglio dei brani vicini | Richiesta 08/12 | ✅ PR in arrivo, scelta fra tre prototipi (zoom, ventaglio, lente) — vedi [sotto](#selezione-al-tocco-zoom--ventaglio) |
+| 13 | **Più spazio fra i nodi dello stesso cluster** (padding di collisione mobile 0.5→1.5, desktop 1.5→2.0) | Richiesta 08/12 | ✅ PR in arrivo — a mappa intera: telefono 6,0→6,7 px fra vicini (+12%) con le isole distanti come prima; desktop 15,8→16,7 px (+5%), isole ancora a ~40 px (passi più grandi le facevano quasi toccare). Costanti `COLLIDE_PAD_*` in `MusicNetwork.jsx` |
 
 ## Possibili modifiche in attesa
 
