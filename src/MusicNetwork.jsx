@@ -17,7 +17,7 @@ import { clusterForce, hashJitter, packGenreAnchors, fitTransform, sparseArtistD
 import Header from "./components/Header.jsx";
 import Legend from "./components/Legend.jsx";
 import DetailPanel from "./components/DetailPanel.jsx";
-import { MapHints, Credits, HoverCard } from "./components/Overlays.jsx";
+import { MapHints, Credits, HoverCard, SelectedPill } from "./components/Overlays.jsx";
 import FanPicker from "./components/FanPicker.jsx";
 
 /* ----------------------------------------------------------------
@@ -95,6 +95,12 @@ function MusicNetworkInner() {
   const autoFitRef = useRef(true);
   const userMovedRef = useRef(false);
   const [selected, setSelected] = useState(null);
+  // Mobile: the detail sheet can be closed while the track stays selected on
+  // the map (the sheet covers most of a phone screen). Desktop ignores this:
+  // the docked card leaves the map visible, so closing it deselects.
+  const [panelOpen, setPanelOpen] = useState(true);
+  // a newly selected track always opens its sheet
+  useEffect(() => { if (selected) setPanelOpen(true); }, [selected]);
   const [hovered, setHovered] = useState(null);
   const [fan, setFan] = useState(null);       // open fan, or null
   const fanRef = useRef(null);
@@ -778,7 +784,7 @@ function MusicNetworkInner() {
     const x = gx * t.k + t.x, y = gy * t.k + t.y;
     const near = S.map.nodesNear(x, y, FAN_REACH, FAN_MAX + 1);
     if (!near.length) { setFan(null); return; }
-    if (near.length === 1) { setFan(null); setSelected(near[0].d); return; }
+    if (near.length === 1) { setFan(null); setSelected(near[0].d); setPanelOpen(true); return; }
     setFan({
       x, y, gx, gy,
       more: t.k < MAX_K * 0.95,
@@ -803,7 +809,9 @@ function MusicNetworkInner() {
     const { map, nnGap } = S;
     const t = map.transform;
     const near = map.nodesNear(x, y, TOUCH_SLOP, 2);
-    const choose = (d) => setSelected((prev) => (d && !(prev && prev.id === d.id) ? d : null));
+    // a tap on the selected track itself reopens its sheet (it no longer
+    // toggles the selection off: a tap on the void or Reset does that)
+    const choose = (d) => { setSelected(d); if (d) setPanelOpen(true); };
     // nothing within a fingertip: same as before, a tap on the void clears
     if (!near.length) { choose(null); return; }
     // a precise hit: finger on the disc and the runner-up clearly farther
@@ -867,7 +875,7 @@ function MusicNetworkInner() {
 
   const pickTrack = useCallback((id) => {
     const n = GRAPH.nodes.find((x) => x.id === id);
-    if (n) setSelected(n);
+    if (n) { setSelected(n); setPanelOpen(true); }
   }, []);
 
   // ▶ Play on the active card: re-shows route + player (even after a Reset or
@@ -894,6 +902,7 @@ function MusicNetworkInner() {
     const n = GRAPH.nodes.find((x) => x.id === id);
     if (!n) return;
     setSelected(n);
+    setPanelOpen(true);
     const S = simRef.current;
     const nd = S && S.nodesById.get(id);
     if (nd && nd.x != null) {
@@ -1056,15 +1065,15 @@ function MusicNetworkInner() {
         <FanPicker
           fan={fan}
           dims={dims}
-          onPick={(d) => { setFan(null); setSelected(d); }}
+          onPick={(d) => { setFan(null); setSelected(d); setPanelOpen(true); }}
           onZoomIn={fanZoomIn}
         />
       )}
 
-      {selected && (
+      {selected && (!isMobile || panelOpen) && (
         <DetailPanel
           track={selected}
-          onClose={() => setSelected(null)}
+          onClose={() => (isMobile ? setPanelOpen(false) : setSelected(null))}
           isMobile={isMobile}
           reserveBottom={playTracks.length ? playerH + 36 : 20}
           moodOpen={moodOpen} setMoodOpen={setMoodOpen}
@@ -1075,6 +1084,15 @@ function MusicNetworkInner() {
       )}
 
       {!isMobile && hovered && !selected && <HoverCard track={hovered} />}
+
+      {isMobile && selected && !panelOpen && !chatOpen && !fan && (
+        <SelectedPill
+          track={selected}
+          onOpen={() => setPanelOpen(true)}
+          onClear={() => setSelected(null)}
+          bottom={76 + (playTracks.length ? playerH + 16 : 0)}
+        />
+      )}
 
       <PlaylistHub
         open={chatOpen}

@@ -91,3 +91,49 @@ export function HoverCard({ track }) {
     </div>
   );
 }
+
+// Mobile: the selected track while its detail sheet is closed. Closing the
+// sheet only hides it — the selection (halo, neighbours, labels) stays on the
+// map, and this pill above the Playlist launcher brings the sheet back (tap)
+// or clears the selection (✕).
+export function SelectedPill({ track, onOpen, onClear, bottom }) {
+  return (
+    <div
+      style={{
+        position: "absolute", left: "50%", transform: "translateX(-50%)",
+        bottom: `calc(${bottom}px + env(safe-area-inset-bottom))`, zIndex: 31,
+        display: "flex", alignItems: "center", maxWidth: "88vw",
+        background: "rgba(255,255,255,0.9)", backdropFilter: "blur(8px)",
+        border: `1px solid ${MUTED}`, borderRadius: 22,
+        boxShadow: "0 4px 16px rgba(0,0,0,0.12)",
+      }}
+    >
+      <button
+        onClick={onOpen}
+        aria-label={`Show details: ${track.title} — ${track.artist}`}
+        style={{
+          display: "flex", alignItems: "center", gap: 8, minWidth: 0, minHeight: 44,
+          border: "none", background: "transparent", cursor: "pointer",
+          padding: "0 4px 0 14px", color: INK, WebkitTapHighlightColor: "transparent",
+        }}
+      >
+        <span style={{ width: 10, height: 10, flex: "0 0 10px", borderRadius: "50%", background: gColor(track.genre), boxShadow: "0 0 0 2px rgba(31,182,232,0.55)" }} />
+        <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontFamily: "'Spectral', Georgia, serif", fontSize: 14 }}>
+          {track.title}
+          <span style={{ color: MUTED }}> — {track.artist}</span>
+        </span>
+        <span aria-hidden="true" style={{ flex: "0 0 auto", color: MUTED, fontSize: 12 }}>▴</span>
+      </button>
+      <button
+        onClick={onClear}
+        aria-label="Clear selection"
+        style={{
+          flex: "0 0 44px", width: 44, height: 44, border: "none", background: "transparent",
+          color: MUTED, fontSize: 18, cursor: "pointer", WebkitTapHighlightColor: "transparent",
+        }}
+      >
+        ×
+      </button>
+    </div>
+  );
+}
