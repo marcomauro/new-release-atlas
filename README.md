@@ -76,6 +76,11 @@ npm run preview    # serves dist/ locally for a realistic check
   in a crowded cluster zooms toward it, then fans the 8 nearest tracks out
   with their names to pick from. The fan's **＋** brings the map 2× closer,
   where dots can be tapped directly; a pan or pinch closes the fan.
+- **Selection survives the sheet** (mobile): closing a track's detail sheet keeps
+  it selected on the map (halo, neighbours, labels); a pill above the Playlist
+  button reopens the sheet or clears the selection, and tapping the selected
+  dot reopens it too. On desktop the docked card leaves the map visible, so
+  closing it still deselects.
 - **Two-step hover** (desktop): the track's name shows at once; its
   neighbours and edges light up only after the pointer rests ~0.5 s on it,
   so sweeping the mouse across the map no longer flashes it.
