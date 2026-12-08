@@ -75,7 +75,7 @@ export function fitTransform(pts, dims, m, { pad = 0, minK = 0.12, maxK = 1 } = 
 // group keeps a ring with chords — each track linked to the next `k` in
 // release order (first playlist, then id) — which stays connected and
 // cohesive with ~k·n edges. Only edges that are PURELY artist (no shared
-// genre or playlist component) can be dropped. Returns the Set of the
+// genre component) can be dropped. Returns the Set of the
 // link indices to drop; the data (and so the playlist walk, which reads
 // GRAPH.links) is untouched.
 export function sparseArtistDrops(nodes, links, { maxClique = 5, k = 2 } = {}) {
@@ -105,8 +105,8 @@ export function sparseArtistDrops(nodes, links, { maxClique = 5, k = 2 } = {}) {
   const drops = new Set();
   if (!big) return drops;
   links.forEach((l, li) => {
-    const c = l.c || [0, 0, 0, 0];
-    if (!(c[0] > 0) || c[1] + c[2] + c[3] > 0) return;
+    const c = l.c || [0, 0, 0];
+    if (!(c[0] > 0) || (c[1] || 0) + (c[2] || 0) > 0) return;
     const s = idx.get(l.source.id ?? l.source);
     const t = idx.get(l.target.id ?? l.target);
     if (!keep.has(key(s, t))) drops.add(li);

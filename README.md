@@ -1,15 +1,15 @@
 # New Release Atlas
 
 Interactive **force-directed map** of my music archive (New Release Playlists).
-Each node is a track; edges connect tracks that share an artist, a genre, or a
-playlist. Node colour is the **inferred primary genre**; a radial force separates
+Each node is a track; edges connect tracks that share an artist, or tracks of
+the same genre that sound alike (closest mood). Node colour is the **inferred primary genre**; a radial force separates
 the genres in space, forming clusters.
 
 Static app: **Vite + React + D3**, with automatic deploy to **GitHub Pages**.
 Data is loaded **at runtime** via `fetch` from `graph.json` (not inlined in the
 bundle).
 
-Current state: **1103 tracks · 10265 edges · 12 genres** (playlists #1–#52 + 1 extra, updated 2026-11-23).
+Current state: **1103 tracks · 6679 edges · 12 genres** (playlists #1–#52 + 1 extra, updated 2026-11-23).
 
 Live: https://marcomauro.github.io/new-release-atlas/
 
@@ -135,9 +135,9 @@ Sliders (shared between the track panel and the chat) let you steer how the
 playlist path is grown, without rebuilding the graph:
 
 - **Route weights** — relative pull of each link type:
-  Primary genre · Artist · Secondary genre · Same playlist.
-  Defaults (the layout's original hierarchy): `artist 3.0 · primary 1.2 ·
-  secondary 0.6 · playlist 0.3`.
+  Primary genre · Artist · Secondary genre.
+  Defaults (the layout's hierarchy): `artist 3.0 · primary 1.2 ·
+  secondary 0.6`.
 - **Variety (random)** — injects controlled randomness into the traversal.
 - **Mood** — an *influence* slider plus per-axis targets
   (energy / valence / danceability / acousticness / instrumentalness, 0–1) that
@@ -327,7 +327,7 @@ reads). Every track carries the full enrichment: `genres`/`genre_primary`
 
 ### `graph.json` schema
 
-Compact "format 2": links reference nodes by **integer index** and carry no
+Compact "format 3": links reference nodes by **integer index** and carry no
 `weight`; nodes carry no `url`. The front-end hydrates at load time
 (`hydrateGraph` in `MusicNetwork.jsx`): indices → ids, `weight` recomputed from
 `c` × `meta.linkWeights`, `url` derived from the id. ~40% smaller payload; old
@@ -348,23 +348,34 @@ full-format files still load fine.
     "year?", "popularity?",
     "yt?"                                    // YouTube videoId (data/sources.json + overrides)
   }],
-  "links": [{ "source": nodeIndex, "target": nodeIndex, "c": [artist, primary, secondary, playlist] }],
+  "links": [{ "source": nodeIndex, "target": nodeIndex, "c": [artist, primary, secondary] }],
   "genres": ["...ordered by frequency = cluster index..."],
-  "meta": { "format": 2, "unique_tracks", "edges", "genres", "playlists", "playlist_range", "updated", "linkWeights",
+  "meta": { "format": 3, "unique_tracks", "edges", "genres", "playlists", "playlist_range", "updated", "linkWeights",
             "sources": { "youtube": n } }    // playable tracks per listening source
 }
 ```
 
 ### How the edges are built
 
-Each edge keeps its components separately in `c = [artist, primary, secondary,
-playlist]`, so the front-end can re-weight on the fly. The default weights
+Each edge keeps its components separately in `c = [artist, primary,
+secondary]`, so the front-end can re-weight on the fly. The default weights
 (`meta.linkWeights`, used for the layout and as the initial slider values):
 
-- **shared artist** → strong link (`3.0`)
-- **shared primary genre** → medium link, sparse kNN (`1.2`)
-- **shared secondary genre** → light link (`0.6`)
-- **same playlist** → weak link, sliding window (`0.3`)
+- **shared artist** → strong link (`3.0`): every pair of tracks with an
+  artist in common (features and remixers included);
+- **shared primary genre** → medium link (`1.2`): each track is linked to the
+  **3 most similar** tracks of its primary genre (2 if the genre has ≤ 10 tracks);
+- **secondary genre** → light link (`0.6`): each track is linked to the
+  **2 most similar** tracks whose primary genre is its secondary genre.
+
+*Similar* means the closest in the 5 mood parameters (energy, valence,
+danceability, acousticness, instrumentalness): Euclidean distance, ties broken
+by track id, so the graph is identical on every rebuild. Nothing is random.
+
+Appearing in the **same playlist does not create a link**: the playlists a track
+appears in stay a node attribute (detail panel, era), not an edge. Since
+format 3 the `c` array has no playlist component; a format-2 `graph.json` still
+loads, its 4th component is ignored.
 
 ---
 

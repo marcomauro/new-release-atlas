@@ -12,7 +12,7 @@ import { hydrateGraph } from "../src/graph/hydrate.js";
 import { buildFromSeed, buildPlaylist } from "../src/playlist.js";
 
 const node = (id, artist, playlist = 1) => ({ id, artist, artists: [artist], playlists: [playlist] });
-const artistLink = (s, t) => ({ source: s, target: t, c: [1, 0, 0, 0] });
+const artistLink = (s, t) => ({ source: s, target: t, c: [1, 0, 0] });
 const clique = (ids) => ids.flatMap((a, i) => ids.slice(i + 1).map((b) => artistLink(a, b)));
 
 test("fitTransform frames the points inside the free area", () => {
@@ -53,10 +53,10 @@ test("a prolific artist keeps a connected ring with chords", () => {
   assert.equal(seen.size, ids.length);
 });
 
-test("edges that also share a genre or a playlist are never dropped", () => {
+test("edges that also share a genre are never dropped", () => {
   const ids = Array.from({ length: 8 }, (_, i) => "m" + i);
   const nodes = ids.map((id) => node(id, "Big"));
-  const links = clique(ids).map((l) => ({ ...l, c: [1, 1, 0, 0] }));
+  const links = clique(ids).map((l) => ({ ...l, c: [1, 1, 0] }));
   assert.equal(sparseArtistDrops(nodes, links).size, 0);
 });
 
@@ -82,7 +82,7 @@ test("thinning the real graph leaves the data and the playlists untouched", () =
   assert.ok(drops.size > 0);
   for (const i of drops) {
     const c = GRAPH.links[i].c;
-    assert.ok(c[0] > 0 && c[1] + c[2] + c[3] === 0, "only pure artist edges are thinned");
+    assert.ok(c[0] > 0 && c[1] + c[2] === 0, "only pure artist edges are thinned");
   }
   assert.equal(JSON.stringify(GRAPH.links), before);
   assert.deepEqual([fromSeed(), fromText()], routes);

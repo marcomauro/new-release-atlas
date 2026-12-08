@@ -16,7 +16,7 @@ Lo script è idempotente (solo stdlib): rigenera l'intero grafo dallo stato
 corrente dell'archivio. Per aggiornare la mappa basta estendere l'archivio
 e rilanciarlo.
 
-Schema di output (formato 2, compatto — il front-end idrata al load:
+Schema di output (formato 3, compatto — il front-end idrata al load:
 url dei nodi ricostruito dall'id, weight degli archi ricalcolato da c):
     {
       "nodes": [{id,title,artist,artists,duration,duration_sec,
@@ -27,13 +27,24 @@ url dei nodi ricostruito dall'id, weight degli archi ricalcolato da c):
                  yt?,                                                                    # videoId YouTube (data/sources.json)
                  bpm?,key?,mode?,camelot?,energy?,valence?,                              # audio
                  danceability?,acousticness?,instrumentalness?,year?,popularity?}],
-      # ogni arco tiene i COMPONENTI separati in c=[artista,primario,secondario,playlist]
+      # ogni arco tiene i COMPONENTI separati in c=[artista,primario,secondario]
       # così il front-end può ri-pesare al volo; source/target = indici in nodes.
       "links": [{source,target,c}],
       "genres": [genre, ...],   # ordinati per frequenza (= indice cluster/community)
       "meta":   {unique_tracks,edges,genres,playlists,playlist_range,updated,linkWeights}
     }
 I campi con "?" sono presenti solo quando veri/disponibili (degradazione morbida).
+
+Legami (archi) — tre motivi, nessuno casuale:
+  1. artista condiviso: tutte le coppie di brani con un artista in comune;
+  2. genere primario: ogni brano -> i k brani PIU' SIMILI dello stesso genere
+     primario (k = 3, o 2 se il genere ha <= 10 brani);
+  3. genere secondario: ogni brano -> i 2 brani PIU' SIMILI fra quelli il cui
+     genere primario e' il suo secondario.
+La somiglianza e' la distanza euclidea sui 5 parametri di mood (energy,
+valence, danceability, acousticness, instrumentalness); a parita' di distanza
+decide l'id, quindi il grafo e' identico a ogni ricostruzione. L'essere nella
+stessa playlist NON crea legami: resta solo un attributo del nodo.
 
 Sorgenti di ascolto (opzionale): se esiste data/sources.json (generato da
 scripts/resolve_sources.py) i brani con un match YouTube confermato ricevono
@@ -44,7 +55,7 @@ riproducibili per sorgente.
 import argparse
 import json
 import os
-import random
+import math
 import re
 from collections import defaultdict, Counter
 from itertools import combinations
@@ -77,12 +88,28 @@ def title_flags(title: str) -> dict:
     return out
 
 
-# Pesi default dei legami — gerarchia ORIGINALE (quella con cui era stata
-# sviluppata la distribuzione del grafo):
-#   artista condiviso > genere primario > genere secondario > stessa playlist
+# Pesi default dei legami: artista condiviso > genere primario > genere secondario.
 # I componenti di ogni arco sono salvati separati ("c": [artista, primario,
-# secondario, playlist]) così il front-end puo' ri-pesare al volo.
-DEFAULT_LINK_WEIGHTS = {"primary": 1.2, "artist": 3.0, "secondary": 0.6, "playlist": 0.3}
+# secondario]) così il front-end puo' ri-pesare al volo.
+DEFAULT_LINK_WEIGHTS = {"primary": 1.2, "artist": 3.0, "secondary": 0.6}
+
+# Dimensioni della somiglianza tra brani (parametri di mood 0–1). Un valore
+# mancante (archivi legacy) vale 0.5, il centro della scala.
+MOOD_DIMS = ("energy", "valence", "danceability", "acousticness", "instrumentalness")
+
+
+def mood_vector(n: dict) -> tuple:
+    audio = n.get("audio") or {}
+    return tuple(float(audio[d]) if audio.get(d) is not None else 0.5 for d in MOOD_DIMS)
+
+
+def nearest(nid: str, candidates, vec: dict, k: int) -> list:
+    """I k candidati piu' vicini a nid (distanza euclidea sul mood), escluso nid
+    stesso; a parita' di distanza vince l'id minore (risultato deterministico)."""
+    v = vec[nid]
+    pool = [c for c in candidates if c != nid]
+    pool.sort(key=lambda c: (math.dist(v, vec[c]), c))
+    return pool[:k]
 
 
 _RE_ISODATE = re.compile(r"\b(\d{4}-\d{2}-\d{2})")
@@ -126,7 +153,7 @@ def load_sources(sources_path: str = SOURCES, overrides_path: str = OVERRIDES) -
     return {"youtube": yt}
 
 
-def build(archive: dict, seed: int = 7, sources: dict = None) -> dict:
+def build(archive: dict, sources: dict = None) -> dict:
     tracks = archive["tracks_flat"]
 
     # --- dedup per track id, accumulando le playlist di apparizione ---
@@ -167,9 +194,9 @@ def build(archive: dict, seed: int = 7, sources: dict = None) -> dict:
         by_id[tid]["playlists"].add(t["playlist_number"])
 
     nodes = list(by_id.values())
-    rng = random.Random(seed)
-    # archi scomposti per CATEGORIA: c = [artista, genere_primario, genere_secondario, playlist]
-    comp = defaultdict(lambda: [0, 0, 0, 0])
+    vec = {n["id"]: mood_vector(n) for n in nodes}
+    # archi scomposti per CATEGORIA: c = [artista, genere_primario, genere_secondario]
+    comp = defaultdict(lambda: [0, 0, 0])
 
     # 1) artista condiviso ------------------------------------------------
     artist_to = defaultdict(list)
@@ -180,7 +207,7 @@ def build(archive: dict, seed: int = 7, sources: dict = None) -> dict:
         for x, y in combinations(sorted(set(ids)), 2):
             comp[tuple(sorted((x, y)))][0] += 1
 
-    # 2) genere primario condiviso (kNN sparso) ---------------------------
+    # 2) genere primario condiviso: i k vicini piu' simili (kNN sul mood) ---
     genre_to = defaultdict(list)
     for n in nodes:
         genre_to[n["genre_primary"]].append(n["id"])
@@ -190,34 +217,21 @@ def build(archive: dict, seed: int = 7, sources: dict = None) -> dict:
             continue
         k = 3 if len(ids) > 10 else 2
         for nid in ids:
-            peers = rng.sample([x for x in ids if x != nid], min(k, len(ids) - 1))
-            for p in peers:
+            for p in nearest(nid, ids, vec, k):
                 comp[tuple(sorted((nid, p)))][1] += 1
 
-    # 3) genere secondario condiviso --------------------------------------
+    # 3) genere secondario: i 2 piu' simili fra chi lo ha come primario ----
     for n in nodes:
         if len(n["genres"]) < 2:
             continue
         sec = n["genres"][1]
-        cand = [x for x in genre_to.get(sec, []) if x != n["id"]]
-        for p in rng.sample(cand, min(2, len(cand))):
+        for p in nearest(n["id"], genre_to.get(sec, []), vec, 2):
             comp[tuple(sorted((n["id"], p)))][2] += 1
-
-    # 4) stessa playlist (finestra scorrevole) ----------------------------
-    pl_to = defaultdict(list)
-    for n in nodes:
-        for p in n["playlists"]:
-            pl_to[p].append(n["id"])
-    for ids in pl_to.values():
-        ids = sorted(set(ids))
-        for i in range(len(ids)):
-            for j in range(i + 1, min(i + 3, len(ids))):
-                comp[tuple(sorted((ids[i], ids[j])))][3] += 1
 
     # peso totale di un arco dai componenti, coi pesi default (per layout + degree)
     W = DEFAULT_LINK_WEIGHTS
     def edge_weight(c):
-        return c[0] * W["artist"] + c[1] * W["primary"] + c[2] * W["secondary"] + c[3] * W["playlist"]
+        return c[0] * W["artist"] + c[1] * W["primary"] + c[2] * W["secondary"]
 
     # --- indice cluster = genere ordinato per frequenza ------------------
     genre_order = [g for g, _ in Counter(n["genre_primary"] for n in nodes).most_common()]
@@ -264,7 +278,7 @@ def build(archive: dict, seed: int = 7, sources: dict = None) -> dict:
 
     yt_ids = (sources or {}).get("youtube") or {}
 
-    # Formato 2 (compatto): l'url è derivabile dall'id (lo ricostruisce il
+    # Formato compatto: l'url è derivabile dall'id (lo ricostruisce il
     # front-end all'idratazione), quindi non viene emesso.
     out_nodes = [{
         "id": n["id"], "title": n["title"], "artist": n["primary_artist"],
@@ -284,7 +298,7 @@ def build(archive: dict, seed: int = 7, sources: dict = None) -> dict:
         **({"yt": yt_ids[n["id"]]} if n["id"] in yt_ids else {}),
     } for n in nodes]
 
-    # Formato 2 (compatto): source/target = INDICI in nodes (non gli id da 22
+    # Formato compatto: source/target = INDICI in nodes (non gli id da 22
     # char) e niente weight (il front-end lo ricalcola da c × linkWeights
     # all'idratazione). Dimezza il peso degli archi nel JSON.
     node_index = {n["id"]: i for i, n in enumerate(out_nodes)}
@@ -309,9 +323,10 @@ def build(archive: dict, seed: int = 7, sources: dict = None) -> dict:
         "links": out_links,
         "genres": genre_order,
         "meta": {
-            # formato 2 = compatto: archi con indici, niente weight/url
-            # (il front-end idrata al load; vedi hydrateGraph in MusicNetwork.jsx)
-            "format": 2,
+            # formato 3 = compatto (archi con indici, niente weight/url) e
+            # c a 3 componenti, senza "stessa playlist" (il front-end idrata al
+            # load; vedi hydrateGraph in src/graph/hydrate.js)
+            "format": 3,
             "unique_tracks": len(out_nodes),
             "edges": len(out_links),
             "genres": len(genre_order),
@@ -335,7 +350,6 @@ def main():
     # ricco al più povero (enriched → features → genres).
     ap.add_argument("--input", default=None)
     ap.add_argument("--output", default="public/graph.json")
-    ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--sources", default=SOURCES, help="match per piattaforma (resolve_sources.py)")
     ap.add_argument("--overrides", default=OVERRIDES, help="correzioni manuali dei match")
     args = ap.parse_args()
@@ -351,7 +365,7 @@ def main():
     with open(inp, encoding="utf-8") as f:
         archive = json.load(f)
 
-    graph = build(archive, seed=args.seed, sources=load_sources(args.sources, args.overrides))
+    graph = build(archive, sources=load_sources(args.sources, args.overrides))
 
     with open(args.output, "w", encoding="utf-8") as f:
         json.dump(graph, f, ensure_ascii=False, separators=(",", ":"))
