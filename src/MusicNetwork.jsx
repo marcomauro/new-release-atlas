@@ -48,6 +48,15 @@ const MOBILE_ZOOM_EXP = 0.4;
 // boost is smaller — a hub can emphasize 40 neighbours at once.
 const ROUTE_NODE_SPACING = 12;
 const SELECT_NODE_SPACING = 8;
+// Collision padding (graph units) between tracks: the breathing room inside a
+// cluster. Measured at the whole-map fit (2026-12-08): on a phone the zoom
+// stays ~0.43 (the genre anchors scale with the screen), so the padding turns
+// straight into pixels — 0.5 → 1.5 widens the typical gap between neighbours
+// 6.0 → 6.7 px (+12%) with the islands as far apart as before (2.5 would make
+// neighbouring clusters almost touch). Desktop 1.5 → 2.0: gap 15.8 → 16.7 px
+// (+5%), islands still ~40 px apart (2.5 dropped that to ~31 px).
+const COLLIDE_PAD_MOBILE = 1.5;
+const COLLIDE_PAD_DESKTOP = 2.0;
 // Screen margins (px) kept free of map when fitting the WHOLE map: the header
 // and legend column on the left (desktop) or the stacked header on top
 // (mobile), and the Playlist launcher at the bottom.
@@ -430,7 +439,7 @@ function MusicNetworkInner() {
     // emphasis effect via sim.force("collide").radius(...).
     const collideRadius = (d) =>
       rScale(d.degree) +
-      (isMobile ? 0.5 : 1.5) +
+      (isMobile ? COLLIDE_PAD_MOBILE : COLLIDE_PAD_DESKTOP) +
       hashJitter(d.id) * (isMobile ? 1 : 4) +
       (routeBoostRef.current && routeBoostRef.current.ids.has(d.id) ? routeBoostRef.current.extra : 0);
 
@@ -489,8 +498,8 @@ function MusicNetworkInner() {
       // Adaptive: full pull for duos, tamed for prolific artists (see layout.js).
       .force("artistCohesion", clusterForce((n) => n.genre + "|" + n.artist, 0.15, (n) => 1 / Math.sqrt(Math.max(1, n / 2))))
       // Collisione = leva per separare i nodi densi senza "aprire" il cluster
-      // (link e coesione lo tengono comunque unito). Padding piccolo (mobile 0.5,
-      // desktop 1.5) -> blob COMPATTI cosi' le isole di genere restano staccate;
+      // (link e coesione lo tengono comunque unito). Padding contenuto
+      // (COLLIDE_PAD_*) -> blob compatti cosi' le isole di genere restano staccate;
       // il jitter sul raggio resta alto (dischi disuguali) per rompere il
       // reticolo esagonale. strength/iterations alti fanno rispettare la spaziatura.
       .force(
