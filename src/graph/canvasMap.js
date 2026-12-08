@@ -17,15 +17,15 @@ const FONT = "'Spectral', Georgia, serif";
 const linkWidth = (w) => Math.min(2, 0.3 + w * 0.1);
 
 export function createCanvasMap(canvas, { nodes, links, radius }) {
-  const mainCtx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d");
   const N = nodes.length;
   const lw = links.map((l) => linkWidth(l.weight));
   // links incident to each node index (hover highlight)
   const incident = Array.from({ length: N }, () => []);
   let incidentReady = false;
 
-  let dims = { w: 0, h: 0 }, mainDpr = 1;
-  let cam = { x: 0, y: 0, k: 1 };
+  let dims = { w: 0, h: 0 }, dpr = 1;
+  let t = { x: 0, y: 0, k: 1 };
   let view = null;          // structural state, see setView()
   // { index, nbr: Set<index>, light } — overrides the view. A light hover
   // only rings and names the node; a full one also lights its neighbours
@@ -99,14 +99,11 @@ export function createCanvasMap(canvas, { nodes, links, radius }) {
   }
 
   // ---- painting ------------------------------------------------------------
-  // Paints the scene. By default on the map's own canvas with the current
-  // transform; the touch loupe calls it on its own small canvas with a
-  // magnified transform (same view, hover and labels).
-  function draw(ctx = mainCtx, t = cam, dpr = mainDpr) {
+  function draw() {
     if (!linkBuckets) rebuild();
     const { k } = t;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * t.x, dpr * t.y);
     ctx.lineCap = "butt";
 
@@ -225,12 +222,12 @@ export function createCanvasMap(canvas, { nodes, links, radius }) {
     },
     resize(w, h) {
       dims = { w, h };
-      mainDpr = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width = Math.round(w * mainDpr);
-      canvas.height = Math.round(h * mainDpr);
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
       api.requestDraw();
     },
-    setTransform(tr) { cam = { x: tr.x, y: tr.y, k: tr.k }; api.requestDraw(); },
+    setTransform(tr) { t = { x: tr.x, y: tr.y, k: tr.k }; api.requestDraw(); },
     // view: { nodeAlpha, interactive, strokeW, strokeC, glow, labelAlpha } per
     // node index, { linkAlpha } per link index, plus showRoute
     setView(v) { view = v; showRoute = v.showRoute; linkBuckets = null; api.requestDraw(); },
@@ -241,12 +238,11 @@ export function createCanvasMap(canvas, { nodes, links, radius }) {
     setLabelOffsets(m) { labelOffsets = m; api.requestDraw(); },
     // on-screen width of a node's full label ("title — artist") at the current size
     measureLabel(d) {
-      mainCtx.font = `${labelPx}px ${FONT}`;
-      return mainCtx.measureText(d.title + " — " + d.artist).width;
+      ctx.font = `${labelPx}px ${FONT}`;
+      return ctx.measureText(d.title + " — " + d.artist).width;
     },
     // the interactive node under a screen point (nearest one if several)
     nodeAt(px, py) {
-      const t = cam;
       const x = (px - t.x) / t.k, y = (py - t.y) / t.k;
       let best = null, bestD = Infinity;
       for (let i = 0; i < N; i++) {
@@ -257,10 +253,9 @@ export function createCanvasMap(canvas, { nodes, links, radius }) {
       return best;
     },
     // Touch picking: the interactive nodes whose disc comes within rPx SCREEN
-    // pixels of the point, nearest first (distance to the disc edge, so a
-    // big node is as easy to hit as its size suggests). At most `max`.
+    // pixels of the point, nearest first (distance to the disc's edge, so a
+    // big node is as easy to hit as it looks). At most `max`.
     nodesNear(px, py, rPx, max = 12) {
-      const t = cam;
       const x = (px - t.x) / t.k, y = (py - t.y) / t.k;
       const out = [];
       for (let i = 0; i < N; i++) {
@@ -269,20 +264,10 @@ export function createCanvasMap(canvas, { nodes, links, radius }) {
         const edge = Math.max(0, Math.hypot(d.x - x, d.y - y) - radius(d)) * t.k;
         if (edge <= rPx) out.push({ d, dist: edge });
       }
-      out.sort((a, b) => a.dist - b.dist);
+      out.sort((p, q) => p.dist - q.dist);
       return out.slice(0, max);
     },
-    // Loupe: paint the map on `target` (a square canvas of cssSize px) as
-    // seen magnified `mag` times around the screen point (px, py).
-    renderLoupe(target, px, py, mag, cssSize) {
-      const d = Math.min(2, window.devicePixelRatio || 1);
-      const px2 = Math.round(cssSize * d);
-      if (target.width !== px2) { target.width = px2; target.height = px2; }
-      const k = cam.k * mag;
-      const gx = (px - cam.x) / cam.k, gy = (py - cam.y) / cam.k;
-      draw(target.getContext("2d"), { k, x: cssSize / 2 - gx * k, y: cssSize / 2 - gy * k }, d);
-    },
-    get transform() { return cam; },
+    get transform() { return t; },
     get dims() { return dims; },
   };
   // Spectral arrives after the first paint: repaint the labels with it
