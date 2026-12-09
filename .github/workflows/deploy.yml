@@ -85,3 +85,26 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # New Release Radio walks this graph.json at runtime. Right after a deploy, tell
+  # it to re-check (scripts/archive_check.mjs there): a change to the map that the
+  # radio cannot walk fails the radio's workflow within minutes, not the next day.
+  # Needs the RADIO_DISPATCH_TOKEN secret: a fine-grained token with access to
+  # marcomauro/new-release-radio only, permission "Contents: read and write"
+  # (that is what repository_dispatch requires). Without it the step is skipped
+  # and the radio's daily run is the check.
+  notify-radio:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch atlas-updated to New Release Radio
+        env:
+          GH_TOKEN: ${{ secrets.RADIO_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::RADIO_DISPATCH_TOKEN not set — the radio will check on its daily run"
+            exit 0
+          fi
+          gh api repos/marcomauro/new-release-radio/dispatches \
+            -f event_type=atlas-updated \
+            -f "client_payload[sha]=${{ github.sha }}"

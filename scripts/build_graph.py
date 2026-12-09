@@ -93,6 +93,13 @@ def title_flags(title: str) -> dict:
 # secondario]) così il front-end puo' ri-pesare al volo.
 DEFAULT_LINK_WEIGHTS = {"primary": 1.2, "artist": 3.0, "secondary": 0.6}
 
+# I tipi di legame, NELL'ORDINE dei componenti di "c". Pubblicati in
+# meta.components: chi consuma graph.json (New Release Radio) li legge da qui
+# invece di dedurli dal numero di formato, quindi aggiungere, togliere o
+# riordinare un tipo di legame si eredita senza toccare i consumatori.
+# Ogni tipo DEVE avere un peso in DEFAULT_LINK_WEIGHTS (lo verifica build()).
+LINK_COMPONENTS = ("artist", "primary", "secondary")
+
 # Dimensioni della somiglianza tra brani (parametri di mood 0–1). Un valore
 # mancante (archivi legacy) vale 0.5, il centro della scala.
 MOOD_DIMS = ("energy", "valence", "danceability", "acousticness", "instrumentalness")
@@ -230,8 +237,10 @@ def build(archive: dict, sources: dict = None) -> dict:
 
     # peso totale di un arco dai componenti, coi pesi default (per layout + degree)
     W = DEFAULT_LINK_WEIGHTS
+    if set(W) != set(LINK_COMPONENTS):
+        raise ValueError(f"linkWeights {sorted(W)} != components {sorted(LINK_COMPONENTS)}")
     def edge_weight(c):
-        return c[0] * W["artist"] + c[1] * W["primary"] + c[2] * W["secondary"]
+        return sum(c[i] * W[k] for i, k in enumerate(LINK_COMPONENTS))
 
     # --- indice cluster = genere ordinato per frequenza ------------------
     genre_order = [g for g, _ in Counter(n["genre_primary"] for n in nodes).most_common()]
@@ -337,6 +346,8 @@ def build(archive: dict, sources: dict = None) -> dict:
             # pesi default per categoria; il front-end li usa come valori iniziali
             # dei controlli "pesi del percorso" e per ricalcolare i legami al volo.
             "linkWeights": DEFAULT_LINK_WEIGHTS,
+            # i tipi di legame nell'ordine di "c" (vedi LINK_COMPONENTS)
+            "components": list(LINK_COMPONENTS),
             # brani riproducibili per sorgente di ascolto (il front-end offre
             # YouTube solo se > 0)
             "sources": {"youtube": sum(1 for n in out_nodes if "yt" in n)},

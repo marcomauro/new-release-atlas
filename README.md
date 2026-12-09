@@ -351,6 +351,7 @@ full-format files still load fine.
   "links": [{ "source": nodeIndex, "target": nodeIndex, "c": [artist, primary, secondary] }],
   "genres": ["...ordered by frequency = cluster index..."],
   "meta": { "format": 3, "unique_tracks", "edges", "genres", "playlists", "playlist_range", "updated", "linkWeights",
+            "components": ["artist", "primary", "secondary"],   // link kinds, in the order of c
             "sources": { "youtube": n } }    // playable tracks per listening source
 }
 ```
@@ -376,6 +377,12 @@ Appearing in the **same playlist does not create a link**: the playlists a track
 appears in stay a node attribute (detail panel, era), not an edge. Since
 format 3 the `c` array has no playlist component; a format-2 `graph.json` still
 loads, its 4th component is ignored.
+
+`meta.components` names the link kinds in the order of `c`
+(`LINK_COMPONENTS` in `scripts/build_graph.py`). New Release Radio reads it to
+know what a link is made of, so a change to the kinds of link is inherited by
+the radio without touching it; after every deploy the workflow pings the radio
+(`atlas-updated`), which re-checks that it can still walk the new graph.
 
 ---
 
