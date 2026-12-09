@@ -58,6 +58,21 @@ class LinkTest(unittest.TestCase):
         self.assertEqual(links_by_pair(g), {("A", "B"): [1, 2, 0]})
         self.assertEqual(g["meta"]["linkWeights"], {"primary": 1.2, "artist": 3.0, "secondary": 0.6})
         self.assertEqual(g["meta"]["format"], 3)
+        self.assertEqual(g["meta"]["components"], ["artist", "primary", "secondary"])
+
+    def test_components_match_link_weights_and_c(self):
+        # il contratto con i consumatori (New Release Radio): ogni tipo dichiarato
+        # ha un peso, ogni arco ha esattamente un componente per tipo
+        g = build_graph.build(archive_of([
+            occ("A", "X", ["jazz", "soul"], CALM),
+            occ("B", "X", ["jazz"], CALM),
+            occ("C", "Y", ["soul"], LOUD),
+        ]))
+        comps = g["meta"]["components"]
+        self.assertEqual(set(comps), set(g["meta"]["linkWeights"]))
+        self.assertTrue(g["links"])
+        for link in g["links"]:
+            self.assertEqual(len(link["c"]), len(comps))
 
     def test_primary_genre_links_go_to_most_similar(self):
         # 12 brani jazz (> 10 -> k = 3): 4 calmi, 8 energici. Ogni brano calmo
