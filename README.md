@@ -9,7 +9,7 @@ Static app: **Vite + React + D3**, with automatic deploy to **GitHub Pages**.
 Data is loaded **at runtime** via `fetch` from `graph.json` (not inlined in the
 bundle).
 
-Current state: **1103 tracks · 6679 edges · 12 genres** (playlists #1–#52 + 1 extra, updated 2026-11-23).
+Current state: **1134 tracks · 6945 edges · 12 genres** (playlists #1–#53 + 1 extra, updated 2026-12-10).
 
 Live: https://marcomauro.github.io/new-release-atlas/
 
