@@ -4,7 +4,7 @@
   "source_account": "Spotify",
   "generated_at": "2026-05-23T12:27:11.266084",
   "description": "Archivio strutturato delle 'New Release Playlist' di Marco Mauro, da consultare via AI per generare playlist tematiche o effettuare analisi.",
-  "playlist_range": "#1 - #52 (52 New Release Playlist consecutive) + 1 extra (#101)",
+  "playlist_range": "#1 - #53 (53 New Release Playlist consecutive) + 1 extra (#101)",
   "note_on_gaps": "Nessuno: il dataset copre integralmente le New Release Playlist da #12 a #36. Le #1-#11 e #13-#17 si chiamano 'New Release Friday #N', dalla #12 e #18 in poi 'New Release Playlist #N'. La '2025 Fav Album Playlist' e' una compilation tematica (extra), spostata fuori dalla sequenza NRP al playlist_number 101.",
   "schema_per_track": {
    "playlist_number": "int (numero progressivo della playlist di origine)",
@@ -27,9 +27,9 @@
    "bpm": "int | null (null = non verificabile, mai inventato)",
    "bpm_source": "string: 'verified' (fonti web) | 'estimated' (stima fondata) | 'unavailable'"
   },
-  "total_tracks_with_duplicates": 1128,
-  "unique_tracks": 1103,
-  "unique_artists": 999,
+  "total_tracks_with_duplicates": 1159,
+  "unique_tracks": 1134,
+  "unique_artists": 1018,
   "top_artists": [
    [
     "Brian Jackson",
@@ -56,12 +56,16 @@
     10
    ],
    [
+    "Matthew Herbert",
+    9
+   ],
+   [
     "Masters At Work",
     9
    ],
    [
-    "Matthew Herbert",
-    8
+    "TOMORA",
+    9
    ],
    [
     "Koralle",
@@ -77,10 +81,6 @@
    ],
    [
     "Charles Webster",
-    8
-   ],
-   [
-    "TOMORA",
     8
    ],
    [
@@ -166,8 +166,8 @@
   "enrichment_note": "Caratterizzazione musicale esperta aggiunta da Claude (giugno 2026): subgenres granulari, mood, mood_parameters (energy/valence/danceability/acousticness/instrumentalness, scala 0-1, stime qualitative da esperto), bpm (int o null) e bpm_source. bpm_source='verified' = confermato da fonti web DJ-pool (Beatsource, BPM Supreme, SongBPM, Tunebat); 'estimated' = stima fondata sul tempo tipico del brano/genere (presente solo dove molto affidabile, es. house 120-126); bpm=null dove non verificabile, mai inventato. I campi 'genres' e 'genre_primary' preesistenti (tassonomia a 12 macro-generi della pipeline new-release-atlas) sono INTOCCATI e restano la classificazione di riferimento.",
   "extended_at": "2026-06-11T09:12:01.887032",
   "extension_note": "Playlist #33 e #34 aggiunte a giugno 2026 con caratterizzazione esperta completa. Per queste 2 playlist anche genres/genre_primary sono assegnati dall'AI (coerenti con la tassonomia a 12 macro-generi della pipeline). Nota: 'Fainted Light' (Indra Lesmana) in #34 è un duplicato cross-playlist di #32 (stesso track ID).",
-  "merged_at": "2026-11-23T23:33:09Z",
-  "merge_note": "add_playlist.py: aggiunte ['#52'] (21 occorrenze, 21 brani nuovi)",
+  "merged_at": "2026-12-10T12:54:41Z",
+  "merge_note": "add_playlist.py: aggiunte ['#53'] (31 occorrenze, 31 brani nuovi)",
   "cross_playlist_duplicates": [
    {
     "spotify_track_id": "0ACrjHByr2GzPVTxKbDBix",
@@ -44370,6 +44370,1217 @@
       "danceability": 0.55,
       "acousticness": 0.35,
       "instrumentalness": 0.05
+     },
+     "bpm": null,
+     "bpm_source": "estimated"
+    }
+   ]
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "spotify_url": "https://open.spotify.com/playlist/1lu7rfAkN0vAdFEcacBani",
+   "description": "",
+   "date": null,
+   "track_count": 31,
+   "tracks": [
+    {
+     "position_in_playlist": 1,
+     "title": "Libera",
+     "artists": [
+      "Marla Kether",
+      "Margaridas"
+     ],
+     "primary_artist": "Marla Kether",
+     "duration": "4:55",
+     "duration_sec": 295,
+     "spotify_track_id": "0wubCyhuUq3NRB73PdPxiS",
+     "spotify_uri": "spotify:track:0wubCyhuUq3NRB73PdPxiS",
+     "spotify_url": "https://open.spotify.com/track/0wubCyhuUq3NRB73PdPxiS",
+     "genres": [
+      "world",
+      "uk-jazz"
+     ],
+     "genre_primary": "world",
+     "subgenres": [
+      "brazilian jazz",
+      "mpb",
+      "jazz-fusion",
+      "bossa nova"
+     ],
+     "mood": [
+      "warm",
+      "sunny",
+      "uplifting"
+     ],
+     "mood_parameters": {
+      "energy": 0.5,
+      "valence": 0.7,
+      "danceability": 0.55,
+      "acousticness": 0.6,
+      "instrumentalness": 0.3
+     },
+     "bpm": 96,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 2,
+     "title": "Little Feet - Live Version",
+     "artists": [
+      "Apparat"
+     ],
+     "primary_artist": "Apparat",
+     "duration": "8:33",
+     "duration_sec": 513,
+     "spotify_track_id": "4urSQgCa5bJxrncJj6V68e",
+     "spotify_uri": "spotify:track:4urSQgCa5bJxrncJj6V68e",
+     "spotify_url": "https://open.spotify.com/track/4urSQgCa5bJxrncJj6V68e",
+     "genres": [
+      "electronic",
+      "downtempo"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "electronic",
+      "live electronica",
+      "ambient techno",
+      "post-rock"
+     ],
+     "mood": [
+      "hypnotic",
+      "melancholic",
+      "expansive"
+     ],
+     "mood_parameters": {
+      "energy": 0.55,
+      "valence": 0.3,
+      "danceability": 0.5,
+      "acousticness": 0.3,
+      "instrumentalness": 0.6
+     },
+     "bpm": 118,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 3,
+     "title": "Interouternational - feat. Footsie",
+     "artists": [
+      "Joe Armon-Jones",
+      "Maxwell Owin",
+      "Footsie"
+     ],
+     "primary_artist": "Joe Armon-Jones",
+     "duration": "4:26",
+     "duration_sec": 266,
+     "spotify_track_id": "42NO5bpLfWIbOElYaECdSA",
+     "spotify_uri": "spotify:track:42NO5bpLfWIbOElYaECdSA",
+     "spotify_url": "https://open.spotify.com/track/42NO5bpLfWIbOElYaECdSA",
+     "genres": [
+      "uk-jazz",
+      "broken-beat"
+     ],
+     "genre_primary": "uk-jazz",
+     "subgenres": [
+      "uk jazz",
+      "nu jazz",
+      "grime",
+      "electronic jazz"
+     ],
+     "mood": [
+      "gritty",
+      "energetic",
+      "playful"
+     ],
+     "mood_parameters": {
+      "energy": 0.75,
+      "valence": 0.55,
+      "danceability": 0.7,
+      "acousticness": 0.3,
+      "instrumentalness": 0.3
+     },
+     "bpm": 140,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 4,
+     "title": "IWUDLYK",
+     "artists": [
+      "Modeselektor",
+      "KABEAUSHÉ"
+     ],
+     "primary_artist": "Modeselektor",
+     "duration": "2:49",
+     "duration_sec": 169,
+     "spotify_track_id": "0ETCwiSL7d6N9Wg4jJn5Gz",
+     "spotify_uri": "spotify:track:0ETCwiSL7d6N9Wg4jJn5Gz",
+     "spotify_url": "https://open.spotify.com/track/0ETCwiSL7d6N9Wg4jJn5Gz",
+     "genres": [
+      "electronic",
+      "hip-hop"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "electronic",
+      "bass music",
+      "techno",
+      "rap"
+     ],
+     "mood": [
+      "aggressive",
+      "dark",
+      "driving"
+     ],
+     "mood_parameters": {
+      "energy": 0.85,
+      "valence": 0.35,
+      "danceability": 0.75,
+      "acousticness": 0.05,
+      "instrumentalness": 0.2
+     },
+     "bpm": 130,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 5,
+     "title": "Going To The Movies",
+     "artists": [
+      "Meshell Ndegeocello"
+     ],
+     "primary_artist": "Meshell Ndegeocello",
+     "duration": "0:56",
+     "duration_sec": 56,
+     "spotify_track_id": "5dxVPeO5ZvRaHoQk8bKLbX",
+     "spotify_uri": "spotify:track:5dxVPeO5ZvRaHoQk8bKLbX",
+     "spotify_url": "https://open.spotify.com/track/5dxVPeO5ZvRaHoQk8bKLbX",
+     "genres": [
+      "neo-soul",
+      "jazz"
+     ],
+     "genre_primary": "neo-soul",
+     "subgenres": [
+      "soul",
+      "interlude",
+      "jazz-soul"
+     ],
+     "mood": [
+      "intimate",
+      "reflective"
+     ],
+     "mood_parameters": {
+      "energy": 0.25,
+      "valence": 0.5,
+      "danceability": 0.35,
+      "acousticness": 0.6,
+      "instrumentalness": 0.5
+     },
+     "bpm": null,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 6,
+     "title": "Don't Give Up",
+     "artists": [
+      "Gotts Street Park",
+      "anaiis"
+     ],
+     "primary_artist": "Gotts Street Park",
+     "duration": "4:27",
+     "duration_sec": 267,
+     "spotify_track_id": "4kSjbvKPIEVAG5cc1QDgV3",
+     "spotify_uri": "spotify:track:4kSjbvKPIEVAG5cc1QDgV3",
+     "spotify_url": "https://open.spotify.com/track/4kSjbvKPIEVAG5cc1QDgV3",
+     "genres": [
+      "neo-soul",
+      "soul-funk"
+     ],
+     "genre_primary": "neo-soul",
+     "subgenres": [
+      "r&b",
+      "retro soul",
+      "alt r&b",
+      "psych soul"
+     ],
+     "mood": [
+      "dreamy",
+      "warm",
+      "hopeful"
+     ],
+     "mood_parameters": {
+      "energy": 0.45,
+      "valence": 0.55,
+      "danceability": 0.6,
+      "acousticness": 0.45,
+      "instrumentalness": 0.1
+     },
+     "bpm": 88,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 7,
+     "title": "Sing",
+     "artists": [
+      "Michael Kiwanuka"
+     ],
+     "primary_artist": "Michael Kiwanuka",
+     "duration": "6:12",
+     "duration_sec": 372,
+     "spotify_track_id": "4dTf6qu0IVqLROkGCoM2yt",
+     "spotify_uri": "spotify:track:4dTf6qu0IVqLROkGCoM2yt",
+     "spotify_url": "https://open.spotify.com/track/4dTf6qu0IVqLROkGCoM2yt",
+     "genres": [
+      "soul-funk",
+      "alt"
+     ],
+     "genre_primary": "soul-funk",
+     "subgenres": [
+      "soul",
+      "psychedelic soul",
+      "folk soul",
+      "orchestral soul"
+     ],
+     "mood": [
+      "soulful",
+      "spiritual",
+      "melancholic"
+     ],
+     "mood_parameters": {
+      "energy": 0.45,
+      "valence": 0.4,
+      "danceability": 0.45,
+      "acousticness": 0.5,
+      "instrumentalness": 0.15
+     },
+     "bpm": 80,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 8,
+     "title": "Clonk Dual - Mixed",
+     "artists": [
+      "Clark"
+     ],
+     "primary_artist": "Clark",
+     "duration": "2:42",
+     "duration_sec": 162,
+     "spotify_track_id": "69VJqbCp7X3LNwDTwdGxMp",
+     "spotify_uri": "spotify:track:69VJqbCp7X3LNwDTwdGxMp",
+     "spotify_url": "https://open.spotify.com/track/69VJqbCp7X3LNwDTwdGxMp",
+     "genres": [
+      "electronic"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "electronic",
+      "idm",
+      "techno",
+      "glitch"
+     ],
+     "mood": [
+      "restless",
+      "mechanical",
+      "tense"
+     ],
+     "mood_parameters": {
+      "energy": 0.75,
+      "valence": 0.3,
+      "danceability": 0.6,
+      "acousticness": 0.05,
+      "instrumentalness": 0.9
+     },
+     "bpm": 130,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 9,
+     "title": "Wake Me Up",
+     "artists": [
+      "Gotts Street Park",
+      "Olive Jones"
+     ],
+     "primary_artist": "Gotts Street Park",
+     "duration": "3:04",
+     "duration_sec": 184,
+     "spotify_track_id": "1PADgJaScdTMTCfjxVXfhZ",
+     "spotify_uri": "spotify:track:1PADgJaScdTMTCfjxVXfhZ",
+     "spotify_url": "https://open.spotify.com/track/1PADgJaScdTMTCfjxVXfhZ",
+     "genres": [
+      "neo-soul",
+      "soul-funk"
+     ],
+     "genre_primary": "neo-soul",
+     "subgenres": [
+      "r&b",
+      "retro soul",
+      "alt r&b",
+      "lo-fi soul"
+     ],
+     "mood": [
+      "tender",
+      "dreamy",
+      "nostalgic"
+     ],
+     "mood_parameters": {
+      "energy": 0.4,
+      "valence": 0.55,
+      "danceability": 0.6,
+      "acousticness": 0.45,
+      "instrumentalness": 0.1
+     },
+     "bpm": 90,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 10,
+     "title": "Righteous Vibe",
+     "artists": [
+      "Yaahn Hunter Jr.",
+      "The Pocket Queen"
+     ],
+     "primary_artist": "Yaahn Hunter Jr.",
+     "duration": "2:26",
+     "duration_sec": 146,
+     "spotify_track_id": "4eGD5Z5Ii2VGAmKFVOo8NV",
+     "spotify_uri": "spotify:track:4eGD5Z5Ii2VGAmKFVOo8NV",
+     "spotify_url": "https://open.spotify.com/track/4eGD5Z5Ii2VGAmKFVOo8NV",
+     "genres": [
+      "hip-hop",
+      "soul-funk"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "instrumental hip-hop",
+      "beat tape",
+      "funk drums"
+     ],
+     "mood": [
+      "groovy",
+      "laid-back",
+      "positive"
+     ],
+     "mood_parameters": {
+      "energy": 0.6,
+      "valence": 0.65,
+      "danceability": 0.75,
+      "acousticness": 0.3,
+      "instrumentalness": 0.6
+     },
+     "bpm": 92,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 11,
+     "title": "Ponta De Areia (feat. serpentwithfeet) - serpentwithfeet Version",
+     "artists": [
+      "Esperanza Spalding",
+      "serpentwithfeet"
+     ],
+     "primary_artist": "Esperanza Spalding",
+     "duration": "2:54",
+     "duration_sec": 174,
+     "spotify_track_id": "4fGgpB22xto2Vn9y609kIB",
+     "spotify_uri": "spotify:track:4fGgpB22xto2Vn9y609kIB",
+     "spotify_url": "https://open.spotify.com/track/4fGgpB22xto2Vn9y609kIB",
+     "genres": [
+      "jazz",
+      "world"
+     ],
+     "genre_primary": "jazz",
+     "subgenres": [
+      "jazz",
+      "vocal jazz",
+      "mpb",
+      "chamber jazz"
+     ],
+     "mood": [
+      "lyrical",
+      "tender",
+      "elegant"
+     ],
+     "mood_parameters": {
+      "energy": 0.35,
+      "valence": 0.55,
+      "danceability": 0.4,
+      "acousticness": 0.65,
+      "instrumentalness": 0.2
+     },
+     "bpm": 76,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 12,
+     "title": "Night Gang - Carl Stone Remix",
+     "artists": [
+      "Tortoise",
+      "Carl Stone"
+     ],
+     "primary_artist": "Tortoise",
+     "duration": "3:08",
+     "duration_sec": 188,
+     "spotify_track_id": "7lfFTKOfK93pvOUssXSAhs",
+     "spotify_uri": "spotify:track:7lfFTKOfK93pvOUssXSAhs",
+     "spotify_url": "https://open.spotify.com/track/7lfFTKOfK93pvOUssXSAhs",
+     "genres": [
+      "electronic",
+      "alt"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "experimental",
+      "post-rock",
+      "computer music",
+      "remix"
+     ],
+     "mood": [
+      "hypnotic",
+      "abstract",
+      "cool"
+     ],
+     "mood_parameters": {
+      "energy": 0.5,
+      "valence": 0.45,
+      "danceability": 0.55,
+      "acousticness": 0.2,
+      "instrumentalness": 0.9
+     },
+     "bpm": 110,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 13,
+     "title": "Hold On Let Go",
+     "artists": [
+      "TOMORA",
+      "AURORA",
+      "Tom Rowlands"
+     ],
+     "primary_artist": "TOMORA",
+     "duration": "2:54",
+     "duration_sec": 174,
+     "spotify_track_id": "7uhNCw4om8CK6YJ0VIyil3",
+     "spotify_uri": "spotify:track:7uhNCw4om8CK6YJ0VIyil3",
+     "spotify_url": "https://open.spotify.com/track/7uhNCw4om8CK6YJ0VIyil3",
+     "genres": [
+      "electronic",
+      "alt"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "electronic",
+      "big beat",
+      "electropop",
+      "synth-pop"
+     ],
+     "mood": [
+      "euphoric",
+      "ethereal",
+      "driving"
+     ],
+     "mood_parameters": {
+      "energy": 0.75,
+      "valence": 0.55,
+      "danceability": 0.7,
+      "acousticness": 0.1,
+      "instrumentalness": 0.2
+     },
+     "bpm": 124,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 14,
+     "title": "(why are volunteers delivering) essential toiletries",
+     "artists": [
+      "Matthew Herbert"
+     ],
+     "primary_artist": "Matthew Herbert",
+     "duration": "6:19",
+     "duration_sec": 379,
+     "spotify_track_id": "5chQHYJu49JscMxRBZjxxT",
+     "spotify_uri": "spotify:track:5chQHYJu49JscMxRBZjxxT",
+     "spotify_url": "https://open.spotify.com/track/5chQHYJu49JscMxRBZjxxT",
+     "genres": [
+      "electronic",
+      "downtempo"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "electronic",
+      "experimental electronic",
+      "musique concrète",
+      "microhouse"
+     ],
+     "mood": [
+      "political",
+      "quirky",
+      "introspective"
+     ],
+     "mood_parameters": {
+      "energy": 0.45,
+      "valence": 0.4,
+      "danceability": 0.5,
+      "acousticness": 0.25,
+      "instrumentalness": 0.75
+     },
+     "bpm": 120,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 15,
+     "title": "Break It",
+     "artists": [
+      "Gabriels",
+      "Say She She"
+     ],
+     "primary_artist": "Gabriels",
+     "duration": "3:23",
+     "duration_sec": 203,
+     "spotify_track_id": "5WiVqnjVzB9tNXqeSKZgxH",
+     "spotify_uri": "spotify:track:5WiVqnjVzB9tNXqeSKZgxH",
+     "spotify_url": "https://open.spotify.com/track/5WiVqnjVzB9tNXqeSKZgxH",
+     "genres": [
+      "soul-funk",
+      "neo-soul"
+     ],
+     "genre_primary": "soul-funk",
+     "subgenres": [
+      "soul",
+      "retro soul",
+      "disco soul",
+      "psych soul"
+     ],
+     "mood": [
+      "groovy",
+      "joyful",
+      "glamorous"
+     ],
+     "mood_parameters": {
+      "energy": 0.7,
+      "valence": 0.75,
+      "danceability": 0.75,
+      "acousticness": 0.3,
+      "instrumentalness": 0.05
+     },
+     "bpm": 110,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 16,
+     "title": "Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+     "artists": [
+      "Justice",
+      "Tame Impala",
+      "SZA",
+      "Grand Theft Auto VI",
+      "King Gizzard & The Lizard Wizard"
+     ],
+     "primary_artist": "Justice",
+     "duration": "3:45",
+     "duration_sec": 225,
+     "spotify_track_id": "4HCOHRCSQelz2GPX8iTamO",
+     "spotify_uri": "spotify:track:4HCOHRCSQelz2GPX8iTamO",
+     "spotify_url": "https://open.spotify.com/track/4HCOHRCSQelz2GPX8iTamO",
+     "genres": [
+      "electronic",
+      "alt"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "electronic",
+      "french touch",
+      "psych rock",
+      "soundtrack"
+     ],
+     "mood": [
+      "cinematic",
+      "euphoric",
+      "bold"
+     ],
+     "mood_parameters": {
+      "energy": 0.8,
+      "valence": 0.6,
+      "danceability": 0.65,
+      "acousticness": 0.1,
+      "instrumentalness": 0.1
+     },
+     "bpm": 118,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 17,
+     "title": "Just Buss",
+     "artists": [
+      "Psych Montana",
+      "KRS-One"
+     ],
+     "primary_artist": "Psych Montana",
+     "duration": "1:59",
+     "duration_sec": 119,
+     "spotify_track_id": "7uASt7Xoe8zSmEE1yBscUg",
+     "spotify_uri": "spotify:track:7uASt7Xoe8zSmEE1yBscUg",
+     "spotify_url": "https://open.spotify.com/track/7uASt7Xoe8zSmEE1yBscUg",
+     "genres": [
+      "hip-hop"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "boom bap",
+      "golden age",
+      "conscious rap"
+     ],
+     "mood": [
+      "raw",
+      "confident",
+      "head-nodding"
+     ],
+     "mood_parameters": {
+      "energy": 0.7,
+      "valence": 0.5,
+      "danceability": 0.75,
+      "acousticness": 0.15,
+      "instrumentalness": 0.05
+     },
+     "bpm": 92,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 18,
+     "title": "All The Time In The World (feat. Rivers Cuomo, Vegyn & Baby Marlboro)",
+     "artists": [
+      "The Avalanches",
+      "Rivers Cuomo",
+      "Vegyn",
+      "Baby Marlboro"
+     ],
+     "primary_artist": "The Avalanches",
+     "duration": "3:08",
+     "duration_sec": 188,
+     "spotify_track_id": "5xrMZ9iBbQvzkakunkmFxU",
+     "spotify_uri": "spotify:track:5xrMZ9iBbQvzkakunkmFxU",
+     "spotify_url": "https://open.spotify.com/track/5xrMZ9iBbQvzkakunkmFxU",
+     "genres": [
+      "electronic",
+      "alt"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "electronic",
+      "plunderphonics",
+      "indie pop",
+      "sample-based"
+     ],
+     "mood": [
+      "sunny",
+      "nostalgic",
+      "playful"
+     ],
+     "mood_parameters": {
+      "energy": 0.65,
+      "valence": 0.75,
+      "danceability": 0.65,
+      "acousticness": 0.2,
+      "instrumentalness": 0.1
+     },
+     "bpm": 110,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 19,
+     "title": "Fantastique",
+     "artists": [
+      "Bobbyy",
+      "Miguel Atwood-Ferguson"
+     ],
+     "primary_artist": "Bobbyy",
+     "duration": "2:09",
+     "duration_sec": 129,
+     "spotify_track_id": "5IrfAACIsyANkeeURu5tWE",
+     "spotify_uri": "spotify:track:5IrfAACIsyANkeeURu5tWE",
+     "spotify_url": "https://open.spotify.com/track/5IrfAACIsyANkeeURu5tWE",
+     "genres": [
+      "jazz",
+      "downtempo"
+     ],
+     "genre_primary": "jazz",
+     "subgenres": [
+      "jazz",
+      "spiritual jazz",
+      "orchestral jazz",
+      "la beat scene"
+     ],
+     "mood": [
+      "dreamy",
+      "lush",
+      "serene"
+     ],
+     "mood_parameters": {
+      "energy": 0.35,
+      "valence": 0.6,
+      "danceability": 0.45,
+      "acousticness": 0.55,
+      "instrumentalness": 0.8
+     },
+     "bpm": 85,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 20,
+     "title": "Fantasy for Piano",
+     "artists": [
+      "Brad Mehldau"
+     ],
+     "primary_artist": "Brad Mehldau",
+     "duration": "11:12",
+     "duration_sec": 672,
+     "spotify_track_id": "0eA0E3AJOt9K53Y82A5mET",
+     "spotify_uri": "spotify:track:0eA0E3AJOt9K53Y82A5mET",
+     "spotify_url": "https://open.spotify.com/track/0eA0E3AJOt9K53Y82A5mET",
+     "genres": [
+      "jazz",
+      "classical"
+     ],
+     "genre_primary": "jazz",
+     "subgenres": [
+      "jazz",
+      "solo piano",
+      "third stream",
+      "contemporary classical"
+     ],
+     "mood": [
+      "contemplative",
+      "intricate",
+      "lyrical"
+     ],
+     "mood_parameters": {
+      "energy": 0.25,
+      "valence": 0.4,
+      "danceability": 0.2,
+      "acousticness": 0.95,
+      "instrumentalness": 0.98
+     },
+     "bpm": null,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 21,
+     "title": "Flimmer - Mixed",
+     "artists": [
+      "Bugge Wesseltoft"
+     ],
+     "primary_artist": "Bugge Wesseltoft",
+     "duration": "3:33",
+     "duration_sec": 213,
+     "spotify_track_id": "7x7akiTQNZ1QCENcmsGPw8",
+     "spotify_uri": "spotify:track:7x7akiTQNZ1QCENcmsGPw8",
+     "spotify_url": "https://open.spotify.com/track/7x7akiTQNZ1QCENcmsGPw8",
+     "genres": [
+      "jazz",
+      "electronic"
+     ],
+     "genre_primary": "jazz",
+     "subgenres": [
+      "nu jazz",
+      "nordic jazz",
+      "electro-acoustic"
+     ],
+     "mood": [
+      "shimmering",
+      "cool",
+      "meditative"
+     ],
+     "mood_parameters": {
+      "energy": 0.5,
+      "valence": 0.5,
+      "danceability": 0.55,
+      "acousticness": 0.45,
+      "instrumentalness": 0.9
+     },
+     "bpm": 120,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 22,
+     "title": "The Set Up",
+     "artists": [
+      "DS-33",
+      "Guru"
+     ],
+     "primary_artist": "DS-33",
+     "duration": "2:05",
+     "duration_sec": 125,
+     "spotify_track_id": "0io1NGbz7RBTY7v0rCcKc2",
+     "spotify_uri": "spotify:track:0io1NGbz7RBTY7v0rCcKc2",
+     "spotify_url": "https://open.spotify.com/track/0io1NGbz7RBTY7v0rCcKc2",
+     "genres": [
+      "hip-hop",
+      "jazz"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "boom bap",
+      "jazz rap",
+      "golden age"
+     ],
+     "mood": [
+      "smooth",
+      "confident",
+      "nostalgic"
+     ],
+     "mood_parameters": {
+      "energy": 0.6,
+      "valence": 0.55,
+      "danceability": 0.75,
+      "acousticness": 0.25,
+      "instrumentalness": 0.1
+     },
+     "bpm": 92,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 23,
+     "title": "Peace Of Me (UNKLE Reconstruction) - Edit",
+     "artists": [
+      "Morcheeba",
+      "UNKLE",
+      "Oscar #Worldpeace"
+     ],
+     "primary_artist": "Morcheeba",
+     "duration": "3:47",
+     "duration_sec": 227,
+     "spotify_track_id": "4N489wYLrU126PHJa9AUT7",
+     "spotify_uri": "spotify:track:4N489wYLrU126PHJa9AUT7",
+     "spotify_url": "https://open.spotify.com/track/4N489wYLrU126PHJa9AUT7",
+     "genres": [
+      "downtempo",
+      "electronic"
+     ],
+     "genre_primary": "downtempo",
+     "subgenres": [
+      "trip-hop",
+      "remix",
+      "cinematic"
+     ],
+     "mood": [
+      "moody",
+      "brooding",
+      "atmospheric"
+     ],
+     "mood_parameters": {
+      "energy": 0.5,
+      "valence": 0.35,
+      "danceability": 0.55,
+      "acousticness": 0.25,
+      "instrumentalness": 0.2
+     },
+     "bpm": 95,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 24,
+     "title": "options",
+     "artists": [
+      "Sasha Keable"
+     ],
+     "primary_artist": "Sasha Keable",
+     "duration": "3:32",
+     "duration_sec": 212,
+     "spotify_track_id": "7thqe7vYttYy5gY66AK1Ll",
+     "spotify_uri": "spotify:track:7thqe7vYttYy5gY66AK1Ll",
+     "spotify_url": "https://open.spotify.com/track/7thqe7vYttYy5gY66AK1Ll",
+     "genres": [
+      "neo-soul"
+     ],
+     "genre_primary": "neo-soul",
+     "subgenres": [
+      "r&b",
+      "uk r&b",
+      "alt r&b",
+      "contemporary soul"
+     ],
+     "mood": [
+      "sensual",
+      "introspective",
+      "smooth"
+     ],
+     "mood_parameters": {
+      "energy": 0.45,
+      "valence": 0.45,
+      "danceability": 0.65,
+      "acousticness": 0.3,
+      "instrumentalness": 0.05
+     },
+     "bpm": 85,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 25,
+     "title": "Tren Macho",
+     "artists": [
+      "Hermanos Gutiérrez"
+     ],
+     "primary_artist": "Hermanos Gutiérrez",
+     "duration": "3:46",
+     "duration_sec": 226,
+     "spotify_track_id": "095y6eLony1GZtphgROKE4",
+     "spotify_uri": "spotify:track:095y6eLony1GZtphgROKE4",
+     "spotify_url": "https://open.spotify.com/track/095y6eLony1GZtphgROKE4",
+     "genres": [
+      "world",
+      "alt"
+     ],
+     "genre_primary": "world",
+     "subgenres": [
+      "instrumental guitar",
+      "cinematic guitar",
+      "latin folk",
+      "desert rock"
+     ],
+     "mood": [
+      "cinematic",
+      "dusty",
+      "nostalgic"
+     ],
+     "mood_parameters": {
+      "energy": 0.4,
+      "valence": 0.5,
+      "danceability": 0.5,
+      "acousticness": 0.75,
+      "instrumentalness": 0.95
+     },
+     "bpm": 100,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 26,
+     "title": "Baby Breath (feat. Pharrell Williams, Tyler, The Creator & A$AP Rocky)",
+     "artists": [
+      "Quavo",
+      "Pharrell Williams",
+      "Tyler, The Creator",
+      "A$AP Rocky"
+     ],
+     "primary_artist": "Quavo",
+     "duration": "3:48",
+     "duration_sec": 228,
+     "spotify_track_id": "6G95rXb8NdjvklBdfaP1sc",
+     "spotify_uri": "spotify:track:6G95rXb8NdjvklBdfaP1sc",
+     "spotify_url": "https://open.spotify.com/track/6G95rXb8NdjvklBdfaP1sc",
+     "genres": [
+      "hip-hop"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "trap",
+      "posse cut",
+      "southern rap"
+     ],
+     "mood": [
+      "swaggering",
+      "bouncy",
+      "flashy"
+     ],
+     "mood_parameters": {
+      "energy": 0.75,
+      "valence": 0.6,
+      "danceability": 0.8,
+      "acousticness": 0.1,
+      "instrumentalness": 0.0
+     },
+     "bpm": 130,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 27,
+     "title": "Cold Shoulder (feat. Don Toliver & Yebba)",
+     "artists": [
+      "Drake",
+      "Don Toliver",
+      "Yebba"
+     ],
+     "primary_artist": "Drake",
+     "duration": "3:55",
+     "duration_sec": 235,
+     "spotify_track_id": "50GVx8sCc1TDKHXumgYqEO",
+     "spotify_uri": "spotify:track:50GVx8sCc1TDKHXumgYqEO",
+     "spotify_url": "https://open.spotify.com/track/50GVx8sCc1TDKHXumgYqEO",
+     "genres": [
+      "hip-hop",
+      "neo-soul"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "melodic rap",
+      "r&b",
+      "toronto sound"
+     ],
+     "mood": [
+      "moody",
+      "late-night",
+      "bittersweet"
+     ],
+     "mood_parameters": {
+      "energy": 0.5,
+      "valence": 0.35,
+      "danceability": 0.7,
+      "acousticness": 0.2,
+      "instrumentalness": 0.0
+     },
+     "bpm": 100,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 28,
+     "title": "Hands",
+     "artists": [
+      "Kara-do",
+      "Sharada Shashidhar"
+     ],
+     "primary_artist": "Kara-do",
+     "duration": "3:00",
+     "duration_sec": 180,
+     "spotify_track_id": "051JzWYbV1Ro2rJRxo1yKe",
+     "spotify_uri": "spotify:track:051JzWYbV1Ro2rJRxo1yKe",
+     "spotify_url": "https://open.spotify.com/track/051JzWYbV1Ro2rJRxo1yKe",
+     "genres": [
+      "world",
+      "downtempo"
+     ],
+     "genre_primary": "world",
+     "subgenres": [
+      "global electronic",
+      "indian classical vocal",
+      "organic electronic",
+      "ambient"
+     ],
+     "mood": [
+      "meditative",
+      "spiritual",
+      "ethereal"
+     ],
+     "mood_parameters": {
+      "energy": 0.4,
+      "valence": 0.5,
+      "danceability": 0.5,
+      "acousticness": 0.5,
+      "instrumentalness": 0.3
+     },
+     "bpm": 100,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 29,
+     "title": "Receiver (technical hiccup) / Lynda on the telephone",
+     "artists": [
+      "Hanne Lippard",
+      "Renato Grieco"
+     ],
+     "primary_artist": "Hanne Lippard",
+     "duration": "3:51",
+     "duration_sec": 231,
+     "spotify_track_id": "0JjHBB3HP1oAPxErqPB0Nu",
+     "spotify_uri": "spotify:track:0JjHBB3HP1oAPxErqPB0Nu",
+     "spotify_url": "https://open.spotify.com/track/0JjHBB3HP1oAPxErqPB0Nu",
+     "genres": [
+      "electronic",
+      "alt"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "experimental",
+      "spoken word",
+      "sound art",
+      "electroacoustic"
+     ],
+     "mood": [
+      "uncanny",
+      "minimal",
+      "cerebral"
+     ],
+     "mood_parameters": {
+      "energy": 0.2,
+      "valence": 0.35,
+      "danceability": 0.2,
+      "acousticness": 0.3,
+      "instrumentalness": 0.3
+     },
+     "bpm": null,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 30,
+     "title": "Eleanor Rigby",
+     "artists": [
+      "Mina"
+     ],
+     "primary_artist": "Mina",
+     "duration": "2:48",
+     "duration_sec": 168,
+     "spotify_track_id": "7iu3SGwXSykU9GAecnLVWl",
+     "spotify_uri": "spotify:track:7iu3SGwXSykU9GAecnLVWl",
+     "spotify_url": "https://open.spotify.com/track/7iu3SGwXSykU9GAecnLVWl",
+     "genres": [
+      "alt",
+      "soul-funk"
+     ],
+     "genre_primary": "alt",
+     "subgenres": [
+      "pop italiano",
+      "orchestral pop",
+      "beatles cover",
+      "canzone italiana"
+     ],
+     "mood": [
+      "dramatic",
+      "melancholic",
+      "elegant"
+     ],
+     "mood_parameters": {
+      "energy": 0.55,
+      "valence": 0.35,
+      "danceability": 0.5,
+      "acousticness": 0.5,
+      "instrumentalness": 0.0
+     },
+     "bpm": 136,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 31,
+     "title": "Molly",
+     "artists": [
+      "Ennio Morricone"
+     ],
+     "primary_artist": "Ennio Morricone",
+     "duration": "2:39",
+     "duration_sec": 159,
+     "spotify_track_id": "2PCsBdQHWNBptTLFaGqmhN",
+     "spotify_uri": "spotify:track:2PCsBdQHWNBptTLFaGqmhN",
+     "spotify_url": "https://open.spotify.com/track/2PCsBdQHWNBptTLFaGqmhN",
+     "genres": [
+      "classical"
+     ],
+     "genre_primary": "classical",
+     "subgenres": [
+      "soundtrack",
+      "film score",
+      "italian soundtrack",
+      "orchestral"
+     ],
+     "mood": [
+      "cinematic",
+      "nostalgic",
+      "tender"
+     ],
+     "mood_parameters": {
+      "energy": 0.3,
+      "valence": 0.5,
+      "danceability": 0.35,
+      "acousticness": 0.8,
+      "instrumentalness": 0.9
      },
      "bpm": null,
      "bpm_source": "estimated"
@@ -91122,6 +92333,1299 @@
     "danceability": 0.55,
     "acousticness": 0.35,
     "instrumentalness": 0.05
+   },
+   "bpm": null,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 1,
+   "title": "Libera",
+   "artists": [
+    "Marla Kether",
+    "Margaridas"
+   ],
+   "primary_artist": "Marla Kether",
+   "duration": "4:55",
+   "duration_sec": 295,
+   "spotify_track_id": "0wubCyhuUq3NRB73PdPxiS",
+   "spotify_uri": "spotify:track:0wubCyhuUq3NRB73PdPxiS",
+   "spotify_url": "https://open.spotify.com/track/0wubCyhuUq3NRB73PdPxiS",
+   "genres": [
+    "world",
+    "uk-jazz"
+   ],
+   "genre_primary": "world",
+   "subgenres": [
+    "brazilian jazz",
+    "mpb",
+    "jazz-fusion",
+    "bossa nova"
+   ],
+   "mood": [
+    "warm",
+    "sunny",
+    "uplifting"
+   ],
+   "mood_parameters": {
+    "energy": 0.5,
+    "valence": 0.7,
+    "danceability": 0.55,
+    "acousticness": 0.6,
+    "instrumentalness": 0.3
+   },
+   "bpm": 96,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 2,
+   "title": "Little Feet - Live Version",
+   "artists": [
+    "Apparat"
+   ],
+   "primary_artist": "Apparat",
+   "duration": "8:33",
+   "duration_sec": 513,
+   "spotify_track_id": "4urSQgCa5bJxrncJj6V68e",
+   "spotify_uri": "spotify:track:4urSQgCa5bJxrncJj6V68e",
+   "spotify_url": "https://open.spotify.com/track/4urSQgCa5bJxrncJj6V68e",
+   "genres": [
+    "electronic",
+    "downtempo"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "electronic",
+    "live electronica",
+    "ambient techno",
+    "post-rock"
+   ],
+   "mood": [
+    "hypnotic",
+    "melancholic",
+    "expansive"
+   ],
+   "mood_parameters": {
+    "energy": 0.55,
+    "valence": 0.3,
+    "danceability": 0.5,
+    "acousticness": 0.3,
+    "instrumentalness": 0.6
+   },
+   "bpm": 118,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 3,
+   "title": "Interouternational - feat. Footsie",
+   "artists": [
+    "Joe Armon-Jones",
+    "Maxwell Owin",
+    "Footsie"
+   ],
+   "primary_artist": "Joe Armon-Jones",
+   "duration": "4:26",
+   "duration_sec": 266,
+   "spotify_track_id": "42NO5bpLfWIbOElYaECdSA",
+   "spotify_uri": "spotify:track:42NO5bpLfWIbOElYaECdSA",
+   "spotify_url": "https://open.spotify.com/track/42NO5bpLfWIbOElYaECdSA",
+   "genres": [
+    "uk-jazz",
+    "broken-beat"
+   ],
+   "genre_primary": "uk-jazz",
+   "subgenres": [
+    "uk jazz",
+    "nu jazz",
+    "grime",
+    "electronic jazz"
+   ],
+   "mood": [
+    "gritty",
+    "energetic",
+    "playful"
+   ],
+   "mood_parameters": {
+    "energy": 0.75,
+    "valence": 0.55,
+    "danceability": 0.7,
+    "acousticness": 0.3,
+    "instrumentalness": 0.3
+   },
+   "bpm": 140,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 4,
+   "title": "IWUDLYK",
+   "artists": [
+    "Modeselektor",
+    "KABEAUSHÉ"
+   ],
+   "primary_artist": "Modeselektor",
+   "duration": "2:49",
+   "duration_sec": 169,
+   "spotify_track_id": "0ETCwiSL7d6N9Wg4jJn5Gz",
+   "spotify_uri": "spotify:track:0ETCwiSL7d6N9Wg4jJn5Gz",
+   "spotify_url": "https://open.spotify.com/track/0ETCwiSL7d6N9Wg4jJn5Gz",
+   "genres": [
+    "electronic",
+    "hip-hop"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "electronic",
+    "bass music",
+    "techno",
+    "rap"
+   ],
+   "mood": [
+    "aggressive",
+    "dark",
+    "driving"
+   ],
+   "mood_parameters": {
+    "energy": 0.85,
+    "valence": 0.35,
+    "danceability": 0.75,
+    "acousticness": 0.05,
+    "instrumentalness": 0.2
+   },
+   "bpm": 130,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 5,
+   "title": "Going To The Movies",
+   "artists": [
+    "Meshell Ndegeocello"
+   ],
+   "primary_artist": "Meshell Ndegeocello",
+   "duration": "0:56",
+   "duration_sec": 56,
+   "spotify_track_id": "5dxVPeO5ZvRaHoQk8bKLbX",
+   "spotify_uri": "spotify:track:5dxVPeO5ZvRaHoQk8bKLbX",
+   "spotify_url": "https://open.spotify.com/track/5dxVPeO5ZvRaHoQk8bKLbX",
+   "genres": [
+    "neo-soul",
+    "jazz"
+   ],
+   "genre_primary": "neo-soul",
+   "subgenres": [
+    "soul",
+    "interlude",
+    "jazz-soul"
+   ],
+   "mood": [
+    "intimate",
+    "reflective"
+   ],
+   "mood_parameters": {
+    "energy": 0.25,
+    "valence": 0.5,
+    "danceability": 0.35,
+    "acousticness": 0.6,
+    "instrumentalness": 0.5
+   },
+   "bpm": null,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 6,
+   "title": "Don't Give Up",
+   "artists": [
+    "Gotts Street Park",
+    "anaiis"
+   ],
+   "primary_artist": "Gotts Street Park",
+   "duration": "4:27",
+   "duration_sec": 267,
+   "spotify_track_id": "4kSjbvKPIEVAG5cc1QDgV3",
+   "spotify_uri": "spotify:track:4kSjbvKPIEVAG5cc1QDgV3",
+   "spotify_url": "https://open.spotify.com/track/4kSjbvKPIEVAG5cc1QDgV3",
+   "genres": [
+    "neo-soul",
+    "soul-funk"
+   ],
+   "genre_primary": "neo-soul",
+   "subgenres": [
+    "r&b",
+    "retro soul",
+    "alt r&b",
+    "psych soul"
+   ],
+   "mood": [
+    "dreamy",
+    "warm",
+    "hopeful"
+   ],
+   "mood_parameters": {
+    "energy": 0.45,
+    "valence": 0.55,
+    "danceability": 0.6,
+    "acousticness": 0.45,
+    "instrumentalness": 0.1
+   },
+   "bpm": 88,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 7,
+   "title": "Sing",
+   "artists": [
+    "Michael Kiwanuka"
+   ],
+   "primary_artist": "Michael Kiwanuka",
+   "duration": "6:12",
+   "duration_sec": 372,
+   "spotify_track_id": "4dTf6qu0IVqLROkGCoM2yt",
+   "spotify_uri": "spotify:track:4dTf6qu0IVqLROkGCoM2yt",
+   "spotify_url": "https://open.spotify.com/track/4dTf6qu0IVqLROkGCoM2yt",
+   "genres": [
+    "soul-funk",
+    "alt"
+   ],
+   "genre_primary": "soul-funk",
+   "subgenres": [
+    "soul",
+    "psychedelic soul",
+    "folk soul",
+    "orchestral soul"
+   ],
+   "mood": [
+    "soulful",
+    "spiritual",
+    "melancholic"
+   ],
+   "mood_parameters": {
+    "energy": 0.45,
+    "valence": 0.4,
+    "danceability": 0.45,
+    "acousticness": 0.5,
+    "instrumentalness": 0.15
+   },
+   "bpm": 80,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 8,
+   "title": "Clonk Dual - Mixed",
+   "artists": [
+    "Clark"
+   ],
+   "primary_artist": "Clark",
+   "duration": "2:42",
+   "duration_sec": 162,
+   "spotify_track_id": "69VJqbCp7X3LNwDTwdGxMp",
+   "spotify_uri": "spotify:track:69VJqbCp7X3LNwDTwdGxMp",
+   "spotify_url": "https://open.spotify.com/track/69VJqbCp7X3LNwDTwdGxMp",
+   "genres": [
+    "electronic"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "electronic",
+    "idm",
+    "techno",
+    "glitch"
+   ],
+   "mood": [
+    "restless",
+    "mechanical",
+    "tense"
+   ],
+   "mood_parameters": {
+    "energy": 0.75,
+    "valence": 0.3,
+    "danceability": 0.6,
+    "acousticness": 0.05,
+    "instrumentalness": 0.9
+   },
+   "bpm": 130,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 9,
+   "title": "Wake Me Up",
+   "artists": [
+    "Gotts Street Park",
+    "Olive Jones"
+   ],
+   "primary_artist": "Gotts Street Park",
+   "duration": "3:04",
+   "duration_sec": 184,
+   "spotify_track_id": "1PADgJaScdTMTCfjxVXfhZ",
+   "spotify_uri": "spotify:track:1PADgJaScdTMTCfjxVXfhZ",
+   "spotify_url": "https://open.spotify.com/track/1PADgJaScdTMTCfjxVXfhZ",
+   "genres": [
+    "neo-soul",
+    "soul-funk"
+   ],
+   "genre_primary": "neo-soul",
+   "subgenres": [
+    "r&b",
+    "retro soul",
+    "alt r&b",
+    "lo-fi soul"
+   ],
+   "mood": [
+    "tender",
+    "dreamy",
+    "nostalgic"
+   ],
+   "mood_parameters": {
+    "energy": 0.4,
+    "valence": 0.55,
+    "danceability": 0.6,
+    "acousticness": 0.45,
+    "instrumentalness": 0.1
+   },
+   "bpm": 90,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 10,
+   "title": "Righteous Vibe",
+   "artists": [
+    "Yaahn Hunter Jr.",
+    "The Pocket Queen"
+   ],
+   "primary_artist": "Yaahn Hunter Jr.",
+   "duration": "2:26",
+   "duration_sec": 146,
+   "spotify_track_id": "4eGD5Z5Ii2VGAmKFVOo8NV",
+   "spotify_uri": "spotify:track:4eGD5Z5Ii2VGAmKFVOo8NV",
+   "spotify_url": "https://open.spotify.com/track/4eGD5Z5Ii2VGAmKFVOo8NV",
+   "genres": [
+    "hip-hop",
+    "soul-funk"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "instrumental hip-hop",
+    "beat tape",
+    "funk drums"
+   ],
+   "mood": [
+    "groovy",
+    "laid-back",
+    "positive"
+   ],
+   "mood_parameters": {
+    "energy": 0.6,
+    "valence": 0.65,
+    "danceability": 0.75,
+    "acousticness": 0.3,
+    "instrumentalness": 0.6
+   },
+   "bpm": 92,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 11,
+   "title": "Ponta De Areia (feat. serpentwithfeet) - serpentwithfeet Version",
+   "artists": [
+    "Esperanza Spalding",
+    "serpentwithfeet"
+   ],
+   "primary_artist": "Esperanza Spalding",
+   "duration": "2:54",
+   "duration_sec": 174,
+   "spotify_track_id": "4fGgpB22xto2Vn9y609kIB",
+   "spotify_uri": "spotify:track:4fGgpB22xto2Vn9y609kIB",
+   "spotify_url": "https://open.spotify.com/track/4fGgpB22xto2Vn9y609kIB",
+   "genres": [
+    "jazz",
+    "world"
+   ],
+   "genre_primary": "jazz",
+   "subgenres": [
+    "jazz",
+    "vocal jazz",
+    "mpb",
+    "chamber jazz"
+   ],
+   "mood": [
+    "lyrical",
+    "tender",
+    "elegant"
+   ],
+   "mood_parameters": {
+    "energy": 0.35,
+    "valence": 0.55,
+    "danceability": 0.4,
+    "acousticness": 0.65,
+    "instrumentalness": 0.2
+   },
+   "bpm": 76,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 12,
+   "title": "Night Gang - Carl Stone Remix",
+   "artists": [
+    "Tortoise",
+    "Carl Stone"
+   ],
+   "primary_artist": "Tortoise",
+   "duration": "3:08",
+   "duration_sec": 188,
+   "spotify_track_id": "7lfFTKOfK93pvOUssXSAhs",
+   "spotify_uri": "spotify:track:7lfFTKOfK93pvOUssXSAhs",
+   "spotify_url": "https://open.spotify.com/track/7lfFTKOfK93pvOUssXSAhs",
+   "genres": [
+    "electronic",
+    "alt"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "experimental",
+    "post-rock",
+    "computer music",
+    "remix"
+   ],
+   "mood": [
+    "hypnotic",
+    "abstract",
+    "cool"
+   ],
+   "mood_parameters": {
+    "energy": 0.5,
+    "valence": 0.45,
+    "danceability": 0.55,
+    "acousticness": 0.2,
+    "instrumentalness": 0.9
+   },
+   "bpm": 110,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 13,
+   "title": "Hold On Let Go",
+   "artists": [
+    "TOMORA",
+    "AURORA",
+    "Tom Rowlands"
+   ],
+   "primary_artist": "TOMORA",
+   "duration": "2:54",
+   "duration_sec": 174,
+   "spotify_track_id": "7uhNCw4om8CK6YJ0VIyil3",
+   "spotify_uri": "spotify:track:7uhNCw4om8CK6YJ0VIyil3",
+   "spotify_url": "https://open.spotify.com/track/7uhNCw4om8CK6YJ0VIyil3",
+   "genres": [
+    "electronic",
+    "alt"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "electronic",
+    "big beat",
+    "electropop",
+    "synth-pop"
+   ],
+   "mood": [
+    "euphoric",
+    "ethereal",
+    "driving"
+   ],
+   "mood_parameters": {
+    "energy": 0.75,
+    "valence": 0.55,
+    "danceability": 0.7,
+    "acousticness": 0.1,
+    "instrumentalness": 0.2
+   },
+   "bpm": 124,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 14,
+   "title": "(why are volunteers delivering) essential toiletries",
+   "artists": [
+    "Matthew Herbert"
+   ],
+   "primary_artist": "Matthew Herbert",
+   "duration": "6:19",
+   "duration_sec": 379,
+   "spotify_track_id": "5chQHYJu49JscMxRBZjxxT",
+   "spotify_uri": "spotify:track:5chQHYJu49JscMxRBZjxxT",
+   "spotify_url": "https://open.spotify.com/track/5chQHYJu49JscMxRBZjxxT",
+   "genres": [
+    "electronic",
+    "downtempo"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "electronic",
+    "experimental electronic",
+    "musique concrète",
+    "microhouse"
+   ],
+   "mood": [
+    "political",
+    "quirky",
+    "introspective"
+   ],
+   "mood_parameters": {
+    "energy": 0.45,
+    "valence": 0.4,
+    "danceability": 0.5,
+    "acousticness": 0.25,
+    "instrumentalness": 0.75
+   },
+   "bpm": 120,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 15,
+   "title": "Break It",
+   "artists": [
+    "Gabriels",
+    "Say She She"
+   ],
+   "primary_artist": "Gabriels",
+   "duration": "3:23",
+   "duration_sec": 203,
+   "spotify_track_id": "5WiVqnjVzB9tNXqeSKZgxH",
+   "spotify_uri": "spotify:track:5WiVqnjVzB9tNXqeSKZgxH",
+   "spotify_url": "https://open.spotify.com/track/5WiVqnjVzB9tNXqeSKZgxH",
+   "genres": [
+    "soul-funk",
+    "neo-soul"
+   ],
+   "genre_primary": "soul-funk",
+   "subgenres": [
+    "soul",
+    "retro soul",
+    "disco soul",
+    "psych soul"
+   ],
+   "mood": [
+    "groovy",
+    "joyful",
+    "glamorous"
+   ],
+   "mood_parameters": {
+    "energy": 0.7,
+    "valence": 0.75,
+    "danceability": 0.75,
+    "acousticness": 0.3,
+    "instrumentalness": 0.05
+   },
+   "bpm": 110,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 16,
+   "title": "Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+   "artists": [
+    "Justice",
+    "Tame Impala",
+    "SZA",
+    "Grand Theft Auto VI",
+    "King Gizzard & The Lizard Wizard"
+   ],
+   "primary_artist": "Justice",
+   "duration": "3:45",
+   "duration_sec": 225,
+   "spotify_track_id": "4HCOHRCSQelz2GPX8iTamO",
+   "spotify_uri": "spotify:track:4HCOHRCSQelz2GPX8iTamO",
+   "spotify_url": "https://open.spotify.com/track/4HCOHRCSQelz2GPX8iTamO",
+   "genres": [
+    "electronic",
+    "alt"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "electronic",
+    "french touch",
+    "psych rock",
+    "soundtrack"
+   ],
+   "mood": [
+    "cinematic",
+    "euphoric",
+    "bold"
+   ],
+   "mood_parameters": {
+    "energy": 0.8,
+    "valence": 0.6,
+    "danceability": 0.65,
+    "acousticness": 0.1,
+    "instrumentalness": 0.1
+   },
+   "bpm": 118,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 17,
+   "title": "Just Buss",
+   "artists": [
+    "Psych Montana",
+    "KRS-One"
+   ],
+   "primary_artist": "Psych Montana",
+   "duration": "1:59",
+   "duration_sec": 119,
+   "spotify_track_id": "7uASt7Xoe8zSmEE1yBscUg",
+   "spotify_uri": "spotify:track:7uASt7Xoe8zSmEE1yBscUg",
+   "spotify_url": "https://open.spotify.com/track/7uASt7Xoe8zSmEE1yBscUg",
+   "genres": [
+    "hip-hop"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "boom bap",
+    "golden age",
+    "conscious rap"
+   ],
+   "mood": [
+    "raw",
+    "confident",
+    "head-nodding"
+   ],
+   "mood_parameters": {
+    "energy": 0.7,
+    "valence": 0.5,
+    "danceability": 0.75,
+    "acousticness": 0.15,
+    "instrumentalness": 0.05
+   },
+   "bpm": 92,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 18,
+   "title": "All The Time In The World (feat. Rivers Cuomo, Vegyn & Baby Marlboro)",
+   "artists": [
+    "The Avalanches",
+    "Rivers Cuomo",
+    "Vegyn",
+    "Baby Marlboro"
+   ],
+   "primary_artist": "The Avalanches",
+   "duration": "3:08",
+   "duration_sec": 188,
+   "spotify_track_id": "5xrMZ9iBbQvzkakunkmFxU",
+   "spotify_uri": "spotify:track:5xrMZ9iBbQvzkakunkmFxU",
+   "spotify_url": "https://open.spotify.com/track/5xrMZ9iBbQvzkakunkmFxU",
+   "genres": [
+    "electronic",
+    "alt"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "electronic",
+    "plunderphonics",
+    "indie pop",
+    "sample-based"
+   ],
+   "mood": [
+    "sunny",
+    "nostalgic",
+    "playful"
+   ],
+   "mood_parameters": {
+    "energy": 0.65,
+    "valence": 0.75,
+    "danceability": 0.65,
+    "acousticness": 0.2,
+    "instrumentalness": 0.1
+   },
+   "bpm": 110,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 19,
+   "title": "Fantastique",
+   "artists": [
+    "Bobbyy",
+    "Miguel Atwood-Ferguson"
+   ],
+   "primary_artist": "Bobbyy",
+   "duration": "2:09",
+   "duration_sec": 129,
+   "spotify_track_id": "5IrfAACIsyANkeeURu5tWE",
+   "spotify_uri": "spotify:track:5IrfAACIsyANkeeURu5tWE",
+   "spotify_url": "https://open.spotify.com/track/5IrfAACIsyANkeeURu5tWE",
+   "genres": [
+    "jazz",
+    "downtempo"
+   ],
+   "genre_primary": "jazz",
+   "subgenres": [
+    "jazz",
+    "spiritual jazz",
+    "orchestral jazz",
+    "la beat scene"
+   ],
+   "mood": [
+    "dreamy",
+    "lush",
+    "serene"
+   ],
+   "mood_parameters": {
+    "energy": 0.35,
+    "valence": 0.6,
+    "danceability": 0.45,
+    "acousticness": 0.55,
+    "instrumentalness": 0.8
+   },
+   "bpm": 85,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 20,
+   "title": "Fantasy for Piano",
+   "artists": [
+    "Brad Mehldau"
+   ],
+   "primary_artist": "Brad Mehldau",
+   "duration": "11:12",
+   "duration_sec": 672,
+   "spotify_track_id": "0eA0E3AJOt9K53Y82A5mET",
+   "spotify_uri": "spotify:track:0eA0E3AJOt9K53Y82A5mET",
+   "spotify_url": "https://open.spotify.com/track/0eA0E3AJOt9K53Y82A5mET",
+   "genres": [
+    "jazz",
+    "classical"
+   ],
+   "genre_primary": "jazz",
+   "subgenres": [
+    "jazz",
+    "solo piano",
+    "third stream",
+    "contemporary classical"
+   ],
+   "mood": [
+    "contemplative",
+    "intricate",
+    "lyrical"
+   ],
+   "mood_parameters": {
+    "energy": 0.25,
+    "valence": 0.4,
+    "danceability": 0.2,
+    "acousticness": 0.95,
+    "instrumentalness": 0.98
+   },
+   "bpm": null,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 21,
+   "title": "Flimmer - Mixed",
+   "artists": [
+    "Bugge Wesseltoft"
+   ],
+   "primary_artist": "Bugge Wesseltoft",
+   "duration": "3:33",
+   "duration_sec": 213,
+   "spotify_track_id": "7x7akiTQNZ1QCENcmsGPw8",
+   "spotify_uri": "spotify:track:7x7akiTQNZ1QCENcmsGPw8",
+   "spotify_url": "https://open.spotify.com/track/7x7akiTQNZ1QCENcmsGPw8",
+   "genres": [
+    "jazz",
+    "electronic"
+   ],
+   "genre_primary": "jazz",
+   "subgenres": [
+    "nu jazz",
+    "nordic jazz",
+    "electro-acoustic"
+   ],
+   "mood": [
+    "shimmering",
+    "cool",
+    "meditative"
+   ],
+   "mood_parameters": {
+    "energy": 0.5,
+    "valence": 0.5,
+    "danceability": 0.55,
+    "acousticness": 0.45,
+    "instrumentalness": 0.9
+   },
+   "bpm": 120,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 22,
+   "title": "The Set Up",
+   "artists": [
+    "DS-33",
+    "Guru"
+   ],
+   "primary_artist": "DS-33",
+   "duration": "2:05",
+   "duration_sec": 125,
+   "spotify_track_id": "0io1NGbz7RBTY7v0rCcKc2",
+   "spotify_uri": "spotify:track:0io1NGbz7RBTY7v0rCcKc2",
+   "spotify_url": "https://open.spotify.com/track/0io1NGbz7RBTY7v0rCcKc2",
+   "genres": [
+    "hip-hop",
+    "jazz"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "boom bap",
+    "jazz rap",
+    "golden age"
+   ],
+   "mood": [
+    "smooth",
+    "confident",
+    "nostalgic"
+   ],
+   "mood_parameters": {
+    "energy": 0.6,
+    "valence": 0.55,
+    "danceability": 0.75,
+    "acousticness": 0.25,
+    "instrumentalness": 0.1
+   },
+   "bpm": 92,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 23,
+   "title": "Peace Of Me (UNKLE Reconstruction) - Edit",
+   "artists": [
+    "Morcheeba",
+    "UNKLE",
+    "Oscar #Worldpeace"
+   ],
+   "primary_artist": "Morcheeba",
+   "duration": "3:47",
+   "duration_sec": 227,
+   "spotify_track_id": "4N489wYLrU126PHJa9AUT7",
+   "spotify_uri": "spotify:track:4N489wYLrU126PHJa9AUT7",
+   "spotify_url": "https://open.spotify.com/track/4N489wYLrU126PHJa9AUT7",
+   "genres": [
+    "downtempo",
+    "electronic"
+   ],
+   "genre_primary": "downtempo",
+   "subgenres": [
+    "trip-hop",
+    "remix",
+    "cinematic"
+   ],
+   "mood": [
+    "moody",
+    "brooding",
+    "atmospheric"
+   ],
+   "mood_parameters": {
+    "energy": 0.5,
+    "valence": 0.35,
+    "danceability": 0.55,
+    "acousticness": 0.25,
+    "instrumentalness": 0.2
+   },
+   "bpm": 95,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 24,
+   "title": "options",
+   "artists": [
+    "Sasha Keable"
+   ],
+   "primary_artist": "Sasha Keable",
+   "duration": "3:32",
+   "duration_sec": 212,
+   "spotify_track_id": "7thqe7vYttYy5gY66AK1Ll",
+   "spotify_uri": "spotify:track:7thqe7vYttYy5gY66AK1Ll",
+   "spotify_url": "https://open.spotify.com/track/7thqe7vYttYy5gY66AK1Ll",
+   "genres": [
+    "neo-soul"
+   ],
+   "genre_primary": "neo-soul",
+   "subgenres": [
+    "r&b",
+    "uk r&b",
+    "alt r&b",
+    "contemporary soul"
+   ],
+   "mood": [
+    "sensual",
+    "introspective",
+    "smooth"
+   ],
+   "mood_parameters": {
+    "energy": 0.45,
+    "valence": 0.45,
+    "danceability": 0.65,
+    "acousticness": 0.3,
+    "instrumentalness": 0.05
+   },
+   "bpm": 85,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 25,
+   "title": "Tren Macho",
+   "artists": [
+    "Hermanos Gutiérrez"
+   ],
+   "primary_artist": "Hermanos Gutiérrez",
+   "duration": "3:46",
+   "duration_sec": 226,
+   "spotify_track_id": "095y6eLony1GZtphgROKE4",
+   "spotify_uri": "spotify:track:095y6eLony1GZtphgROKE4",
+   "spotify_url": "https://open.spotify.com/track/095y6eLony1GZtphgROKE4",
+   "genres": [
+    "world",
+    "alt"
+   ],
+   "genre_primary": "world",
+   "subgenres": [
+    "instrumental guitar",
+    "cinematic guitar",
+    "latin folk",
+    "desert rock"
+   ],
+   "mood": [
+    "cinematic",
+    "dusty",
+    "nostalgic"
+   ],
+   "mood_parameters": {
+    "energy": 0.4,
+    "valence": 0.5,
+    "danceability": 0.5,
+    "acousticness": 0.75,
+    "instrumentalness": 0.95
+   },
+   "bpm": 100,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 26,
+   "title": "Baby Breath (feat. Pharrell Williams, Tyler, The Creator & A$AP Rocky)",
+   "artists": [
+    "Quavo",
+    "Pharrell Williams",
+    "Tyler, The Creator",
+    "A$AP Rocky"
+   ],
+   "primary_artist": "Quavo",
+   "duration": "3:48",
+   "duration_sec": 228,
+   "spotify_track_id": "6G95rXb8NdjvklBdfaP1sc",
+   "spotify_uri": "spotify:track:6G95rXb8NdjvklBdfaP1sc",
+   "spotify_url": "https://open.spotify.com/track/6G95rXb8NdjvklBdfaP1sc",
+   "genres": [
+    "hip-hop"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "trap",
+    "posse cut",
+    "southern rap"
+   ],
+   "mood": [
+    "swaggering",
+    "bouncy",
+    "flashy"
+   ],
+   "mood_parameters": {
+    "energy": 0.75,
+    "valence": 0.6,
+    "danceability": 0.8,
+    "acousticness": 0.1,
+    "instrumentalness": 0.0
+   },
+   "bpm": 130,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 27,
+   "title": "Cold Shoulder (feat. Don Toliver & Yebba)",
+   "artists": [
+    "Drake",
+    "Don Toliver",
+    "Yebba"
+   ],
+   "primary_artist": "Drake",
+   "duration": "3:55",
+   "duration_sec": 235,
+   "spotify_track_id": "50GVx8sCc1TDKHXumgYqEO",
+   "spotify_uri": "spotify:track:50GVx8sCc1TDKHXumgYqEO",
+   "spotify_url": "https://open.spotify.com/track/50GVx8sCc1TDKHXumgYqEO",
+   "genres": [
+    "hip-hop",
+    "neo-soul"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "melodic rap",
+    "r&b",
+    "toronto sound"
+   ],
+   "mood": [
+    "moody",
+    "late-night",
+    "bittersweet"
+   ],
+   "mood_parameters": {
+    "energy": 0.5,
+    "valence": 0.35,
+    "danceability": 0.7,
+    "acousticness": 0.2,
+    "instrumentalness": 0.0
+   },
+   "bpm": 100,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 28,
+   "title": "Hands",
+   "artists": [
+    "Kara-do",
+    "Sharada Shashidhar"
+   ],
+   "primary_artist": "Kara-do",
+   "duration": "3:00",
+   "duration_sec": 180,
+   "spotify_track_id": "051JzWYbV1Ro2rJRxo1yKe",
+   "spotify_uri": "spotify:track:051JzWYbV1Ro2rJRxo1yKe",
+   "spotify_url": "https://open.spotify.com/track/051JzWYbV1Ro2rJRxo1yKe",
+   "genres": [
+    "world",
+    "downtempo"
+   ],
+   "genre_primary": "world",
+   "subgenres": [
+    "global electronic",
+    "indian classical vocal",
+    "organic electronic",
+    "ambient"
+   ],
+   "mood": [
+    "meditative",
+    "spiritual",
+    "ethereal"
+   ],
+   "mood_parameters": {
+    "energy": 0.4,
+    "valence": 0.5,
+    "danceability": 0.5,
+    "acousticness": 0.5,
+    "instrumentalness": 0.3
+   },
+   "bpm": 100,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 29,
+   "title": "Receiver (technical hiccup) / Lynda on the telephone",
+   "artists": [
+    "Hanne Lippard",
+    "Renato Grieco"
+   ],
+   "primary_artist": "Hanne Lippard",
+   "duration": "3:51",
+   "duration_sec": 231,
+   "spotify_track_id": "0JjHBB3HP1oAPxErqPB0Nu",
+   "spotify_uri": "spotify:track:0JjHBB3HP1oAPxErqPB0Nu",
+   "spotify_url": "https://open.spotify.com/track/0JjHBB3HP1oAPxErqPB0Nu",
+   "genres": [
+    "electronic",
+    "alt"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "experimental",
+    "spoken word",
+    "sound art",
+    "electroacoustic"
+   ],
+   "mood": [
+    "uncanny",
+    "minimal",
+    "cerebral"
+   ],
+   "mood_parameters": {
+    "energy": 0.2,
+    "valence": 0.35,
+    "danceability": 0.2,
+    "acousticness": 0.3,
+    "instrumentalness": 0.3
+   },
+   "bpm": null,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 30,
+   "title": "Eleanor Rigby",
+   "artists": [
+    "Mina"
+   ],
+   "primary_artist": "Mina",
+   "duration": "2:48",
+   "duration_sec": 168,
+   "spotify_track_id": "7iu3SGwXSykU9GAecnLVWl",
+   "spotify_uri": "spotify:track:7iu3SGwXSykU9GAecnLVWl",
+   "spotify_url": "https://open.spotify.com/track/7iu3SGwXSykU9GAecnLVWl",
+   "genres": [
+    "alt",
+    "soul-funk"
+   ],
+   "genre_primary": "alt",
+   "subgenres": [
+    "pop italiano",
+    "orchestral pop",
+    "beatles cover",
+    "canzone italiana"
+   ],
+   "mood": [
+    "dramatic",
+    "melancholic",
+    "elegant"
+   ],
+   "mood_parameters": {
+    "energy": 0.55,
+    "valence": 0.35,
+    "danceability": 0.5,
+    "acousticness": 0.5,
+    "instrumentalness": 0.0
+   },
+   "bpm": 136,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 53,
+   "playlist_name": "New Release Playlist #53",
+   "playlist_id": "1lu7rfAkN0vAdFEcacBani",
+   "position_in_playlist": 31,
+   "title": "Molly",
+   "artists": [
+    "Ennio Morricone"
+   ],
+   "primary_artist": "Ennio Morricone",
+   "duration": "2:39",
+   "duration_sec": 159,
+   "spotify_track_id": "2PCsBdQHWNBptTLFaGqmhN",
+   "spotify_uri": "spotify:track:2PCsBdQHWNBptTLFaGqmhN",
+   "spotify_url": "https://open.spotify.com/track/2PCsBdQHWNBptTLFaGqmhN",
+   "genres": [
+    "classical"
+   ],
+   "genre_primary": "classical",
+   "subgenres": [
+    "soundtrack",
+    "film score",
+    "italian soundtrack",
+    "orchestral"
+   ],
+   "mood": [
+    "cinematic",
+    "nostalgic",
+    "tender"
+   ],
+   "mood_parameters": {
+    "energy": 0.3,
+    "valence": 0.5,
+    "danceability": 0.35,
+    "acousticness": 0.8,
+    "instrumentalness": 0.9
    },
    "bpm": null,
    "bpm_source": "estimated"
