@@ -28,7 +28,7 @@
    "bpm_source": "string: 'verified' (fonti web) | 'measured' (misurato dall'audio, anteprima Spotify 30 s) | 'estimated' (stima fondata) | 'unavailable'"
   },
   "total_tracks_with_duplicates": 1245,
-  "unique_tracks": 1219,
+  "unique_tracks": 1218,
   "unique_artists": 1103,
   "top_artists": [
    [
@@ -210,6 +210,14 @@
     ]
    },
    {
+    "spotify_track_id": "3bb4NlMrZx2oi75KlY4TJ4",
+    "title": "Along In A Crowd",
+    "playlists": [
+     26,
+     58
+    ]
+   },
+   {
     "spotify_track_id": "3cTNfXrRPF5LMKZ61dkSJ0",
     "title": "Taka",
     "playlists": [
@@ -314,6 +322,14 @@
     ]
    },
    {
+    "spotify_track_id": "6Uem9Zf9uZvITKZbYsdZJA",
+    "title": "Fine di un sogno",
+    "playlists": [
+     54,
+     55
+    ]
+   },
+   {
     "spotify_track_id": "6jJTpzMquQLVuUkM2vVEIF",
     "title": "Always on Your Side",
     "playlists": [
@@ -367,14 +383,6 @@
     "playlists": [
      3,
      101
-    ]
-   },
-   {
-    "spotify_track_id": "6Uem9Zf9uZvITKZbYsdZJA",
-    "title": "Fine di un sogno",
-    "playlists": [
-     54,
-     55
     ]
    }
   ],
@@ -462,9 +470,16 @@
     "title": "Dersen Cafe - Live at Real World Studios",
     "filled_from_merged": [],
     "at": "2026-11-23T23:30:23Z"
+   },
+   {
+    "kept": "3bb4NlMrZx2oi75KlY4TJ4",
+    "merged": "3EvP0TJmgGWrn10OUmUOM1",
+    "title": "Along In A Crowd",
+    "filled_from_merged": [],
+    "at": "2026-12-10T13:41:48Z"
    }
   ],
-  "deduped_at": "2026-11-23T23:30:23Z",
+  "deduped_at": "2026-12-10T13:41:48Z",
   "dedup_note": "dedupe_tracks.py: unificati 1 id Spotify della stessa registrazione (riedizioni); occorrenze preservate"
  },
  "playlists": [
@@ -48967,30 +48982,30 @@
      "primary_artist": "Piero Umiliani",
      "duration": "4:54",
      "duration_sec": 294,
-     "spotify_track_id": "3EvP0TJmgGWrn10OUmUOM1",
-     "spotify_uri": "spotify:track:3EvP0TJmgGWrn10OUmUOM1",
-     "spotify_url": "https://open.spotify.com/track/3EvP0TJmgGWrn10OUmUOM1",
+     "spotify_track_id": "3bb4NlMrZx2oi75KlY4TJ4",
+     "spotify_uri": "spotify:track:3bb4NlMrZx2oi75KlY4TJ4",
+     "spotify_url": "https://open.spotify.com/track/3bb4NlMrZx2oi75KlY4TJ4",
      "genres": [
-      "jazz"
+      "jazz",
+      "classical"
      ],
      "genre_primary": "jazz",
      "subgenres": [
-      "jazz",
-      "italian soundtrack",
       "cool jazz",
-      "trumpet jazz"
+      "italian soundtrack",
+      "library music"
      ],
      "mood": [
-      "melancholic",
-      "cool",
-      "nocturnal"
+      "nostalgic",
+      "mellow",
+      "cinematic"
      ],
      "mood_parameters": {
-      "energy": 0.3,
-      "valence": 0.35,
-      "danceability": 0.45,
+      "energy": 0.35,
+      "valence": 0.5,
+      "danceability": 0.4,
       "acousticness": 0.7,
-      "instrumentalness": 0.85
+      "instrumentalness": 0.6
      },
      "bpm": null,
      "bpm_source": "estimated"
@@ -100617,30 +100632,30 @@
    "primary_artist": "Piero Umiliani",
    "duration": "4:54",
    "duration_sec": 294,
-   "spotify_track_id": "3EvP0TJmgGWrn10OUmUOM1",
-   "spotify_uri": "spotify:track:3EvP0TJmgGWrn10OUmUOM1",
-   "spotify_url": "https://open.spotify.com/track/3EvP0TJmgGWrn10OUmUOM1",
+   "spotify_track_id": "3bb4NlMrZx2oi75KlY4TJ4",
+   "spotify_uri": "spotify:track:3bb4NlMrZx2oi75KlY4TJ4",
+   "spotify_url": "https://open.spotify.com/track/3bb4NlMrZx2oi75KlY4TJ4",
    "genres": [
-    "jazz"
+    "jazz",
+    "classical"
    ],
    "genre_primary": "jazz",
    "subgenres": [
-    "jazz",
-    "italian soundtrack",
     "cool jazz",
-    "trumpet jazz"
+    "italian soundtrack",
+    "library music"
    ],
    "mood": [
-    "melancholic",
-    "cool",
-    "nocturnal"
+    "nostalgic",
+    "mellow",
+    "cinematic"
    ],
    "mood_parameters": {
-    "energy": 0.3,
-    "valence": 0.35,
-    "danceability": 0.45,
+    "energy": 0.35,
+    "valence": 0.5,
+    "danceability": 0.4,
     "acousticness": 0.7,
-    "instrumentalness": 0.85
+    "instrumentalness": 0.6
    },
    "bpm": null,
    "bpm_source": "estimated"
