@@ -293,6 +293,11 @@ reads). Every track carries the full enrichment: `genres`/`genre_primary`
   fields (typically `bpm`) are filled from the merged entry, no track is
   removed from any playlist, and the retired id stays traceable in
   `metadata.deduped_reissues`. `--dry-run` / `--build` like the others.
+- **`scripts/update_bpm.py`** — applies the BPMs a `char.json` marks
+  `"measured"` (computed from the audio) to tracks already in the archive,
+  which `add_playlist.py` never touches: only `bpm`/`bpm_source` change, in
+  every occurrence of the id; `"measured"` wins over `"estimated"`, a
+  `"verified"` BPM is kept. `--dry-run` / `--build` like the others.
 - **`scripts/build_graph.py`** — builds `public/graph.json`. Idempotent: it
   regenerates the whole graph from the archive's current state.
 - **`scripts/resolve_sources.py`** — finds each archive track on **YouTube**

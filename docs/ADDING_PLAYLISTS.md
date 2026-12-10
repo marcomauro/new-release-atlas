@@ -81,10 +81,16 @@ the enriched archive**:
     "m":   ["mood1", "mood2", "mood3"],
     "p":   [energy, valence, danceability, acousticness, instrumentalness], // 0–1
     "bpm": 122,            // optional (omit → null)
-    "src": "estimated"     // optional (omit → "estimated")
+    "src": "estimated"     // optional (omit → "estimated"); "measured" = BPM measured from the audio
   }
 }
 ```
+
+`src` says where the BPM comes from: `"estimated"` (expert estimate from artist,
+genre and track) or `"measured"` (computed from the audio, the 30 s Spotify
+preview: spectral-flux onsets + autocorrelation, 60–200 BPM; tracks with a weak
+pulse stay `"estimated"`). The archive also holds a few `"verified"` BPMs (from
+web sources). `bpm` means the same in every case.
 
 ### 3. Reuse, don't re-characterize
 
@@ -107,6 +113,12 @@ For each occurrence, build a full master-schema track:
   `subgenres = sg` (with the lowercased macro `g` prepended if absent),
   `mood = m`, `mood_parameters` from `p`, `bpm`/`bpm_source` (defaults: `null` /
   `"estimated"`). For reused ids, copy the enrichment from the existing entry.
+- **Measured BPMs for tracks already in the archive** (a playlist published
+  before its BPMs were measured, or a reused id) → `add_playlist.py` leaves
+  them alone; apply them with
+  `python3 scripts/update_bpm.py --char char.json --build`. It changes only
+  `bpm`/`bpm_source`, in every occurrence of the id: `"measured"` wins over
+  `"estimated"`, a `"verified"` BPM is never overwritten. Idempotent.
 - Append the playlist to `playlists[]` and the occurrences to `tracks_flat`.
 - Update `metadata`: `playlist_range`, `total_tracks_with_duplicates`,
   `unique_tracks`, `unique_artists`, `top_artists`, plus duplicate / false-duplicate
