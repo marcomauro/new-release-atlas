@@ -4,7 +4,7 @@
   "source_account": "Spotify",
   "generated_at": "2026-05-23T12:27:11.266084",
   "description": "Archivio strutturato delle 'New Release Playlist' di Marco Mauro, da consultare via AI per generare playlist tematiche o effettuare analisi.",
-  "playlist_range": "#1 - #55 (55 New Release Playlist consecutive) + 1 extra (#101)",
+  "playlist_range": "#1 - #56 (56 New Release Playlist consecutive) + 1 extra (#101)",
   "note_on_gaps": "Nessuno: il dataset copre integralmente le New Release Playlist da #12 a #36. Le #1-#11 e #13-#17 si chiamano 'New Release Friday #N', dalla #12 e #18 in poi 'New Release Playlist #N'. La '2025 Fav Album Playlist' e' una compilation tematica (extra), spostata fuori dalla sequenza NRP al playlist_number 101.",
   "schema_per_track": {
    "playlist_number": "int (numero progressivo della playlist di origine)",
@@ -27,9 +27,9 @@
    "bpm": "int | null (null = non verificabile, mai inventato)",
    "bpm_source": "string: 'verified' (fonti web) | 'measured' (misurato dall'audio, anteprima Spotify 30 s) | 'estimated' (stima fondata) | 'unavailable'"
   },
-  "total_tracks_with_duplicates": 1200,
-  "unique_tracks": 1174,
-  "unique_artists": 1045,
+  "total_tracks_with_duplicates": 1213,
+  "unique_tracks": 1187,
+  "unique_artists": 1052,
   "top_artists": [
    [
     "Brian Jackson",
@@ -40,12 +40,12 @@
     12
    ],
    [
-    "Peter Gabriel",
+    "Momoko Gill",
     12
    ],
    [
-    "Momoko Gill",
-    11
+    "Peter Gabriel",
+    12
    ],
    [
     "Tame Impala",
@@ -166,8 +166,8 @@
   "enrichment_note": "Caratterizzazione musicale esperta aggiunta da Claude (giugno 2026): subgenres granulari, mood, mood_parameters (energy/valence/danceability/acousticness/instrumentalness, scala 0-1, stime qualitative da esperto), bpm (int o null) e bpm_source. bpm_source='verified' = confermato da fonti web DJ-pool (Beatsource, BPM Supreme, SongBPM, Tunebat); 'estimated' = stima fondata sul tempo tipico del brano/genere (presente solo dove molto affidabile, es. house 120-126); bpm=null dove non verificabile, mai inventato. I campi 'genres' e 'genre_primary' preesistenti (tassonomia a 12 macro-generi della pipeline new-release-atlas) sono INTOCCATI e restano la classificazione di riferimento.",
   "extended_at": "2026-06-11T09:12:01.887032",
   "extension_note": "Playlist #33 e #34 aggiunte a giugno 2026 con caratterizzazione esperta completa. Per queste 2 playlist anche genres/genre_primary sono assegnati dall'AI (coerenti con la tassonomia a 12 macro-generi della pipeline). Nota: 'Fainted Light' (Indra Lesmana) in #34 è un duplicato cross-playlist di #32 (stesso track ID).",
-  "merged_at": "2026-12-10T13:14:18Z",
-  "merge_note": "add_playlist.py: aggiunte ['#55'] (22 occorrenze, 21 brani nuovi)",
+  "merged_at": "2026-12-10T13:25:44Z",
+  "merge_note": "add_playlist.py: aggiunte ['#56'] (13 occorrenze, 13 brani nuovi)",
   "cross_playlist_duplicates": [
    {
     "spotify_track_id": "0ACrjHByr2GzPVTxKbDBix",
@@ -47210,6 +47210,513 @@
      },
      "bpm": null,
      "bpm_source": "estimated"
+    }
+   ]
+  },
+  {
+   "playlist_number": 56,
+   "playlist_name": "New Release Playlist #56",
+   "playlist_id": "6tfwf8KA6YX5szYn36nuX4",
+   "spotify_url": "https://open.spotify.com/playlist/6tfwf8KA6YX5szYn36nuX4",
+   "description": "",
+   "date": null,
+   "track_count": 13,
+   "tracks": [
+    {
+     "position_in_playlist": 1,
+     "title": "Babystar: Momoko Gill Remix - Live From Lille",
+     "artists": [
+      "Momoko Gill"
+     ],
+     "primary_artist": "Momoko Gill",
+     "duration": "5:19",
+     "duration_sec": 319,
+     "spotify_track_id": "1uTTjUNNwE6Nphy9m68Pzl",
+     "spotify_uri": "spotify:track:1uTTjUNNwE6Nphy9m68Pzl",
+     "spotify_url": "https://open.spotify.com/track/1uTTjUNNwE6Nphy9m68Pzl",
+     "genres": [
+      "uk-jazz",
+      "neo-soul"
+     ],
+     "genre_primary": "uk-jazz",
+     "subgenres": [
+      "uk jazz",
+      "experimental soul",
+      "live",
+      "art pop"
+     ],
+     "mood": [
+      "ethereal",
+      "hypnotic",
+      "tender"
+     ],
+     "mood_parameters": {
+      "energy": 0.5,
+      "valence": 0.5,
+      "danceability": 0.6,
+      "acousticness": 0.45,
+      "instrumentalness": 0.4
+     },
+     "bpm": 87,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 2,
+     "title": "Adara",
+     "artists": [
+      "Seun Kuti",
+      "Egypt 80"
+     ],
+     "primary_artist": "Seun Kuti",
+     "duration": "5:51",
+     "duration_sec": 351,
+     "spotify_track_id": "1TXX9enDKiFflOvp0BLxEF",
+     "spotify_uri": "spotify:track:1TXX9enDKiFflOvp0BLxEF",
+     "spotify_url": "https://open.spotify.com/track/1TXX9enDKiFflOvp0BLxEF",
+     "genres": [
+      "world",
+      "soul-funk"
+     ],
+     "genre_primary": "world",
+     "subgenres": [
+      "afrobeat",
+      "big band",
+      "political funk"
+     ],
+     "mood": [
+      "energetic",
+      "defiant",
+      "groovy"
+     ],
+     "mood_parameters": {
+      "energy": 0.8,
+      "valence": 0.65,
+      "danceability": 0.8,
+      "acousticness": 0.4,
+      "instrumentalness": 0.3
+     },
+     "bpm": 107,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 3,
+     "title": "TALKED to the BREEZE",
+     "artists": [
+      "Baby Rose"
+     ],
+     "primary_artist": "Baby Rose",
+     "duration": "2:16",
+     "duration_sec": 136,
+     "spotify_track_id": "7mjBHbr3pXtsX2PGx4cd4t",
+     "spotify_uri": "spotify:track:7mjBHbr3pXtsX2PGx4cd4t",
+     "spotify_url": "https://open.spotify.com/track/7mjBHbr3pXtsX2PGx4cd4t",
+     "genres": [
+      "neo-soul"
+     ],
+     "genre_primary": "neo-soul",
+     "subgenres": [
+      "soul",
+      "vintage soul",
+      "alt r&b",
+      "smoky vocal"
+     ],
+     "mood": [
+      "wistful",
+      "smoky",
+      "intimate"
+     ],
+     "mood_parameters": {
+      "energy": 0.35,
+      "valence": 0.4,
+      "danceability": 0.45,
+      "acousticness": 0.55,
+      "instrumentalness": 0.05
+     },
+     "bpm": 63,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 4,
+     "title": "Your Shadow at Morning - Four Tet Rework",
+     "artists": [
+      "The Durutti Column",
+      "Four Tet"
+     ],
+     "primary_artist": "The Durutti Column",
+     "duration": "9:38",
+     "duration_sec": 578,
+     "spotify_track_id": "4Y4U1NdAExAYEqYALEgWU2",
+     "spotify_uri": "spotify:track:4Y4U1NdAExAYEqYALEgWU2",
+     "spotify_url": "https://open.spotify.com/track/4Y4U1NdAExAYEqYALEgWU2",
+     "genres": [
+      "electronic",
+      "downtempo"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "electronic",
+      "rework",
+      "ambient house",
+      "post-punk guitar"
+     ],
+     "mood": [
+      "luminous",
+      "hypnotic",
+      "nostalgic"
+     ],
+     "mood_parameters": {
+      "energy": 0.55,
+      "valence": 0.55,
+      "danceability": 0.65,
+      "acousticness": 0.35,
+      "instrumentalness": 0.85
+     },
+     "bpm": 128,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 5,
+     "title": "Psychomajesticcomalikelove",
+     "artists": [
+      "Isaiah Sharkey",
+      "Robert Glasper"
+     ],
+     "primary_artist": "Isaiah Sharkey",
+     "duration": "5:19",
+     "duration_sec": 319,
+     "spotify_track_id": "3QfaJZkp4tOhcofOZpy5JC",
+     "spotify_uri": "spotify:track:3QfaJZkp4tOhcofOZpy5JC",
+     "spotify_url": "https://open.spotify.com/track/3QfaJZkp4tOhcofOZpy5JC",
+     "genres": [
+      "neo-soul",
+      "jazz"
+     ],
+     "genre_primary": "neo-soul",
+     "subgenres": [
+      "neo-soul",
+      "jazz-soul",
+      "guitar soul",
+      "psychedelic soul"
+     ],
+     "mood": [
+      "lush",
+      "romantic",
+      "groovy"
+     ],
+     "mood_parameters": {
+      "energy": 0.55,
+      "valence": 0.6,
+      "danceability": 0.65,
+      "acousticness": 0.4,
+      "instrumentalness": 0.5
+     },
+     "bpm": 102,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 6,
+     "title": "Solen",
+     "artists": [
+      "Yukimi",
+      "Little Dragon"
+     ],
+     "primary_artist": "Yukimi",
+     "duration": "3:10",
+     "duration_sec": 190,
+     "spotify_track_id": "6bjkdtQ8CD9zil8oXEsSeF",
+     "spotify_uri": "spotify:track:6bjkdtQ8CD9zil8oXEsSeF",
+     "spotify_url": "https://open.spotify.com/track/6bjkdtQ8CD9zil8oXEsSeF",
+     "genres": [
+      "electronic",
+      "alt"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "electro-pop",
+      "electropop",
+      "synth-pop",
+      "nordic pop"
+     ],
+     "mood": [
+      "dreamy",
+      "bright",
+      "floating"
+     ],
+     "mood_parameters": {
+      "energy": 0.6,
+      "valence": 0.6,
+      "danceability": 0.7,
+      "acousticness": 0.2,
+      "instrumentalness": 0.1
+     },
+     "bpm": 120,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 7,
+     "title": "Get Yours On",
+     "artists": [
+      "Snoop Dogg",
+      "Kurupt",
+      "G Perico"
+     ],
+     "primary_artist": "Snoop Dogg",
+     "duration": "3:16",
+     "duration_sec": 196,
+     "spotify_track_id": "7b1YLD3IP6XKANMLhLSBd5",
+     "spotify_uri": "spotify:track:7b1YLD3IP6XKANMLhLSBd5",
+     "spotify_url": "https://open.spotify.com/track/7b1YLD3IP6XKANMLhLSBd5",
+     "genres": [
+      "hip-hop"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "g-funk",
+      "west coast rap",
+      "funk rap"
+     ],
+     "mood": [
+      "laid-back",
+      "swaggering",
+      "sunny"
+     ],
+     "mood_parameters": {
+      "energy": 0.65,
+      "valence": 0.7,
+      "danceability": 0.85,
+      "acousticness": 0.1,
+      "instrumentalness": 0.0
+     },
+     "bpm": 104,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 8,
+     "title": "Broken Hearts (feat. Central Cee & Jorja Smith)",
+     "artists": [
+      "Skepta",
+      "Central Cee",
+      "Jorja Smith"
+     ],
+     "primary_artist": "Skepta",
+     "duration": "4:20",
+     "duration_sec": 260,
+     "spotify_track_id": "0VXl4cbYCgvIZh4Bque6w3",
+     "spotify_uri": "spotify:track:0VXl4cbYCgvIZh4Bque6w3",
+     "spotify_url": "https://open.spotify.com/track/0VXl4cbYCgvIZh4Bque6w3",
+     "genres": [
+      "hip-hop",
+      "neo-soul"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "uk rap",
+      "grime",
+      "r&b hook"
+     ],
+     "mood": [
+      "melancholic",
+      "reflective",
+      "moody"
+     ],
+     "mood_parameters": {
+      "energy": 0.6,
+      "valence": 0.35,
+      "danceability": 0.65,
+      "acousticness": 0.15,
+      "instrumentalness": 0.0
+     },
+     "bpm": 135,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 9,
+     "title": "Nunca",
+     "artists": [
+      "Adrian Quesada",
+      "Angélica Garcia"
+     ],
+     "primary_artist": "Adrian Quesada",
+     "duration": "3:59",
+     "duration_sec": 239,
+     "spotify_track_id": "3cHJe9S6wZCARrB43U8beA",
+     "spotify_uri": "spotify:track:3cHJe9S6wZCARrB43U8beA",
+     "spotify_url": "https://open.spotify.com/track/3cHJe9S6wZCARrB43U8beA",
+     "genres": [
+      "world",
+      "soul-funk"
+     ],
+     "genre_primary": "world",
+     "subgenres": [
+      "latin soul",
+      "bolero soul",
+      "chicano soul",
+      "psych latin"
+     ],
+     "mood": [
+      "romantic",
+      "nostalgic",
+      "dramatic"
+     ],
+     "mood_parameters": {
+      "energy": 0.45,
+      "valence": 0.4,
+      "danceability": 0.55,
+      "acousticness": 0.5,
+      "instrumentalness": 0.05
+     },
+     "bpm": 80,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 10,
+     "title": "Canton Electric",
+     "artists": [
+      "Vulfpeck"
+     ],
+     "primary_artist": "Vulfpeck",
+     "duration": "3:19",
+     "duration_sec": 199,
+     "spotify_track_id": "00SVyyLRCRvGvzqZq1TDW4",
+     "spotify_uri": "spotify:track:00SVyyLRCRvGvzqZq1TDW4",
+     "spotify_url": "https://open.spotify.com/track/00SVyyLRCRvGvzqZq1TDW4",
+     "genres": [
+      "soul-funk"
+     ],
+     "genre_primary": "soul-funk",
+     "subgenres": [
+      "funk",
+      "minimal funk",
+      "instrumental funk",
+      "live band"
+     ],
+     "mood": [
+      "playful",
+      "tight",
+      "upbeat"
+     ],
+     "mood_parameters": {
+      "energy": 0.75,
+      "valence": 0.8,
+      "danceability": 0.8,
+      "acousticness": 0.35,
+      "instrumentalness": 0.9
+     },
+     "bpm": 98,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 11,
+     "title": "Love Jaunt",
+     "artists": [
+      "Dawuna"
+     ],
+     "primary_artist": "Dawuna",
+     "duration": "3:23",
+     "duration_sec": 203,
+     "spotify_track_id": "35JOgKNY4Q5UVkZifPpGUP",
+     "spotify_uri": "spotify:track:35JOgKNY4Q5UVkZifPpGUP",
+     "spotify_url": "https://open.spotify.com/track/35JOgKNY4Q5UVkZifPpGUP",
+     "genres": [
+      "neo-soul",
+      "alt"
+     ],
+     "genre_primary": "neo-soul",
+     "subgenres": [
+      "r&b",
+      "alt r&b",
+      "psychedelic soul",
+      "bedroom soul"
+     ],
+     "mood": [
+      "dreamy",
+      "sensual",
+      "hazy"
+     ],
+     "mood_parameters": {
+      "energy": 0.4,
+      "valence": 0.5,
+      "danceability": 0.6,
+      "acousticness": 0.4,
+      "instrumentalness": 0.15
+     },
+     "bpm": 80,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 12,
+     "title": "Which Witch - Live",
+     "artists": [
+      "Florence + The Machine"
+     ],
+     "primary_artist": "Florence + The Machine",
+     "duration": "4:29",
+     "duration_sec": 269,
+     "spotify_track_id": "38t0teoV9RkmZclq8zkHCE",
+     "spotify_uri": "spotify:track:38t0teoV9RkmZclq8zkHCE",
+     "spotify_url": "https://open.spotify.com/track/38t0teoV9RkmZclq8zkHCE",
+     "genres": [
+      "alt"
+     ],
+     "genre_primary": "alt",
+     "subgenres": [
+      "indie rock",
+      "baroque pop",
+      "art rock",
+      "live"
+     ],
+     "mood": [
+      "dramatic",
+      "haunting",
+      "cathartic"
+     ],
+     "mood_parameters": {
+      "energy": 0.55,
+      "valence": 0.3,
+      "danceability": 0.4,
+      "acousticness": 0.4,
+      "instrumentalness": 0.0
+     },
+     "bpm": 68,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 13,
+     "title": "Sheep - Original Radio Edit",
+     "artists": [
+      "Pink Floyd"
+     ],
+     "primary_artist": "Pink Floyd",
+     "duration": "4:23",
+     "duration_sec": 263,
+     "spotify_track_id": "6eC8MIqBDErjqTYq0ZoX74",
+     "spotify_uri": "spotify:track:6eC8MIqBDErjqTYq0ZoX74",
+     "spotify_url": "https://open.spotify.com/track/6eC8MIqBDErjqTYq0ZoX74",
+     "genres": [
+      "alt"
+     ],
+     "genre_primary": "alt",
+     "subgenres": [
+      "progressive rock",
+      "psychedelic rock",
+      "classic rock"
+     ],
+     "mood": [
+      "menacing",
+      "epic",
+      "driving"
+     ],
+     "mood_parameters": {
+      "energy": 0.8,
+      "valence": 0.3,
+      "danceability": 0.4,
+      "acousticness": 0.15,
+      "instrumentalness": 0.4
+     },
+     "bpm": 131,
+     "bpm_source": "measured"
     }
    ]
   }
@@ -96974,6 +97481,541 @@
    },
    "bpm": null,
    "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 56,
+   "playlist_name": "New Release Playlist #56",
+   "playlist_id": "6tfwf8KA6YX5szYn36nuX4",
+   "position_in_playlist": 1,
+   "title": "Babystar: Momoko Gill Remix - Live From Lille",
+   "artists": [
+    "Momoko Gill"
+   ],
+   "primary_artist": "Momoko Gill",
+   "duration": "5:19",
+   "duration_sec": 319,
+   "spotify_track_id": "1uTTjUNNwE6Nphy9m68Pzl",
+   "spotify_uri": "spotify:track:1uTTjUNNwE6Nphy9m68Pzl",
+   "spotify_url": "https://open.spotify.com/track/1uTTjUNNwE6Nphy9m68Pzl",
+   "genres": [
+    "uk-jazz",
+    "neo-soul"
+   ],
+   "genre_primary": "uk-jazz",
+   "subgenres": [
+    "uk jazz",
+    "experimental soul",
+    "live",
+    "art pop"
+   ],
+   "mood": [
+    "ethereal",
+    "hypnotic",
+    "tender"
+   ],
+   "mood_parameters": {
+    "energy": 0.5,
+    "valence": 0.5,
+    "danceability": 0.6,
+    "acousticness": 0.45,
+    "instrumentalness": 0.4
+   },
+   "bpm": 87,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 56,
+   "playlist_name": "New Release Playlist #56",
+   "playlist_id": "6tfwf8KA6YX5szYn36nuX4",
+   "position_in_playlist": 2,
+   "title": "Adara",
+   "artists": [
+    "Seun Kuti",
+    "Egypt 80"
+   ],
+   "primary_artist": "Seun Kuti",
+   "duration": "5:51",
+   "duration_sec": 351,
+   "spotify_track_id": "1TXX9enDKiFflOvp0BLxEF",
+   "spotify_uri": "spotify:track:1TXX9enDKiFflOvp0BLxEF",
+   "spotify_url": "https://open.spotify.com/track/1TXX9enDKiFflOvp0BLxEF",
+   "genres": [
+    "world",
+    "soul-funk"
+   ],
+   "genre_primary": "world",
+   "subgenres": [
+    "afrobeat",
+    "big band",
+    "political funk"
+   ],
+   "mood": [
+    "energetic",
+    "defiant",
+    "groovy"
+   ],
+   "mood_parameters": {
+    "energy": 0.8,
+    "valence": 0.65,
+    "danceability": 0.8,
+    "acousticness": 0.4,
+    "instrumentalness": 0.3
+   },
+   "bpm": 107,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 56,
+   "playlist_name": "New Release Playlist #56",
+   "playlist_id": "6tfwf8KA6YX5szYn36nuX4",
+   "position_in_playlist": 3,
+   "title": "TALKED to the BREEZE",
+   "artists": [
+    "Baby Rose"
+   ],
+   "primary_artist": "Baby Rose",
+   "duration": "2:16",
+   "duration_sec": 136,
+   "spotify_track_id": "7mjBHbr3pXtsX2PGx4cd4t",
+   "spotify_uri": "spotify:track:7mjBHbr3pXtsX2PGx4cd4t",
+   "spotify_url": "https://open.spotify.com/track/7mjBHbr3pXtsX2PGx4cd4t",
+   "genres": [
+    "neo-soul"
+   ],
+   "genre_primary": "neo-soul",
+   "subgenres": [
+    "soul",
+    "vintage soul",
+    "alt r&b",
+    "smoky vocal"
+   ],
+   "mood": [
+    "wistful",
+    "smoky",
+    "intimate"
+   ],
+   "mood_parameters": {
+    "energy": 0.35,
+    "valence": 0.4,
+    "danceability": 0.45,
+    "acousticness": 0.55,
+    "instrumentalness": 0.05
+   },
+   "bpm": 63,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 56,
+   "playlist_name": "New Release Playlist #56",
+   "playlist_id": "6tfwf8KA6YX5szYn36nuX4",
+   "position_in_playlist": 4,
+   "title": "Your Shadow at Morning - Four Tet Rework",
+   "artists": [
+    "The Durutti Column",
+    "Four Tet"
+   ],
+   "primary_artist": "The Durutti Column",
+   "duration": "9:38",
+   "duration_sec": 578,
+   "spotify_track_id": "4Y4U1NdAExAYEqYALEgWU2",
+   "spotify_uri": "spotify:track:4Y4U1NdAExAYEqYALEgWU2",
+   "spotify_url": "https://open.spotify.com/track/4Y4U1NdAExAYEqYALEgWU2",
+   "genres": [
+    "electronic",
+    "downtempo"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "electronic",
+    "rework",
+    "ambient house",
+    "post-punk guitar"
+   ],
+   "mood": [
+    "luminous",
+    "hypnotic",
+    "nostalgic"
+   ],
+   "mood_parameters": {
+    "energy": 0.55,
+    "valence": 0.55,
+    "danceability": 0.65,
+    "acousticness": 0.35,
+    "instrumentalness": 0.85
+   },
+   "bpm": 128,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 56,
+   "playlist_name": "New Release Playlist #56",
+   "playlist_id": "6tfwf8KA6YX5szYn36nuX4",
+   "position_in_playlist": 5,
+   "title": "Psychomajesticcomalikelove",
+   "artists": [
+    "Isaiah Sharkey",
+    "Robert Glasper"
+   ],
+   "primary_artist": "Isaiah Sharkey",
+   "duration": "5:19",
+   "duration_sec": 319,
+   "spotify_track_id": "3QfaJZkp4tOhcofOZpy5JC",
+   "spotify_uri": "spotify:track:3QfaJZkp4tOhcofOZpy5JC",
+   "spotify_url": "https://open.spotify.com/track/3QfaJZkp4tOhcofOZpy5JC",
+   "genres": [
+    "neo-soul",
+    "jazz"
+   ],
+   "genre_primary": "neo-soul",
+   "subgenres": [
+    "neo-soul",
+    "jazz-soul",
+    "guitar soul",
+    "psychedelic soul"
+   ],
+   "mood": [
+    "lush",
+    "romantic",
+    "groovy"
+   ],
+   "mood_parameters": {
+    "energy": 0.55,
+    "valence": 0.6,
+    "danceability": 0.65,
+    "acousticness": 0.4,
+    "instrumentalness": 0.5
+   },
+   "bpm": 102,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 56,
+   "playlist_name": "New Release Playlist #56",
+   "playlist_id": "6tfwf8KA6YX5szYn36nuX4",
+   "position_in_playlist": 6,
+   "title": "Solen",
+   "artists": [
+    "Yukimi",
+    "Little Dragon"
+   ],
+   "primary_artist": "Yukimi",
+   "duration": "3:10",
+   "duration_sec": 190,
+   "spotify_track_id": "6bjkdtQ8CD9zil8oXEsSeF",
+   "spotify_uri": "spotify:track:6bjkdtQ8CD9zil8oXEsSeF",
+   "spotify_url": "https://open.spotify.com/track/6bjkdtQ8CD9zil8oXEsSeF",
+   "genres": [
+    "electronic",
+    "alt"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "electro-pop",
+    "electropop",
+    "synth-pop",
+    "nordic pop"
+   ],
+   "mood": [
+    "dreamy",
+    "bright",
+    "floating"
+   ],
+   "mood_parameters": {
+    "energy": 0.6,
+    "valence": 0.6,
+    "danceability": 0.7,
+    "acousticness": 0.2,
+    "instrumentalness": 0.1
+   },
+   "bpm": 120,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 56,
+   "playlist_name": "New Release Playlist #56",
+   "playlist_id": "6tfwf8KA6YX5szYn36nuX4",
+   "position_in_playlist": 7,
+   "title": "Get Yours On",
+   "artists": [
+    "Snoop Dogg",
+    "Kurupt",
+    "G Perico"
+   ],
+   "primary_artist": "Snoop Dogg",
+   "duration": "3:16",
+   "duration_sec": 196,
+   "spotify_track_id": "7b1YLD3IP6XKANMLhLSBd5",
+   "spotify_uri": "spotify:track:7b1YLD3IP6XKANMLhLSBd5",
+   "spotify_url": "https://open.spotify.com/track/7b1YLD3IP6XKANMLhLSBd5",
+   "genres": [
+    "hip-hop"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "g-funk",
+    "west coast rap",
+    "funk rap"
+   ],
+   "mood": [
+    "laid-back",
+    "swaggering",
+    "sunny"
+   ],
+   "mood_parameters": {
+    "energy": 0.65,
+    "valence": 0.7,
+    "danceability": 0.85,
+    "acousticness": 0.1,
+    "instrumentalness": 0.0
+   },
+   "bpm": 104,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 56,
+   "playlist_name": "New Release Playlist #56",
+   "playlist_id": "6tfwf8KA6YX5szYn36nuX4",
+   "position_in_playlist": 8,
+   "title": "Broken Hearts (feat. Central Cee & Jorja Smith)",
+   "artists": [
+    "Skepta",
+    "Central Cee",
+    "Jorja Smith"
+   ],
+   "primary_artist": "Skepta",
+   "duration": "4:20",
+   "duration_sec": 260,
+   "spotify_track_id": "0VXl4cbYCgvIZh4Bque6w3",
+   "spotify_uri": "spotify:track:0VXl4cbYCgvIZh4Bque6w3",
+   "spotify_url": "https://open.spotify.com/track/0VXl4cbYCgvIZh4Bque6w3",
+   "genres": [
+    "hip-hop",
+    "neo-soul"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "uk rap",
+    "grime",
+    "r&b hook"
+   ],
+   "mood": [
+    "melancholic",
+    "reflective",
+    "moody"
+   ],
+   "mood_parameters": {
+    "energy": 0.6,
+    "valence": 0.35,
+    "danceability": 0.65,
+    "acousticness": 0.15,
+    "instrumentalness": 0.0
+   },
+   "bpm": 135,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 56,
+   "playlist_name": "New Release Playlist #56",
+   "playlist_id": "6tfwf8KA6YX5szYn36nuX4",
+   "position_in_playlist": 9,
+   "title": "Nunca",
+   "artists": [
+    "Adrian Quesada",
+    "Angélica Garcia"
+   ],
+   "primary_artist": "Adrian Quesada",
+   "duration": "3:59",
+   "duration_sec": 239,
+   "spotify_track_id": "3cHJe9S6wZCARrB43U8beA",
+   "spotify_uri": "spotify:track:3cHJe9S6wZCARrB43U8beA",
+   "spotify_url": "https://open.spotify.com/track/3cHJe9S6wZCARrB43U8beA",
+   "genres": [
+    "world",
+    "soul-funk"
+   ],
+   "genre_primary": "world",
+   "subgenres": [
+    "latin soul",
+    "bolero soul",
+    "chicano soul",
+    "psych latin"
+   ],
+   "mood": [
+    "romantic",
+    "nostalgic",
+    "dramatic"
+   ],
+   "mood_parameters": {
+    "energy": 0.45,
+    "valence": 0.4,
+    "danceability": 0.55,
+    "acousticness": 0.5,
+    "instrumentalness": 0.05
+   },
+   "bpm": 80,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 56,
+   "playlist_name": "New Release Playlist #56",
+   "playlist_id": "6tfwf8KA6YX5szYn36nuX4",
+   "position_in_playlist": 10,
+   "title": "Canton Electric",
+   "artists": [
+    "Vulfpeck"
+   ],
+   "primary_artist": "Vulfpeck",
+   "duration": "3:19",
+   "duration_sec": 199,
+   "spotify_track_id": "00SVyyLRCRvGvzqZq1TDW4",
+   "spotify_uri": "spotify:track:00SVyyLRCRvGvzqZq1TDW4",
+   "spotify_url": "https://open.spotify.com/track/00SVyyLRCRvGvzqZq1TDW4",
+   "genres": [
+    "soul-funk"
+   ],
+   "genre_primary": "soul-funk",
+   "subgenres": [
+    "funk",
+    "minimal funk",
+    "instrumental funk",
+    "live band"
+   ],
+   "mood": [
+    "playful",
+    "tight",
+    "upbeat"
+   ],
+   "mood_parameters": {
+    "energy": 0.75,
+    "valence": 0.8,
+    "danceability": 0.8,
+    "acousticness": 0.35,
+    "instrumentalness": 0.9
+   },
+   "bpm": 98,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 56,
+   "playlist_name": "New Release Playlist #56",
+   "playlist_id": "6tfwf8KA6YX5szYn36nuX4",
+   "position_in_playlist": 11,
+   "title": "Love Jaunt",
+   "artists": [
+    "Dawuna"
+   ],
+   "primary_artist": "Dawuna",
+   "duration": "3:23",
+   "duration_sec": 203,
+   "spotify_track_id": "35JOgKNY4Q5UVkZifPpGUP",
+   "spotify_uri": "spotify:track:35JOgKNY4Q5UVkZifPpGUP",
+   "spotify_url": "https://open.spotify.com/track/35JOgKNY4Q5UVkZifPpGUP",
+   "genres": [
+    "neo-soul",
+    "alt"
+   ],
+   "genre_primary": "neo-soul",
+   "subgenres": [
+    "r&b",
+    "alt r&b",
+    "psychedelic soul",
+    "bedroom soul"
+   ],
+   "mood": [
+    "dreamy",
+    "sensual",
+    "hazy"
+   ],
+   "mood_parameters": {
+    "energy": 0.4,
+    "valence": 0.5,
+    "danceability": 0.6,
+    "acousticness": 0.4,
+    "instrumentalness": 0.15
+   },
+   "bpm": 80,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 56,
+   "playlist_name": "New Release Playlist #56",
+   "playlist_id": "6tfwf8KA6YX5szYn36nuX4",
+   "position_in_playlist": 12,
+   "title": "Which Witch - Live",
+   "artists": [
+    "Florence + The Machine"
+   ],
+   "primary_artist": "Florence + The Machine",
+   "duration": "4:29",
+   "duration_sec": 269,
+   "spotify_track_id": "38t0teoV9RkmZclq8zkHCE",
+   "spotify_uri": "spotify:track:38t0teoV9RkmZclq8zkHCE",
+   "spotify_url": "https://open.spotify.com/track/38t0teoV9RkmZclq8zkHCE",
+   "genres": [
+    "alt"
+   ],
+   "genre_primary": "alt",
+   "subgenres": [
+    "indie rock",
+    "baroque pop",
+    "art rock",
+    "live"
+   ],
+   "mood": [
+    "dramatic",
+    "haunting",
+    "cathartic"
+   ],
+   "mood_parameters": {
+    "energy": 0.55,
+    "valence": 0.3,
+    "danceability": 0.4,
+    "acousticness": 0.4,
+    "instrumentalness": 0.0
+   },
+   "bpm": 68,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 56,
+   "playlist_name": "New Release Playlist #56",
+   "playlist_id": "6tfwf8KA6YX5szYn36nuX4",
+   "position_in_playlist": 13,
+   "title": "Sheep - Original Radio Edit",
+   "artists": [
+    "Pink Floyd"
+   ],
+   "primary_artist": "Pink Floyd",
+   "duration": "4:23",
+   "duration_sec": 263,
+   "spotify_track_id": "6eC8MIqBDErjqTYq0ZoX74",
+   "spotify_uri": "spotify:track:6eC8MIqBDErjqTYq0ZoX74",
+   "spotify_url": "https://open.spotify.com/track/6eC8MIqBDErjqTYq0ZoX74",
+   "genres": [
+    "alt"
+   ],
+   "genre_primary": "alt",
+   "subgenres": [
+    "progressive rock",
+    "psychedelic rock",
+    "classic rock"
+   ],
+   "mood": [
+    "menacing",
+    "epic",
+    "driving"
+   ],
+   "mood_parameters": {
+    "energy": 0.8,
+    "valence": 0.3,
+    "danceability": 0.4,
+    "acousticness": 0.15,
+    "instrumentalness": 0.4
+   },
+   "bpm": 131,
+   "bpm_source": "measured"
   }
  ]
 }
