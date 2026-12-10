@@ -4,7 +4,7 @@
   "source_account": "Spotify",
   "generated_at": "2026-05-23T12:27:11.266084",
   "description": "Archivio strutturato delle 'New Release Playlist' di Marco Mauro, da consultare via AI per generare playlist tematiche o effettuare analisi.",
-  "playlist_range": "#1 - #57 (57 New Release Playlist consecutive) + 1 extra (#101)",
+  "playlist_range": "#1 - #58 (58 New Release Playlist consecutive) + 1 extra (#101)",
   "note_on_gaps": "Nessuno: il dataset copre integralmente le New Release Playlist da #12 a #36. Le #1-#11 e #13-#17 si chiamano 'New Release Friday #N', dalla #12 e #18 in poi 'New Release Playlist #N'. La '2025 Fav Album Playlist' e' una compilation tematica (extra), spostata fuori dalla sequenza NRP al playlist_number 101.",
   "schema_per_track": {
    "playlist_number": "int (numero progressivo della playlist di origine)",
@@ -27,9 +27,9 @@
    "bpm": "int | null (null = non verificabile, mai inventato)",
    "bpm_source": "string: 'verified' (fonti web) | 'measured' (misurato dall'audio, anteprima Spotify 30 s) | 'estimated' (stima fondata) | 'unavailable'"
   },
-  "total_tracks_with_duplicates": 1229,
-  "unique_tracks": 1203,
-  "unique_artists": 1093,
+  "total_tracks_with_duplicates": 1245,
+  "unique_tracks": 1219,
+  "unique_artists": 1103,
   "top_artists": [
    [
     "Peter Gabriel",
@@ -48,11 +48,11 @@
     12
    ],
    [
-    "Tame Impala",
-    10
+    "Jordan Rakei",
+    11
    ],
    [
-    "Jordan Rakei",
+    "Tame Impala",
     10
    ],
    [
@@ -166,8 +166,8 @@
   "enrichment_note": "Caratterizzazione musicale esperta aggiunta da Claude (giugno 2026): subgenres granulari, mood, mood_parameters (energy/valence/danceability/acousticness/instrumentalness, scala 0-1, stime qualitative da esperto), bpm (int o null) e bpm_source. bpm_source='verified' = confermato da fonti web DJ-pool (Beatsource, BPM Supreme, SongBPM, Tunebat); 'estimated' = stima fondata sul tempo tipico del brano/genere (presente solo dove molto affidabile, es. house 120-126); bpm=null dove non verificabile, mai inventato. I campi 'genres' e 'genre_primary' preesistenti (tassonomia a 12 macro-generi della pipeline new-release-atlas) sono INTOCCATI e restano la classificazione di riferimento.",
   "extended_at": "2026-06-11T09:12:01.887032",
   "extension_note": "Playlist #33 e #34 aggiunte a giugno 2026 con caratterizzazione esperta completa. Per queste 2 playlist anche genres/genre_primary sono assegnati dall'AI (coerenti con la tassonomia a 12 macro-generi della pipeline). Nota: 'Fainted Light' (Indra Lesmana) in #34 è un duplicato cross-playlist di #32 (stesso track ID).",
-  "merged_at": "2026-12-10T13:37:49Z",
-  "merge_note": "add_playlist.py: aggiunte ['#57'] (16 occorrenze, 16 brani nuovi)",
+  "merged_at": "2026-12-10T13:38:09Z",
+  "merge_note": "add_playlist.py: aggiunte ['#58'] (16 occorrenze, 16 brani nuovi)",
   "cross_playlist_duplicates": [
    {
     "spotify_track_id": "0ACrjHByr2GzPVTxKbDBix",
@@ -48370,6 +48370,630 @@
      },
      "bpm": 110,
      "bpm_source": "measured"
+    }
+   ]
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "spotify_url": "https://open.spotify.com/playlist/5fkjm0Ijgs0HKQuRe5tg8w",
+   "description": "",
+   "date": null,
+   "track_count": 16,
+   "tracks": [
+    {
+     "position_in_playlist": 1,
+     "title": "Whispers In The Wind",
+     "artists": [
+      "Jordan Rakei"
+     ],
+     "primary_artist": "Jordan Rakei",
+     "duration": "4:29",
+     "duration_sec": 269,
+     "spotify_track_id": "42Bpbeh7uDLOnDFyBWwRcI",
+     "spotify_uri": "spotify:track:42Bpbeh7uDLOnDFyBWwRcI",
+     "spotify_url": "https://open.spotify.com/track/42Bpbeh7uDLOnDFyBWwRcI",
+     "genres": [
+      "neo-soul"
+     ],
+     "genre_primary": "neo-soul",
+     "subgenres": [
+      "neo-soul",
+      "uk soul",
+      "jazz-soul",
+      "singer-songwriter"
+     ],
+     "mood": [
+      "tender",
+      "reflective",
+      "warm"
+     ],
+     "mood_parameters": {
+      "energy": 0.4,
+      "valence": 0.5,
+      "danceability": 0.55,
+      "acousticness": 0.5,
+      "instrumentalness": 0.05
+     },
+     "bpm": 65,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 2,
+     "title": "Makings of Tomorrow (from the Netflix Film \"14TH\")",
+     "artists": [
+      "Brittany Howard",
+      "Robert Glasper"
+     ],
+     "primary_artist": "Brittany Howard",
+     "duration": "3:21",
+     "duration_sec": 201,
+     "spotify_track_id": "70UPnchx8VWjz80N2zhVpq",
+     "spotify_uri": "spotify:track:70UPnchx8VWjz80N2zhVpq",
+     "spotify_url": "https://open.spotify.com/track/70UPnchx8VWjz80N2zhVpq",
+     "genres": [
+      "soul-funk",
+      "jazz"
+     ],
+     "genre_primary": "soul-funk",
+     "subgenres": [
+      "soul",
+      "soundtrack",
+      "gospel soul",
+      "jazz-soul"
+     ],
+     "mood": [
+      "hopeful",
+      "stirring",
+      "soulful"
+     ],
+     "mood_parameters": {
+      "energy": 0.5,
+      "valence": 0.55,
+      "danceability": 0.5,
+      "acousticness": 0.45,
+      "instrumentalness": 0.05
+     },
+     "bpm": 85,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 3,
+     "title": "Remember Tropicalia",
+     "artists": [
+      "Exaktly",
+      "Yaya Bey"
+     ],
+     "primary_artist": "Exaktly",
+     "duration": "2:29",
+     "duration_sec": 149,
+     "spotify_track_id": "7eXlqfBaYpEWEj6KF0w8Rx",
+     "spotify_uri": "spotify:track:7eXlqfBaYpEWEj6KF0w8Rx",
+     "spotify_url": "https://open.spotify.com/track/7eXlqfBaYpEWEj6KF0w8Rx",
+     "genres": [
+      "neo-soul",
+      "world"
+     ],
+     "genre_primary": "neo-soul",
+     "subgenres": [
+      "r&b",
+      "bossa soul",
+      "alt r&b",
+      "tropicalia"
+     ],
+     "mood": [
+      "breezy",
+      "nostalgic",
+      "warm"
+     ],
+     "mood_parameters": {
+      "energy": 0.5,
+      "valence": 0.65,
+      "danceability": 0.7,
+      "acousticness": 0.45,
+      "instrumentalness": 0.1
+     },
+     "bpm": 116,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 4,
+     "title": "Tomorrow Will Come",
+     "artists": [
+      "Pip Millett"
+     ],
+     "primary_artist": "Pip Millett",
+     "duration": "3:01",
+     "duration_sec": 181,
+     "spotify_track_id": "02KMMixYbU0GrNxlqzZibF",
+     "spotify_uri": "spotify:track:02KMMixYbU0GrNxlqzZibF",
+     "spotify_url": "https://open.spotify.com/track/02KMMixYbU0GrNxlqzZibF",
+     "genres": [
+      "neo-soul"
+     ],
+     "genre_primary": "neo-soul",
+     "subgenres": [
+      "soul",
+      "uk soul",
+      "acoustic soul",
+      "contemporary r&b"
+     ],
+     "mood": [
+      "hopeful",
+      "gentle",
+      "intimate"
+     ],
+     "mood_parameters": {
+      "energy": 0.4,
+      "valence": 0.55,
+      "danceability": 0.55,
+      "acousticness": 0.55,
+      "instrumentalness": 0.05
+     },
+     "bpm": 115,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 5,
+     "title": "Imaginary Tradition",
+     "artists": [
+      "Adriano Viterbini"
+     ],
+     "primary_artist": "Adriano Viterbini",
+     "duration": "1:43",
+     "duration_sec": 103,
+     "spotify_track_id": "29kxIsGOgZd4DrujdCb4qW",
+     "spotify_uri": "spotify:track:29kxIsGOgZd4DrujdCb4qW",
+     "spotify_url": "https://open.spotify.com/track/29kxIsGOgZd4DrujdCb4qW",
+     "genres": [
+      "world",
+      "alt"
+     ],
+     "genre_primary": "world",
+     "subgenres": [
+      "guitar instrumental",
+      "desert blues",
+      "fingerstyle",
+      "italian guitar"
+     ],
+     "mood": [
+      "meditative",
+      "earthy",
+      "sparse"
+     ],
+     "mood_parameters": {
+      "energy": 0.3,
+      "valence": 0.45,
+      "danceability": 0.35,
+      "acousticness": 0.85,
+      "instrumentalness": 0.95
+     },
+     "bpm": null,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 6,
+     "title": "ANSWERED PRAYER",
+     "artists": [
+      "Novelist",
+      "Jorja Smith"
+     ],
+     "primary_artist": "Novelist",
+     "duration": "3:17",
+     "duration_sec": 197,
+     "spotify_track_id": "2Vbujfub1FKFLN8QuZuVBB",
+     "spotify_uri": "spotify:track:2Vbujfub1FKFLN8QuZuVBB",
+     "spotify_url": "https://open.spotify.com/track/2Vbujfub1FKFLN8QuZuVBB",
+     "genres": [
+      "hip-hop",
+      "neo-soul"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "grime",
+      "uk rap",
+      "r&b hook"
+     ],
+     "mood": [
+      "spiritual",
+      "reflective",
+      "soulful"
+     ],
+     "mood_parameters": {
+      "energy": 0.55,
+      "valence": 0.5,
+      "danceability": 0.65,
+      "acousticness": 0.2,
+      "instrumentalness": 0.0
+     },
+     "bpm": 78,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 7,
+     "title": "Blood On My Hands",
+     "artists": [
+      "Gabriels",
+      "Evita"
+     ],
+     "primary_artist": "Gabriels",
+     "duration": "3:47",
+     "duration_sec": 227,
+     "spotify_track_id": "2plAGAGgdnXFXmYRsqOyWB",
+     "spotify_uri": "spotify:track:2plAGAGgdnXFXmYRsqOyWB",
+     "spotify_url": "https://open.spotify.com/track/2plAGAGgdnXFXmYRsqOyWB",
+     "genres": [
+      "soul-funk",
+      "neo-soul"
+     ],
+     "genre_primary": "soul-funk",
+     "subgenres": [
+      "soul",
+      "retro soul",
+      "gospel soul",
+      "orchestral soul"
+     ],
+     "mood": [
+      "dramatic",
+      "yearning",
+      "cinematic"
+     ],
+     "mood_parameters": {
+      "energy": 0.5,
+      "valence": 0.35,
+      "danceability": 0.5,
+      "acousticness": 0.4,
+      "instrumentalness": 0.05
+     },
+     "bpm": 74,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 8,
+     "title": "Gangsta Girl - Kellie Allen Remix",
+     "artists": [
+      "Groove Armada",
+      "Kellie Allen"
+     ],
+     "primary_artist": "Groove Armada",
+     "duration": "6:01",
+     "duration_sec": 361,
+     "spotify_track_id": "0oPxdn7eI5Y6oA28A0bxNr",
+     "spotify_uri": "spotify:track:0oPxdn7eI5Y6oA28A0bxNr",
+     "spotify_url": "https://open.spotify.com/track/0oPxdn7eI5Y6oA28A0bxNr",
+     "genres": [
+      "soulful-house",
+      "electronic"
+     ],
+     "genre_primary": "soulful-house",
+     "subgenres": [
+      "house",
+      "soulful house",
+      "remix",
+      "deep house"
+     ],
+     "mood": [
+      "sultry",
+      "groovy",
+      "late-night"
+     ],
+     "mood_parameters": {
+      "energy": 0.75,
+      "valence": 0.6,
+      "danceability": 0.85,
+      "acousticness": 0.1,
+      "instrumentalness": 0.3
+     },
+     "bpm": 129,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 9,
+     "title": "WELCOME (feat. Eminem)",
+     "artists": [
+      "IDK",
+      "Eminem",
+      "J Dilla"
+     ],
+     "primary_artist": "IDK",
+     "duration": "2:42",
+     "duration_sec": 162,
+     "spotify_track_id": "5xYS6MQKWWdMYg63hrwIiM",
+     "spotify_uri": "spotify:track:5xYS6MQKWWdMYg63hrwIiM",
+     "spotify_url": "https://open.spotify.com/track/5xYS6MQKWWdMYg63hrwIiM",
+     "genres": [
+      "hip-hop"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "boom bap",
+      "dilla beats",
+      "lyrical rap"
+     ],
+     "mood": [
+      "intense",
+      "raw",
+      "technical"
+     ],
+     "mood_parameters": {
+      "energy": 0.75,
+      "valence": 0.45,
+      "danceability": 0.7,
+      "acousticness": 0.15,
+      "instrumentalness": 0.0
+     },
+     "bpm": 86,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 10,
+     "title": "Tarantella Del Cappone",
+     "artists": [
+      "LA NIÑA"
+     ],
+     "primary_artist": "LA NIÑA",
+     "duration": "2:51",
+     "duration_sec": 171,
+     "spotify_track_id": "2KrJaroZOLVEBCnEFtbpEf",
+     "spotify_uri": "spotify:track:2KrJaroZOLVEBCnEFtbpEf",
+     "spotify_url": "https://open.spotify.com/track/2KrJaroZOLVEBCnEFtbpEf",
+     "genres": [
+      "world",
+      "electronic"
+     ],
+     "genre_primary": "world",
+     "subgenres": [
+      "neapolitan folk",
+      "tarantella",
+      "electronic folk",
+      "neapolitan song"
+     ],
+     "mood": [
+      "festive",
+      "hypnotic",
+      "ancestral"
+     ],
+     "mood_parameters": {
+      "energy": 0.75,
+      "valence": 0.6,
+      "danceability": 0.65,
+      "acousticness": 0.4,
+      "instrumentalness": 0.2
+     },
+     "bpm": 171,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 11,
+     "title": "Blinding Light of Heaven",
+     "artists": [
+      "David Sylvian",
+      "Robert Fripp"
+     ],
+     "primary_artist": "David Sylvian",
+     "duration": "4:42",
+     "duration_sec": 282,
+     "spotify_track_id": "5oFjasDVE8nUVWT1RJr2BQ",
+     "spotify_uri": "spotify:track:5oFjasDVE8nUVWT1RJr2BQ",
+     "spotify_url": "https://open.spotify.com/track/5oFjasDVE8nUVWT1RJr2BQ",
+     "genres": [
+      "alt",
+      "downtempo"
+     ],
+     "genre_primary": "alt",
+     "subgenres": [
+      "art rock",
+      "ambient rock",
+      "soundscape"
+     ],
+     "mood": [
+      "spiritual",
+      "dark",
+      "atmospheric"
+     ],
+     "mood_parameters": {
+      "energy": 0.45,
+      "valence": 0.3,
+      "danceability": 0.35,
+      "acousticness": 0.3,
+      "instrumentalness": 0.4
+     },
+     "bpm": 105,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 12,
+     "title": "DIESEL",
+     "artists": [
+      "Modeselektor",
+      "Flowdan"
+     ],
+     "primary_artist": "Modeselektor",
+     "duration": "3:25",
+     "duration_sec": 205,
+     "spotify_track_id": "3AMmDDuMl77vUgOvI4LNaS",
+     "spotify_uri": "spotify:track:3AMmDDuMl77vUgOvI4LNaS",
+     "spotify_url": "https://open.spotify.com/track/3AMmDDuMl77vUgOvI4LNaS",
+     "genres": [
+      "electronic",
+      "hip-hop"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "electronic",
+      "bass music",
+      "grime",
+      "techno"
+     ],
+     "mood": [
+      "menacing",
+      "heavy",
+      "driving"
+     ],
+     "mood_parameters": {
+      "energy": 0.9,
+      "valence": 0.3,
+      "danceability": 0.7,
+      "acousticness": 0.02,
+      "instrumentalness": 0.2
+     },
+     "bpm": 145,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 13,
+     "title": "Hell Nah",
+     "artists": [
+      "Mez",
+      "J. Cole",
+      "Anderson .Paak"
+     ],
+     "primary_artist": "Mez",
+     "duration": "4:32",
+     "duration_sec": 272,
+     "spotify_track_id": "4hqYSmz7ZNXPJwhiNDV3hb",
+     "spotify_uri": "spotify:track:4hqYSmz7ZNXPJwhiNDV3hb",
+     "spotify_url": "https://open.spotify.com/track/4hqYSmz7ZNXPJwhiNDV3hb",
+     "genres": [
+      "hip-hop"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "trap",
+      "melodic rap",
+      "posse cut"
+     ],
+     "mood": [
+      "defiant",
+      "bouncy",
+      "confident"
+     ],
+     "mood_parameters": {
+      "energy": 0.7,
+      "valence": 0.5,
+      "danceability": 0.75,
+      "acousticness": 0.1,
+      "instrumentalness": 0.0
+     },
+     "bpm": 142,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 14,
+     "title": "Like Pictures #2 (Live)",
+     "artists": [
+      "Brian Eno",
+      "J.Peter Schwalm"
+     ],
+     "primary_artist": "Brian Eno",
+     "duration": "8:38",
+     "duration_sec": 518,
+     "spotify_track_id": "0LCOM2yiHtsraicnQatkKr",
+     "spotify_uri": "spotify:track:0LCOM2yiHtsraicnQatkKr",
+     "spotify_url": "https://open.spotify.com/track/0LCOM2yiHtsraicnQatkKr",
+     "genres": [
+      "electronic",
+      "downtempo"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "ambient",
+      "live electronics",
+      "drone"
+     ],
+     "mood": [
+      "meditative",
+      "spacious",
+      "ethereal"
+     ],
+     "mood_parameters": {
+      "energy": 0.25,
+      "valence": 0.4,
+      "danceability": 0.3,
+      "acousticness": 0.4,
+      "instrumentalness": 0.95
+     },
+     "bpm": 88,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 15,
+     "title": "Orphée Suite: II. Orphée's Bedroom (Arr. for Harp by Lavinia Meijer)",
+     "artists": [
+      "Philip Glass",
+      "Lavinia Meijer"
+     ],
+     "primary_artist": "Philip Glass",
+     "duration": "1:45",
+     "duration_sec": 105,
+     "spotify_track_id": "22a3vguizBYoD5YUzpz2aD",
+     "spotify_uri": "spotify:track:22a3vguizBYoD5YUzpz2aD",
+     "spotify_url": "https://open.spotify.com/track/22a3vguizBYoD5YUzpz2aD",
+     "genres": [
+      "classical"
+     ],
+     "genre_primary": "classical",
+     "subgenres": [
+      "contemporary classical",
+      "minimalism",
+      "solo harp",
+      "film score"
+     ],
+     "mood": [
+      "delicate",
+      "repetitive",
+      "serene"
+     ],
+     "mood_parameters": {
+      "energy": 0.2,
+      "valence": 0.45,
+      "danceability": 0.3,
+      "acousticness": 0.95,
+      "instrumentalness": 0.98
+     },
+     "bpm": null,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 16,
+     "title": "Alone In A Crowd - Remastered 2021",
+     "artists": [
+      "Piero Umiliani",
+      "Chet Baker"
+     ],
+     "primary_artist": "Piero Umiliani",
+     "duration": "4:54",
+     "duration_sec": 294,
+     "spotify_track_id": "3EvP0TJmgGWrn10OUmUOM1",
+     "spotify_uri": "spotify:track:3EvP0TJmgGWrn10OUmUOM1",
+     "spotify_url": "https://open.spotify.com/track/3EvP0TJmgGWrn10OUmUOM1",
+     "genres": [
+      "jazz"
+     ],
+     "genre_primary": "jazz",
+     "subgenres": [
+      "jazz",
+      "italian soundtrack",
+      "cool jazz",
+      "trumpet jazz"
+     ],
+     "mood": [
+      "melancholic",
+      "cool",
+      "nocturnal"
+     ],
+     "mood_parameters": {
+      "energy": 0.3,
+      "valence": 0.35,
+      "danceability": 0.45,
+      "acousticness": 0.7,
+      "instrumentalness": 0.85
+     },
+     "bpm": null,
+     "bpm_source": "estimated"
     }
    ]
   }
@@ -99359,6 +99983,667 @@
    },
    "bpm": 110,
    "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 1,
+   "title": "Whispers In The Wind",
+   "artists": [
+    "Jordan Rakei"
+   ],
+   "primary_artist": "Jordan Rakei",
+   "duration": "4:29",
+   "duration_sec": 269,
+   "spotify_track_id": "42Bpbeh7uDLOnDFyBWwRcI",
+   "spotify_uri": "spotify:track:42Bpbeh7uDLOnDFyBWwRcI",
+   "spotify_url": "https://open.spotify.com/track/42Bpbeh7uDLOnDFyBWwRcI",
+   "genres": [
+    "neo-soul"
+   ],
+   "genre_primary": "neo-soul",
+   "subgenres": [
+    "neo-soul",
+    "uk soul",
+    "jazz-soul",
+    "singer-songwriter"
+   ],
+   "mood": [
+    "tender",
+    "reflective",
+    "warm"
+   ],
+   "mood_parameters": {
+    "energy": 0.4,
+    "valence": 0.5,
+    "danceability": 0.55,
+    "acousticness": 0.5,
+    "instrumentalness": 0.05
+   },
+   "bpm": 65,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 2,
+   "title": "Makings of Tomorrow (from the Netflix Film \"14TH\")",
+   "artists": [
+    "Brittany Howard",
+    "Robert Glasper"
+   ],
+   "primary_artist": "Brittany Howard",
+   "duration": "3:21",
+   "duration_sec": 201,
+   "spotify_track_id": "70UPnchx8VWjz80N2zhVpq",
+   "spotify_uri": "spotify:track:70UPnchx8VWjz80N2zhVpq",
+   "spotify_url": "https://open.spotify.com/track/70UPnchx8VWjz80N2zhVpq",
+   "genres": [
+    "soul-funk",
+    "jazz"
+   ],
+   "genre_primary": "soul-funk",
+   "subgenres": [
+    "soul",
+    "soundtrack",
+    "gospel soul",
+    "jazz-soul"
+   ],
+   "mood": [
+    "hopeful",
+    "stirring",
+    "soulful"
+   ],
+   "mood_parameters": {
+    "energy": 0.5,
+    "valence": 0.55,
+    "danceability": 0.5,
+    "acousticness": 0.45,
+    "instrumentalness": 0.05
+   },
+   "bpm": 85,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 3,
+   "title": "Remember Tropicalia",
+   "artists": [
+    "Exaktly",
+    "Yaya Bey"
+   ],
+   "primary_artist": "Exaktly",
+   "duration": "2:29",
+   "duration_sec": 149,
+   "spotify_track_id": "7eXlqfBaYpEWEj6KF0w8Rx",
+   "spotify_uri": "spotify:track:7eXlqfBaYpEWEj6KF0w8Rx",
+   "spotify_url": "https://open.spotify.com/track/7eXlqfBaYpEWEj6KF0w8Rx",
+   "genres": [
+    "neo-soul",
+    "world"
+   ],
+   "genre_primary": "neo-soul",
+   "subgenres": [
+    "r&b",
+    "bossa soul",
+    "alt r&b",
+    "tropicalia"
+   ],
+   "mood": [
+    "breezy",
+    "nostalgic",
+    "warm"
+   ],
+   "mood_parameters": {
+    "energy": 0.5,
+    "valence": 0.65,
+    "danceability": 0.7,
+    "acousticness": 0.45,
+    "instrumentalness": 0.1
+   },
+   "bpm": 116,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 4,
+   "title": "Tomorrow Will Come",
+   "artists": [
+    "Pip Millett"
+   ],
+   "primary_artist": "Pip Millett",
+   "duration": "3:01",
+   "duration_sec": 181,
+   "spotify_track_id": "02KMMixYbU0GrNxlqzZibF",
+   "spotify_uri": "spotify:track:02KMMixYbU0GrNxlqzZibF",
+   "spotify_url": "https://open.spotify.com/track/02KMMixYbU0GrNxlqzZibF",
+   "genres": [
+    "neo-soul"
+   ],
+   "genre_primary": "neo-soul",
+   "subgenres": [
+    "soul",
+    "uk soul",
+    "acoustic soul",
+    "contemporary r&b"
+   ],
+   "mood": [
+    "hopeful",
+    "gentle",
+    "intimate"
+   ],
+   "mood_parameters": {
+    "energy": 0.4,
+    "valence": 0.55,
+    "danceability": 0.55,
+    "acousticness": 0.55,
+    "instrumentalness": 0.05
+   },
+   "bpm": 115,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 5,
+   "title": "Imaginary Tradition",
+   "artists": [
+    "Adriano Viterbini"
+   ],
+   "primary_artist": "Adriano Viterbini",
+   "duration": "1:43",
+   "duration_sec": 103,
+   "spotify_track_id": "29kxIsGOgZd4DrujdCb4qW",
+   "spotify_uri": "spotify:track:29kxIsGOgZd4DrujdCb4qW",
+   "spotify_url": "https://open.spotify.com/track/29kxIsGOgZd4DrujdCb4qW",
+   "genres": [
+    "world",
+    "alt"
+   ],
+   "genre_primary": "world",
+   "subgenres": [
+    "guitar instrumental",
+    "desert blues",
+    "fingerstyle",
+    "italian guitar"
+   ],
+   "mood": [
+    "meditative",
+    "earthy",
+    "sparse"
+   ],
+   "mood_parameters": {
+    "energy": 0.3,
+    "valence": 0.45,
+    "danceability": 0.35,
+    "acousticness": 0.85,
+    "instrumentalness": 0.95
+   },
+   "bpm": null,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 6,
+   "title": "ANSWERED PRAYER",
+   "artists": [
+    "Novelist",
+    "Jorja Smith"
+   ],
+   "primary_artist": "Novelist",
+   "duration": "3:17",
+   "duration_sec": 197,
+   "spotify_track_id": "2Vbujfub1FKFLN8QuZuVBB",
+   "spotify_uri": "spotify:track:2Vbujfub1FKFLN8QuZuVBB",
+   "spotify_url": "https://open.spotify.com/track/2Vbujfub1FKFLN8QuZuVBB",
+   "genres": [
+    "hip-hop",
+    "neo-soul"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "grime",
+    "uk rap",
+    "r&b hook"
+   ],
+   "mood": [
+    "spiritual",
+    "reflective",
+    "soulful"
+   ],
+   "mood_parameters": {
+    "energy": 0.55,
+    "valence": 0.5,
+    "danceability": 0.65,
+    "acousticness": 0.2,
+    "instrumentalness": 0.0
+   },
+   "bpm": 78,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 7,
+   "title": "Blood On My Hands",
+   "artists": [
+    "Gabriels",
+    "Evita"
+   ],
+   "primary_artist": "Gabriels",
+   "duration": "3:47",
+   "duration_sec": 227,
+   "spotify_track_id": "2plAGAGgdnXFXmYRsqOyWB",
+   "spotify_uri": "spotify:track:2plAGAGgdnXFXmYRsqOyWB",
+   "spotify_url": "https://open.spotify.com/track/2plAGAGgdnXFXmYRsqOyWB",
+   "genres": [
+    "soul-funk",
+    "neo-soul"
+   ],
+   "genre_primary": "soul-funk",
+   "subgenres": [
+    "soul",
+    "retro soul",
+    "gospel soul",
+    "orchestral soul"
+   ],
+   "mood": [
+    "dramatic",
+    "yearning",
+    "cinematic"
+   ],
+   "mood_parameters": {
+    "energy": 0.5,
+    "valence": 0.35,
+    "danceability": 0.5,
+    "acousticness": 0.4,
+    "instrumentalness": 0.05
+   },
+   "bpm": 74,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 8,
+   "title": "Gangsta Girl - Kellie Allen Remix",
+   "artists": [
+    "Groove Armada",
+    "Kellie Allen"
+   ],
+   "primary_artist": "Groove Armada",
+   "duration": "6:01",
+   "duration_sec": 361,
+   "spotify_track_id": "0oPxdn7eI5Y6oA28A0bxNr",
+   "spotify_uri": "spotify:track:0oPxdn7eI5Y6oA28A0bxNr",
+   "spotify_url": "https://open.spotify.com/track/0oPxdn7eI5Y6oA28A0bxNr",
+   "genres": [
+    "soulful-house",
+    "electronic"
+   ],
+   "genre_primary": "soulful-house",
+   "subgenres": [
+    "house",
+    "soulful house",
+    "remix",
+    "deep house"
+   ],
+   "mood": [
+    "sultry",
+    "groovy",
+    "late-night"
+   ],
+   "mood_parameters": {
+    "energy": 0.75,
+    "valence": 0.6,
+    "danceability": 0.85,
+    "acousticness": 0.1,
+    "instrumentalness": 0.3
+   },
+   "bpm": 129,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 9,
+   "title": "WELCOME (feat. Eminem)",
+   "artists": [
+    "IDK",
+    "Eminem",
+    "J Dilla"
+   ],
+   "primary_artist": "IDK",
+   "duration": "2:42",
+   "duration_sec": 162,
+   "spotify_track_id": "5xYS6MQKWWdMYg63hrwIiM",
+   "spotify_uri": "spotify:track:5xYS6MQKWWdMYg63hrwIiM",
+   "spotify_url": "https://open.spotify.com/track/5xYS6MQKWWdMYg63hrwIiM",
+   "genres": [
+    "hip-hop"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "boom bap",
+    "dilla beats",
+    "lyrical rap"
+   ],
+   "mood": [
+    "intense",
+    "raw",
+    "technical"
+   ],
+   "mood_parameters": {
+    "energy": 0.75,
+    "valence": 0.45,
+    "danceability": 0.7,
+    "acousticness": 0.15,
+    "instrumentalness": 0.0
+   },
+   "bpm": 86,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 10,
+   "title": "Tarantella Del Cappone",
+   "artists": [
+    "LA NIÑA"
+   ],
+   "primary_artist": "LA NIÑA",
+   "duration": "2:51",
+   "duration_sec": 171,
+   "spotify_track_id": "2KrJaroZOLVEBCnEFtbpEf",
+   "spotify_uri": "spotify:track:2KrJaroZOLVEBCnEFtbpEf",
+   "spotify_url": "https://open.spotify.com/track/2KrJaroZOLVEBCnEFtbpEf",
+   "genres": [
+    "world",
+    "electronic"
+   ],
+   "genre_primary": "world",
+   "subgenres": [
+    "neapolitan folk",
+    "tarantella",
+    "electronic folk",
+    "neapolitan song"
+   ],
+   "mood": [
+    "festive",
+    "hypnotic",
+    "ancestral"
+   ],
+   "mood_parameters": {
+    "energy": 0.75,
+    "valence": 0.6,
+    "danceability": 0.65,
+    "acousticness": 0.4,
+    "instrumentalness": 0.2
+   },
+   "bpm": 171,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 11,
+   "title": "Blinding Light of Heaven",
+   "artists": [
+    "David Sylvian",
+    "Robert Fripp"
+   ],
+   "primary_artist": "David Sylvian",
+   "duration": "4:42",
+   "duration_sec": 282,
+   "spotify_track_id": "5oFjasDVE8nUVWT1RJr2BQ",
+   "spotify_uri": "spotify:track:5oFjasDVE8nUVWT1RJr2BQ",
+   "spotify_url": "https://open.spotify.com/track/5oFjasDVE8nUVWT1RJr2BQ",
+   "genres": [
+    "alt",
+    "downtempo"
+   ],
+   "genre_primary": "alt",
+   "subgenres": [
+    "art rock",
+    "ambient rock",
+    "soundscape"
+   ],
+   "mood": [
+    "spiritual",
+    "dark",
+    "atmospheric"
+   ],
+   "mood_parameters": {
+    "energy": 0.45,
+    "valence": 0.3,
+    "danceability": 0.35,
+    "acousticness": 0.3,
+    "instrumentalness": 0.4
+   },
+   "bpm": 105,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 12,
+   "title": "DIESEL",
+   "artists": [
+    "Modeselektor",
+    "Flowdan"
+   ],
+   "primary_artist": "Modeselektor",
+   "duration": "3:25",
+   "duration_sec": 205,
+   "spotify_track_id": "3AMmDDuMl77vUgOvI4LNaS",
+   "spotify_uri": "spotify:track:3AMmDDuMl77vUgOvI4LNaS",
+   "spotify_url": "https://open.spotify.com/track/3AMmDDuMl77vUgOvI4LNaS",
+   "genres": [
+    "electronic",
+    "hip-hop"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "electronic",
+    "bass music",
+    "grime",
+    "techno"
+   ],
+   "mood": [
+    "menacing",
+    "heavy",
+    "driving"
+   ],
+   "mood_parameters": {
+    "energy": 0.9,
+    "valence": 0.3,
+    "danceability": 0.7,
+    "acousticness": 0.02,
+    "instrumentalness": 0.2
+   },
+   "bpm": 145,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 13,
+   "title": "Hell Nah",
+   "artists": [
+    "Mez",
+    "J. Cole",
+    "Anderson .Paak"
+   ],
+   "primary_artist": "Mez",
+   "duration": "4:32",
+   "duration_sec": 272,
+   "spotify_track_id": "4hqYSmz7ZNXPJwhiNDV3hb",
+   "spotify_uri": "spotify:track:4hqYSmz7ZNXPJwhiNDV3hb",
+   "spotify_url": "https://open.spotify.com/track/4hqYSmz7ZNXPJwhiNDV3hb",
+   "genres": [
+    "hip-hop"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "trap",
+    "melodic rap",
+    "posse cut"
+   ],
+   "mood": [
+    "defiant",
+    "bouncy",
+    "confident"
+   ],
+   "mood_parameters": {
+    "energy": 0.7,
+    "valence": 0.5,
+    "danceability": 0.75,
+    "acousticness": 0.1,
+    "instrumentalness": 0.0
+   },
+   "bpm": 142,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 14,
+   "title": "Like Pictures #2 (Live)",
+   "artists": [
+    "Brian Eno",
+    "J.Peter Schwalm"
+   ],
+   "primary_artist": "Brian Eno",
+   "duration": "8:38",
+   "duration_sec": 518,
+   "spotify_track_id": "0LCOM2yiHtsraicnQatkKr",
+   "spotify_uri": "spotify:track:0LCOM2yiHtsraicnQatkKr",
+   "spotify_url": "https://open.spotify.com/track/0LCOM2yiHtsraicnQatkKr",
+   "genres": [
+    "electronic",
+    "downtempo"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "ambient",
+    "live electronics",
+    "drone"
+   ],
+   "mood": [
+    "meditative",
+    "spacious",
+    "ethereal"
+   ],
+   "mood_parameters": {
+    "energy": 0.25,
+    "valence": 0.4,
+    "danceability": 0.3,
+    "acousticness": 0.4,
+    "instrumentalness": 0.95
+   },
+   "bpm": 88,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 15,
+   "title": "Orphée Suite: II. Orphée's Bedroom (Arr. for Harp by Lavinia Meijer)",
+   "artists": [
+    "Philip Glass",
+    "Lavinia Meijer"
+   ],
+   "primary_artist": "Philip Glass",
+   "duration": "1:45",
+   "duration_sec": 105,
+   "spotify_track_id": "22a3vguizBYoD5YUzpz2aD",
+   "spotify_uri": "spotify:track:22a3vguizBYoD5YUzpz2aD",
+   "spotify_url": "https://open.spotify.com/track/22a3vguizBYoD5YUzpz2aD",
+   "genres": [
+    "classical"
+   ],
+   "genre_primary": "classical",
+   "subgenres": [
+    "contemporary classical",
+    "minimalism",
+    "solo harp",
+    "film score"
+   ],
+   "mood": [
+    "delicate",
+    "repetitive",
+    "serene"
+   ],
+   "mood_parameters": {
+    "energy": 0.2,
+    "valence": 0.45,
+    "danceability": 0.3,
+    "acousticness": 0.95,
+    "instrumentalness": 0.98
+   },
+   "bpm": null,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 58,
+   "playlist_name": "New Release Playlist #58",
+   "playlist_id": "5fkjm0Ijgs0HKQuRe5tg8w",
+   "position_in_playlist": 16,
+   "title": "Alone In A Crowd - Remastered 2021",
+   "artists": [
+    "Piero Umiliani",
+    "Chet Baker"
+   ],
+   "primary_artist": "Piero Umiliani",
+   "duration": "4:54",
+   "duration_sec": 294,
+   "spotify_track_id": "3EvP0TJmgGWrn10OUmUOM1",
+   "spotify_uri": "spotify:track:3EvP0TJmgGWrn10OUmUOM1",
+   "spotify_url": "https://open.spotify.com/track/3EvP0TJmgGWrn10OUmUOM1",
+   "genres": [
+    "jazz"
+   ],
+   "genre_primary": "jazz",
+   "subgenres": [
+    "jazz",
+    "italian soundtrack",
+    "cool jazz",
+    "trumpet jazz"
+   ],
+   "mood": [
+    "melancholic",
+    "cool",
+    "nocturnal"
+   ],
+   "mood_parameters": {
+    "energy": 0.3,
+    "valence": 0.35,
+    "danceability": 0.45,
+    "acousticness": 0.7,
+    "instrumentalness": 0.85
+   },
+   "bpm": null,
+   "bpm_source": "estimated"
   }
  ]
 }
