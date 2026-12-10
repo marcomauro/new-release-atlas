@@ -4,7 +4,7 @@
   "source_account": "Spotify",
   "generated_at": "2026-05-23T12:27:11.266084",
   "description": "Archivio strutturato delle 'New Release Playlist' di Marco Mauro, da consultare via AI per generare playlist tematiche o effettuare analisi.",
-  "playlist_range": "#1 - #53 (53 New Release Playlist consecutive) + 1 extra (#101)",
+  "playlist_range": "#1 - #54 (54 New Release Playlist consecutive) + 1 extra (#101)",
   "note_on_gaps": "Nessuno: il dataset copre integralmente le New Release Playlist da #12 a #36. Le #1-#11 e #13-#17 si chiamano 'New Release Friday #N', dalla #12 e #18 in poi 'New Release Playlist #N'. La '2025 Fav Album Playlist' e' una compilation tematica (extra), spostata fuori dalla sequenza NRP al playlist_number 101.",
   "schema_per_track": {
    "playlist_number": "int (numero progressivo della playlist di origine)",
@@ -27,9 +27,9 @@
    "bpm": "int | null (null = non verificabile, mai inventato)",
    "bpm_source": "string: 'verified' (fonti web) | 'estimated' (stima fondata) | 'unavailable'"
   },
-  "total_tracks_with_duplicates": 1159,
-  "unique_tracks": 1134,
-  "unique_artists": 1018,
+  "total_tracks_with_duplicates": 1178,
+  "unique_tracks": 1153,
+  "unique_artists": 1028,
   "top_artists": [
    [
     "Brian Jackson",
@@ -80,6 +80,10 @@
     8
    ],
    [
+    "Puma Blue",
+    8
+   ],
+   [
     "Charles Webster",
     8
    ],
@@ -101,10 +105,6 @@
    ],
    [
     "Nubiyan Twist",
-    7
-   ],
-   [
-    "Puma Blue",
     7
    ],
    [
@@ -166,8 +166,8 @@
   "enrichment_note": "Caratterizzazione musicale esperta aggiunta da Claude (giugno 2026): subgenres granulari, mood, mood_parameters (energy/valence/danceability/acousticness/instrumentalness, scala 0-1, stime qualitative da esperto), bpm (int o null) e bpm_source. bpm_source='verified' = confermato da fonti web DJ-pool (Beatsource, BPM Supreme, SongBPM, Tunebat); 'estimated' = stima fondata sul tempo tipico del brano/genere (presente solo dove molto affidabile, es. house 120-126); bpm=null dove non verificabile, mai inventato. I campi 'genres' e 'genre_primary' preesistenti (tassonomia a 12 macro-generi della pipeline new-release-atlas) sono INTOCCATI e restano la classificazione di riferimento.",
   "extended_at": "2026-06-11T09:12:01.887032",
   "extension_note": "Playlist #33 e #34 aggiunte a giugno 2026 con caratterizzazione esperta completa. Per queste 2 playlist anche genres/genre_primary sono assegnati dall'AI (coerenti con la tassonomia a 12 macro-generi della pipeline). Nota: 'Fainted Light' (Indra Lesmana) in #34 è un duplicato cross-playlist di #32 (stesso track ID).",
-  "merged_at": "2026-12-10T12:54:41Z",
-  "merge_note": "add_playlist.py: aggiunte ['#53'] (31 occorrenze, 31 brani nuovi)",
+  "merged_at": "2026-12-10T13:01:18Z",
+  "merge_note": "add_playlist.py: aggiunte ['#54'] (19 occorrenze, 19 brani nuovi)",
   "cross_playlist_duplicates": [
    {
     "spotify_track_id": "0ACrjHByr2GzPVTxKbDBix",
@@ -45583,6 +45583,753 @@
       "instrumentalness": 0.9
      },
      "bpm": null,
+     "bpm_source": "estimated"
+    }
+   ]
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "spotify_url": "https://open.spotify.com/playlist/6LYko01GYXyPXlmNXBkKbS",
+   "description": "",
+   "date": null,
+   "track_count": 19,
+   "tracks": [
+    {
+     "position_in_playlist": 1,
+     "title": "Airbender",
+     "artists": [
+      "Anderson .Paak",
+      "Cordae"
+     ],
+     "primary_artist": "Anderson .Paak",
+     "duration": "1:29",
+     "duration_sec": 89,
+     "spotify_track_id": "4xBSR1MvDskoAGOwQERjX8",
+     "spotify_uri": "spotify:track:4xBSR1MvDskoAGOwQERjX8",
+     "spotify_url": "https://open.spotify.com/track/4xBSR1MvDskoAGOwQERjX8",
+     "genres": [
+      "hip-hop",
+      "soul-funk"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "west coast rap",
+      "funk rap",
+      "short cut"
+     ],
+     "mood": [
+      "playful",
+      "confident",
+      "bouncy"
+     ],
+     "mood_parameters": {
+      "energy": 0.75,
+      "valence": 0.7,
+      "danceability": 0.8,
+      "acousticness": 0.2,
+      "instrumentalness": 0.05
+     },
+     "bpm": 95,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 2,
+     "title": "Pretty Lady, WYA",
+     "artists": [
+      "Goya Gumbani",
+      "SALIMATA"
+     ],
+     "primary_artist": "Goya Gumbani",
+     "duration": "4:17",
+     "duration_sec": 257,
+     "spotify_track_id": "5BT51XsTA27OK4GryY0uum",
+     "spotify_uri": "spotify:track:5BT51XsTA27OK4GryY0uum",
+     "spotify_url": "https://open.spotify.com/track/5BT51XsTA27OK4GryY0uum",
+     "genres": [
+      "hip-hop",
+      "neo-soul"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "jazz rap",
+      "uk underground",
+      "lo-fi soul"
+     ],
+     "mood": [
+      "laid-back",
+      "smoky",
+      "romantic"
+     ],
+     "mood_parameters": {
+      "energy": 0.45,
+      "valence": 0.55,
+      "danceability": 0.65,
+      "acousticness": 0.4,
+      "instrumentalness": 0.1
+     },
+     "bpm": 85,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 3,
+     "title": "Wet Sheets / Lip Gloss",
+     "artists": [
+      "Dawuna"
+     ],
+     "primary_artist": "Dawuna",
+     "duration": "4:57",
+     "duration_sec": 297,
+     "spotify_track_id": "6mQDq84Y5Kq3biFG5ECvYU",
+     "spotify_uri": "spotify:track:6mQDq84Y5Kq3biFG5ECvYU",
+     "spotify_url": "https://open.spotify.com/track/6mQDq84Y5Kq3biFG5ECvYU",
+     "genres": [
+      "neo-soul",
+      "alt"
+     ],
+     "genre_primary": "neo-soul",
+     "subgenres": [
+      "r&b",
+      "alt r&b",
+      "psychedelic soul",
+      "bedroom soul"
+     ],
+     "mood": [
+      "sensual",
+      "hazy",
+      "intimate"
+     ],
+     "mood_parameters": {
+      "energy": 0.35,
+      "valence": 0.45,
+      "danceability": 0.55,
+      "acousticness": 0.4,
+      "instrumentalness": 0.1
+     },
+     "bpm": 75,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 4,
+     "title": "Sibo Odia",
+     "artists": [
+      "Orchestra Baobab"
+     ],
+     "primary_artist": "Orchestra Baobab",
+     "duration": "6:45",
+     "duration_sec": 405,
+     "spotify_track_id": "0qKSgrlW1MuQEEdQ6oZ3f6",
+     "spotify_uri": "spotify:track:0qKSgrlW1MuQEEdQ6oZ3f6",
+     "spotify_url": "https://open.spotify.com/track/0qKSgrlW1MuQEEdQ6oZ3f6",
+     "genres": [
+      "world",
+      "soul-funk"
+     ],
+     "genre_primary": "world",
+     "subgenres": [
+      "afro-latin",
+      "senegalese",
+      "afro-cuban",
+      "mbalax"
+     ],
+     "mood": [
+      "warm",
+      "joyful",
+      "swaying"
+     ],
+     "mood_parameters": {
+      "energy": 0.6,
+      "valence": 0.8,
+      "danceability": 0.7,
+      "acousticness": 0.6,
+      "instrumentalness": 0.3
+     },
+     "bpm": 110,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 5,
+     "title": "Stakes Is High - J Dilla Alternate Remix",
+     "artists": [
+      "De La Soul",
+      "J Dilla"
+     ],
+     "primary_artist": "De La Soul",
+     "duration": "4:34",
+     "duration_sec": 274,
+     "spotify_track_id": "61bOfMrHVp9OoCqLMbDJAx",
+     "spotify_uri": "spotify:track:61bOfMrHVp9OoCqLMbDJAx",
+     "spotify_url": "https://open.spotify.com/track/61bOfMrHVp9OoCqLMbDJAx",
+     "genres": [
+      "hip-hop"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "boom bap",
+      "golden age",
+      "dilla beats"
+     ],
+     "mood": [
+      "head-nodding",
+      "conscious",
+      "nostalgic"
+     ],
+     "mood_parameters": {
+      "energy": 0.65,
+      "valence": 0.55,
+      "danceability": 0.8,
+      "acousticness": 0.25,
+      "instrumentalness": 0.05
+     },
+     "bpm": 92,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 6,
+     "title": "Whispering",
+     "artists": [
+      "Puma Blue"
+     ],
+     "primary_artist": "Puma Blue",
+     "duration": "3:35",
+     "duration_sec": 215,
+     "spotify_track_id": "5GtSKPi1dbKeh4Q2ZTj7GT",
+     "spotify_uri": "spotify:track:5GtSKPi1dbKeh4Q2ZTj7GT",
+     "spotify_url": "https://open.spotify.com/track/5GtSKPi1dbKeh4Q2ZTj7GT",
+     "genres": [
+      "alt",
+      "neo-soul"
+     ],
+     "genre_primary": "alt",
+     "subgenres": [
+      "alt r&b",
+      "bedroom pop",
+      "jazz-soul",
+      "lo-fi"
+     ],
+     "mood": [
+      "melancholic",
+      "hushed",
+      "nocturnal"
+     ],
+     "mood_parameters": {
+      "energy": 0.25,
+      "valence": 0.3,
+      "danceability": 0.45,
+      "acousticness": 0.55,
+      "instrumentalness": 0.15
+     },
+     "bpm": 70,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 7,
+     "title": "You Got It",
+     "artists": [
+      "JSWISS",
+      "Paul Bloom",
+      "Nate Smith",
+      "Brandon Woody"
+     ],
+     "primary_artist": "JSWISS",
+     "duration": "4:05",
+     "duration_sec": 245,
+     "spotify_track_id": "5xmFBg0clJhO5jE9aP0533",
+     "spotify_uri": "spotify:track:5xmFBg0clJhO5jE9aP0533",
+     "spotify_url": "https://open.spotify.com/track/5xmFBg0clJhO5jE9aP0533",
+     "genres": [
+      "hip-hop",
+      "jazz"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "jazz rap",
+      "live band hip-hop",
+      "neo-soul"
+     ],
+     "mood": [
+      "smooth",
+      "uplifting",
+      "groovy"
+     ],
+     "mood_parameters": {
+      "energy": 0.6,
+      "valence": 0.65,
+      "danceability": 0.7,
+      "acousticness": 0.4,
+      "instrumentalness": 0.1
+     },
+     "bpm": 90,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 8,
+     "title": "Frog Technique",
+     "artists": [
+      "Surprise Chef"
+     ],
+     "primary_artist": "Surprise Chef",
+     "duration": "4:03",
+     "duration_sec": 243,
+     "spotify_track_id": "1AvaZrD67C2LSvQyvlb5en",
+     "spotify_uri": "spotify:track:1AvaZrD67C2LSvQyvlb5en",
+     "spotify_url": "https://open.spotify.com/track/1AvaZrD67C2LSvQyvlb5en",
+     "genres": [
+      "soul-funk",
+      "jazz"
+     ],
+     "genre_primary": "soul-funk",
+     "subgenres": [
+      "funk",
+      "library funk",
+      "instrumental soul",
+      "cinematic funk"
+     ],
+     "mood": [
+      "groovy",
+      "cinematic",
+      "cool"
+     ],
+     "mood_parameters": {
+      "energy": 0.55,
+      "valence": 0.6,
+      "danceability": 0.7,
+      "acousticness": 0.5,
+      "instrumentalness": 0.95
+     },
+     "bpm": 90,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 9,
+     "title": "Naiveventide",
+     "artists": [
+      "Clark"
+     ],
+     "primary_artist": "Clark",
+     "duration": "2:22",
+     "duration_sec": 142,
+     "spotify_track_id": "6ESUwkFENvwh4GvKZHZPh1",
+     "spotify_uri": "spotify:track:6ESUwkFENvwh4GvKZHZPh1",
+     "spotify_url": "https://open.spotify.com/track/6ESUwkFENvwh4GvKZHZPh1",
+     "genres": [
+      "electronic",
+      "downtempo"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "electronic",
+      "ambient",
+      "idm",
+      "modern classical"
+     ],
+     "mood": [
+      "fragile",
+      "dreamy",
+      "wistful"
+     ],
+     "mood_parameters": {
+      "energy": 0.25,
+      "valence": 0.35,
+      "danceability": 0.25,
+      "acousticness": 0.4,
+      "instrumentalness": 0.9
+     },
+     "bpm": null,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 10,
+     "title": "Til It All Falls Down",
+     "artists": [
+      "Adrian Younge",
+      "Ali Shaheed Muhammad",
+      "Sam Dew"
+     ],
+     "primary_artist": "Adrian Younge",
+     "duration": "2:30",
+     "duration_sec": 150,
+     "spotify_track_id": "7BE9JlC9cevFDNqyc3aiP0",
+     "spotify_uri": "spotify:track:7BE9JlC9cevFDNqyc3aiP0",
+     "spotify_url": "https://open.spotify.com/track/7BE9JlC9cevFDNqyc3aiP0",
+     "genres": [
+      "soul-funk",
+      "hip-hop"
+     ],
+     "genre_primary": "soul-funk",
+     "subgenres": [
+      "soul",
+      "cinematic soul",
+      "psych soul",
+      "jazz is dead"
+     ],
+     "mood": [
+      "bittersweet",
+      "vintage",
+      "soulful"
+     ],
+     "mood_parameters": {
+      "energy": 0.45,
+      "valence": 0.45,
+      "danceability": 0.6,
+      "acousticness": 0.5,
+      "instrumentalness": 0.1
+     },
+     "bpm": 85,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 11,
+     "title": "'O CAVALLO 'E RITORNO",
+     "artists": [
+      "BATTISTA"
+     ],
+     "primary_artist": "BATTISTA",
+     "duration": "4:21",
+     "duration_sec": 261,
+     "spotify_track_id": "5JbtzpMcZrOzSHLfGbWFFz",
+     "spotify_uri": "spotify:track:5JbtzpMcZrOzSHLfGbWFFz",
+     "spotify_url": "https://open.spotify.com/track/5JbtzpMcZrOzSHLfGbWFFz",
+     "genres": [
+      "world",
+      "alt"
+     ],
+     "genre_primary": "world",
+     "subgenres": [
+      "canzone napoletana",
+      "neapolitan song",
+      "indie",
+      "mediterranean folk"
+     ],
+     "mood": [
+      "nostalgic",
+      "passionate",
+      "warm"
+     ],
+     "mood_parameters": {
+      "energy": 0.5,
+      "valence": 0.5,
+      "danceability": 0.55,
+      "acousticness": 0.55,
+      "instrumentalness": 0.1
+     },
+     "bpm": 100,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 12,
+     "title": "Leave The Lights - REEC Remix",
+     "artists": [
+      "Marta",
+      "Tricky",
+      "REEC"
+     ],
+     "primary_artist": "Marta",
+     "duration": "4:33",
+     "duration_sec": 273,
+     "spotify_track_id": "5PrQP3tuIuEHDVf6VdTVeU",
+     "spotify_uri": "spotify:track:5PrQP3tuIuEHDVf6VdTVeU",
+     "spotify_url": "https://open.spotify.com/track/5PrQP3tuIuEHDVf6VdTVeU",
+     "genres": [
+      "downtempo",
+      "electronic"
+     ],
+     "genre_primary": "downtempo",
+     "subgenres": [
+      "trip-hop",
+      "bristol sound",
+      "remix"
+     ],
+     "mood": [
+      "dark",
+      "moody",
+      "hypnotic"
+     ],
+     "mood_parameters": {
+      "energy": 0.55,
+      "valence": 0.3,
+      "danceability": 0.6,
+      "acousticness": 0.15,
+      "instrumentalness": 0.2
+     },
+     "bpm": 100,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 13,
+     "title": "Polisucco",
+     "artists": [
+      "Lina Simons"
+     ],
+     "primary_artist": "Lina Simons",
+     "duration": "3:14",
+     "duration_sec": 194,
+     "spotify_track_id": "2umTf9v82dmCQewjOUDhxT",
+     "spotify_uri": "spotify:track:2umTf9v82dmCQewjOUDhxT",
+     "spotify_url": "https://open.spotify.com/track/2umTf9v82dmCQewjOUDhxT",
+     "genres": [
+      "electronic",
+      "broken-beat"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "electronic",
+      "breakbeat",
+      "uk garage",
+      "club"
+     ],
+     "mood": [
+      "playful",
+      "energetic",
+      "quirky"
+     ],
+     "mood_parameters": {
+      "energy": 0.75,
+      "valence": 0.6,
+      "danceability": 0.75,
+      "acousticness": 0.05,
+      "instrumentalness": 0.7
+     },
+     "bpm": 132,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 14,
+     "title": "Yea!",
+     "artists": [
+      "Psych Montana",
+      "KRS-One"
+     ],
+     "primary_artist": "Psych Montana",
+     "duration": "1:59",
+     "duration_sec": 119,
+     "spotify_track_id": "5pYjhE8cL3MkZzA85tdPZv",
+     "spotify_uri": "spotify:track:5pYjhE8cL3MkZzA85tdPZv",
+     "spotify_url": "https://open.spotify.com/track/5pYjhE8cL3MkZzA85tdPZv",
+     "genres": [
+      "hip-hop"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "boom bap",
+      "golden age",
+      "conscious rap"
+     ],
+     "mood": [
+      "raw",
+      "energetic",
+      "confident"
+     ],
+     "mood_parameters": {
+      "energy": 0.7,
+      "valence": 0.55,
+      "danceability": 0.75,
+      "acousticness": 0.15,
+      "instrumentalness": 0.05
+     },
+     "bpm": 92,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 15,
+     "title": "on the wind (feat. Samora Pinderhughes)",
+     "artists": [
+      "Elena Pinderhughes",
+      "Samora Pinderhughes"
+     ],
+     "primary_artist": "Elena Pinderhughes",
+     "duration": "2:17",
+     "duration_sec": 137,
+     "spotify_track_id": "4w9XbGgNtBPe518556QpbK",
+     "spotify_uri": "spotify:track:4w9XbGgNtBPe518556QpbK",
+     "spotify_url": "https://open.spotify.com/track/4w9XbGgNtBPe518556QpbK",
+     "genres": [
+      "jazz",
+      "neo-soul"
+     ],
+     "genre_primary": "jazz",
+     "subgenres": [
+      "jazz",
+      "flute jazz",
+      "spiritual jazz",
+      "chamber soul"
+     ],
+     "mood": [
+      "airy",
+      "serene",
+      "reflective"
+     ],
+     "mood_parameters": {
+      "energy": 0.3,
+      "valence": 0.5,
+      "danceability": 0.35,
+      "acousticness": 0.75,
+      "instrumentalness": 0.4
+     },
+     "bpm": 72,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 16,
+     "title": "Off The Top",
+     "artists": [
+      "DJ Zeusifer",
+      "Guru"
+     ],
+     "primary_artist": "DJ Zeusifer",
+     "duration": "2:05",
+     "duration_sec": 125,
+     "spotify_track_id": "3NgDs1jgqkXeimjRc2ntCo",
+     "spotify_uri": "spotify:track:3NgDs1jgqkXeimjRc2ntCo",
+     "spotify_url": "https://open.spotify.com/track/3NgDs1jgqkXeimjRc2ntCo",
+     "genres": [
+      "hip-hop",
+      "jazz"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "boom bap",
+      "jazz rap",
+      "golden age"
+     ],
+     "mood": [
+      "smooth",
+      "confident",
+      "nostalgic"
+     ],
+     "mood_parameters": {
+      "energy": 0.6,
+      "valence": 0.55,
+      "danceability": 0.75,
+      "acousticness": 0.25,
+      "instrumentalness": 0.1
+     },
+     "bpm": 92,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 17,
+     "title": "Two. Four. Eight",
+     "artists": [
+      "Christone \"Kingfish\" Ingram",
+      "Yussef Dayes"
+     ],
+     "primary_artist": "Christone \"Kingfish\" Ingram",
+     "duration": "2:48",
+     "duration_sec": 168,
+     "spotify_track_id": "5fylPqgxv6Zs5hJW61Gh3c",
+     "spotify_uri": "spotify:track:5fylPqgxv6Zs5hJW61Gh3c",
+     "spotify_url": "https://open.spotify.com/track/5fylPqgxv6Zs5hJW61Gh3c",
+     "genres": [
+      "uk-jazz",
+      "alt"
+     ],
+     "genre_primary": "uk-jazz",
+     "subgenres": [
+      "blues-jazz",
+      "blues rock",
+      "jazz fusion",
+      "drum-led groove"
+     ],
+     "mood": [
+      "fiery",
+      "intense",
+      "raw"
+     ],
+     "mood_parameters": {
+      "energy": 0.75,
+      "valence": 0.5,
+      "danceability": 0.6,
+      "acousticness": 0.35,
+      "instrumentalness": 0.85
+     },
+     "bpm": 118,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 18,
+     "title": "Fine di un sogno",
+     "artists": [
+      "Piero Piccioni"
+     ],
+     "primary_artist": "Piero Piccioni",
+     "duration": "1:23",
+     "duration_sec": 83,
+     "spotify_track_id": "6Uem9Zf9uZvITKZbYsdZJA",
+     "spotify_uri": "spotify:track:6Uem9Zf9uZvITKZbYsdZJA",
+     "spotify_url": "https://open.spotify.com/track/6Uem9Zf9uZvITKZbYsdZJA",
+     "genres": [
+      "classical"
+     ],
+     "genre_primary": "classical",
+     "subgenres": [
+      "soundtrack",
+      "italian soundtrack",
+      "film score",
+      "orchestral"
+     ],
+     "mood": [
+      "wistful",
+      "romantic",
+      "cinematic"
+     ],
+     "mood_parameters": {
+      "energy": 0.2,
+      "valence": 0.4,
+      "danceability": 0.25,
+      "acousticness": 0.8,
+      "instrumentalness": 0.9
+     },
+     "bpm": null,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 19,
+     "title": "Moodism",
+     "artists": [
+      "Andrew Toombs",
+      "J. Ivy",
+      "Maurice \"Mobetta\" Brown",
+      "Makaya McCraven",
+      "Junius Paul"
+     ],
+     "primary_artist": "Andrew Toombs",
+     "duration": "4:51",
+     "duration_sec": 291,
+     "spotify_track_id": "3MtmJ6TG0DZXu6qU8lpl7G",
+     "spotify_uri": "spotify:track:3MtmJ6TG0DZXu6qU8lpl7G",
+     "spotify_url": "https://open.spotify.com/track/3MtmJ6TG0DZXu6qU8lpl7G",
+     "genres": [
+      "jazz",
+      "hip-hop"
+     ],
+     "genre_primary": "jazz",
+     "subgenres": [
+      "jazz",
+      "spiritual jazz",
+      "spoken word",
+      "chicago jazz"
+     ],
+     "mood": [
+      "introspective",
+      "soulful",
+      "hypnotic"
+     ],
+     "mood_parameters": {
+      "energy": 0.5,
+      "valence": 0.5,
+      "danceability": 0.6,
+      "acousticness": 0.5,
+      "instrumentalness": 0.4
+     },
+     "bpm": 90,
      "bpm_source": "estimated"
     }
    ]
@@ -93628,6 +94375,799 @@
     "instrumentalness": 0.9
    },
    "bpm": null,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 1,
+   "title": "Airbender",
+   "artists": [
+    "Anderson .Paak",
+    "Cordae"
+   ],
+   "primary_artist": "Anderson .Paak",
+   "duration": "1:29",
+   "duration_sec": 89,
+   "spotify_track_id": "4xBSR1MvDskoAGOwQERjX8",
+   "spotify_uri": "spotify:track:4xBSR1MvDskoAGOwQERjX8",
+   "spotify_url": "https://open.spotify.com/track/4xBSR1MvDskoAGOwQERjX8",
+   "genres": [
+    "hip-hop",
+    "soul-funk"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "west coast rap",
+    "funk rap",
+    "short cut"
+   ],
+   "mood": [
+    "playful",
+    "confident",
+    "bouncy"
+   ],
+   "mood_parameters": {
+    "energy": 0.75,
+    "valence": 0.7,
+    "danceability": 0.8,
+    "acousticness": 0.2,
+    "instrumentalness": 0.05
+   },
+   "bpm": 95,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 2,
+   "title": "Pretty Lady, WYA",
+   "artists": [
+    "Goya Gumbani",
+    "SALIMATA"
+   ],
+   "primary_artist": "Goya Gumbani",
+   "duration": "4:17",
+   "duration_sec": 257,
+   "spotify_track_id": "5BT51XsTA27OK4GryY0uum",
+   "spotify_uri": "spotify:track:5BT51XsTA27OK4GryY0uum",
+   "spotify_url": "https://open.spotify.com/track/5BT51XsTA27OK4GryY0uum",
+   "genres": [
+    "hip-hop",
+    "neo-soul"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "jazz rap",
+    "uk underground",
+    "lo-fi soul"
+   ],
+   "mood": [
+    "laid-back",
+    "smoky",
+    "romantic"
+   ],
+   "mood_parameters": {
+    "energy": 0.45,
+    "valence": 0.55,
+    "danceability": 0.65,
+    "acousticness": 0.4,
+    "instrumentalness": 0.1
+   },
+   "bpm": 85,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 3,
+   "title": "Wet Sheets / Lip Gloss",
+   "artists": [
+    "Dawuna"
+   ],
+   "primary_artist": "Dawuna",
+   "duration": "4:57",
+   "duration_sec": 297,
+   "spotify_track_id": "6mQDq84Y5Kq3biFG5ECvYU",
+   "spotify_uri": "spotify:track:6mQDq84Y5Kq3biFG5ECvYU",
+   "spotify_url": "https://open.spotify.com/track/6mQDq84Y5Kq3biFG5ECvYU",
+   "genres": [
+    "neo-soul",
+    "alt"
+   ],
+   "genre_primary": "neo-soul",
+   "subgenres": [
+    "r&b",
+    "alt r&b",
+    "psychedelic soul",
+    "bedroom soul"
+   ],
+   "mood": [
+    "sensual",
+    "hazy",
+    "intimate"
+   ],
+   "mood_parameters": {
+    "energy": 0.35,
+    "valence": 0.45,
+    "danceability": 0.55,
+    "acousticness": 0.4,
+    "instrumentalness": 0.1
+   },
+   "bpm": 75,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 4,
+   "title": "Sibo Odia",
+   "artists": [
+    "Orchestra Baobab"
+   ],
+   "primary_artist": "Orchestra Baobab",
+   "duration": "6:45",
+   "duration_sec": 405,
+   "spotify_track_id": "0qKSgrlW1MuQEEdQ6oZ3f6",
+   "spotify_uri": "spotify:track:0qKSgrlW1MuQEEdQ6oZ3f6",
+   "spotify_url": "https://open.spotify.com/track/0qKSgrlW1MuQEEdQ6oZ3f6",
+   "genres": [
+    "world",
+    "soul-funk"
+   ],
+   "genre_primary": "world",
+   "subgenres": [
+    "afro-latin",
+    "senegalese",
+    "afro-cuban",
+    "mbalax"
+   ],
+   "mood": [
+    "warm",
+    "joyful",
+    "swaying"
+   ],
+   "mood_parameters": {
+    "energy": 0.6,
+    "valence": 0.8,
+    "danceability": 0.7,
+    "acousticness": 0.6,
+    "instrumentalness": 0.3
+   },
+   "bpm": 110,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 5,
+   "title": "Stakes Is High - J Dilla Alternate Remix",
+   "artists": [
+    "De La Soul",
+    "J Dilla"
+   ],
+   "primary_artist": "De La Soul",
+   "duration": "4:34",
+   "duration_sec": 274,
+   "spotify_track_id": "61bOfMrHVp9OoCqLMbDJAx",
+   "spotify_uri": "spotify:track:61bOfMrHVp9OoCqLMbDJAx",
+   "spotify_url": "https://open.spotify.com/track/61bOfMrHVp9OoCqLMbDJAx",
+   "genres": [
+    "hip-hop"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "boom bap",
+    "golden age",
+    "dilla beats"
+   ],
+   "mood": [
+    "head-nodding",
+    "conscious",
+    "nostalgic"
+   ],
+   "mood_parameters": {
+    "energy": 0.65,
+    "valence": 0.55,
+    "danceability": 0.8,
+    "acousticness": 0.25,
+    "instrumentalness": 0.05
+   },
+   "bpm": 92,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 6,
+   "title": "Whispering",
+   "artists": [
+    "Puma Blue"
+   ],
+   "primary_artist": "Puma Blue",
+   "duration": "3:35",
+   "duration_sec": 215,
+   "spotify_track_id": "5GtSKPi1dbKeh4Q2ZTj7GT",
+   "spotify_uri": "spotify:track:5GtSKPi1dbKeh4Q2ZTj7GT",
+   "spotify_url": "https://open.spotify.com/track/5GtSKPi1dbKeh4Q2ZTj7GT",
+   "genres": [
+    "alt",
+    "neo-soul"
+   ],
+   "genre_primary": "alt",
+   "subgenres": [
+    "alt r&b",
+    "bedroom pop",
+    "jazz-soul",
+    "lo-fi"
+   ],
+   "mood": [
+    "melancholic",
+    "hushed",
+    "nocturnal"
+   ],
+   "mood_parameters": {
+    "energy": 0.25,
+    "valence": 0.3,
+    "danceability": 0.45,
+    "acousticness": 0.55,
+    "instrumentalness": 0.15
+   },
+   "bpm": 70,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 7,
+   "title": "You Got It",
+   "artists": [
+    "JSWISS",
+    "Paul Bloom",
+    "Nate Smith",
+    "Brandon Woody"
+   ],
+   "primary_artist": "JSWISS",
+   "duration": "4:05",
+   "duration_sec": 245,
+   "spotify_track_id": "5xmFBg0clJhO5jE9aP0533",
+   "spotify_uri": "spotify:track:5xmFBg0clJhO5jE9aP0533",
+   "spotify_url": "https://open.spotify.com/track/5xmFBg0clJhO5jE9aP0533",
+   "genres": [
+    "hip-hop",
+    "jazz"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "jazz rap",
+    "live band hip-hop",
+    "neo-soul"
+   ],
+   "mood": [
+    "smooth",
+    "uplifting",
+    "groovy"
+   ],
+   "mood_parameters": {
+    "energy": 0.6,
+    "valence": 0.65,
+    "danceability": 0.7,
+    "acousticness": 0.4,
+    "instrumentalness": 0.1
+   },
+   "bpm": 90,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 8,
+   "title": "Frog Technique",
+   "artists": [
+    "Surprise Chef"
+   ],
+   "primary_artist": "Surprise Chef",
+   "duration": "4:03",
+   "duration_sec": 243,
+   "spotify_track_id": "1AvaZrD67C2LSvQyvlb5en",
+   "spotify_uri": "spotify:track:1AvaZrD67C2LSvQyvlb5en",
+   "spotify_url": "https://open.spotify.com/track/1AvaZrD67C2LSvQyvlb5en",
+   "genres": [
+    "soul-funk",
+    "jazz"
+   ],
+   "genre_primary": "soul-funk",
+   "subgenres": [
+    "funk",
+    "library funk",
+    "instrumental soul",
+    "cinematic funk"
+   ],
+   "mood": [
+    "groovy",
+    "cinematic",
+    "cool"
+   ],
+   "mood_parameters": {
+    "energy": 0.55,
+    "valence": 0.6,
+    "danceability": 0.7,
+    "acousticness": 0.5,
+    "instrumentalness": 0.95
+   },
+   "bpm": 90,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 9,
+   "title": "Naiveventide",
+   "artists": [
+    "Clark"
+   ],
+   "primary_artist": "Clark",
+   "duration": "2:22",
+   "duration_sec": 142,
+   "spotify_track_id": "6ESUwkFENvwh4GvKZHZPh1",
+   "spotify_uri": "spotify:track:6ESUwkFENvwh4GvKZHZPh1",
+   "spotify_url": "https://open.spotify.com/track/6ESUwkFENvwh4GvKZHZPh1",
+   "genres": [
+    "electronic",
+    "downtempo"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "electronic",
+    "ambient",
+    "idm",
+    "modern classical"
+   ],
+   "mood": [
+    "fragile",
+    "dreamy",
+    "wistful"
+   ],
+   "mood_parameters": {
+    "energy": 0.25,
+    "valence": 0.35,
+    "danceability": 0.25,
+    "acousticness": 0.4,
+    "instrumentalness": 0.9
+   },
+   "bpm": null,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 10,
+   "title": "Til It All Falls Down",
+   "artists": [
+    "Adrian Younge",
+    "Ali Shaheed Muhammad",
+    "Sam Dew"
+   ],
+   "primary_artist": "Adrian Younge",
+   "duration": "2:30",
+   "duration_sec": 150,
+   "spotify_track_id": "7BE9JlC9cevFDNqyc3aiP0",
+   "spotify_uri": "spotify:track:7BE9JlC9cevFDNqyc3aiP0",
+   "spotify_url": "https://open.spotify.com/track/7BE9JlC9cevFDNqyc3aiP0",
+   "genres": [
+    "soul-funk",
+    "hip-hop"
+   ],
+   "genre_primary": "soul-funk",
+   "subgenres": [
+    "soul",
+    "cinematic soul",
+    "psych soul",
+    "jazz is dead"
+   ],
+   "mood": [
+    "bittersweet",
+    "vintage",
+    "soulful"
+   ],
+   "mood_parameters": {
+    "energy": 0.45,
+    "valence": 0.45,
+    "danceability": 0.6,
+    "acousticness": 0.5,
+    "instrumentalness": 0.1
+   },
+   "bpm": 85,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 11,
+   "title": "'O CAVALLO 'E RITORNO",
+   "artists": [
+    "BATTISTA"
+   ],
+   "primary_artist": "BATTISTA",
+   "duration": "4:21",
+   "duration_sec": 261,
+   "spotify_track_id": "5JbtzpMcZrOzSHLfGbWFFz",
+   "spotify_uri": "spotify:track:5JbtzpMcZrOzSHLfGbWFFz",
+   "spotify_url": "https://open.spotify.com/track/5JbtzpMcZrOzSHLfGbWFFz",
+   "genres": [
+    "world",
+    "alt"
+   ],
+   "genre_primary": "world",
+   "subgenres": [
+    "canzone napoletana",
+    "neapolitan song",
+    "indie",
+    "mediterranean folk"
+   ],
+   "mood": [
+    "nostalgic",
+    "passionate",
+    "warm"
+   ],
+   "mood_parameters": {
+    "energy": 0.5,
+    "valence": 0.5,
+    "danceability": 0.55,
+    "acousticness": 0.55,
+    "instrumentalness": 0.1
+   },
+   "bpm": 100,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 12,
+   "title": "Leave The Lights - REEC Remix",
+   "artists": [
+    "Marta",
+    "Tricky",
+    "REEC"
+   ],
+   "primary_artist": "Marta",
+   "duration": "4:33",
+   "duration_sec": 273,
+   "spotify_track_id": "5PrQP3tuIuEHDVf6VdTVeU",
+   "spotify_uri": "spotify:track:5PrQP3tuIuEHDVf6VdTVeU",
+   "spotify_url": "https://open.spotify.com/track/5PrQP3tuIuEHDVf6VdTVeU",
+   "genres": [
+    "downtempo",
+    "electronic"
+   ],
+   "genre_primary": "downtempo",
+   "subgenres": [
+    "trip-hop",
+    "bristol sound",
+    "remix"
+   ],
+   "mood": [
+    "dark",
+    "moody",
+    "hypnotic"
+   ],
+   "mood_parameters": {
+    "energy": 0.55,
+    "valence": 0.3,
+    "danceability": 0.6,
+    "acousticness": 0.15,
+    "instrumentalness": 0.2
+   },
+   "bpm": 100,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 13,
+   "title": "Polisucco",
+   "artists": [
+    "Lina Simons"
+   ],
+   "primary_artist": "Lina Simons",
+   "duration": "3:14",
+   "duration_sec": 194,
+   "spotify_track_id": "2umTf9v82dmCQewjOUDhxT",
+   "spotify_uri": "spotify:track:2umTf9v82dmCQewjOUDhxT",
+   "spotify_url": "https://open.spotify.com/track/2umTf9v82dmCQewjOUDhxT",
+   "genres": [
+    "electronic",
+    "broken-beat"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "electronic",
+    "breakbeat",
+    "uk garage",
+    "club"
+   ],
+   "mood": [
+    "playful",
+    "energetic",
+    "quirky"
+   ],
+   "mood_parameters": {
+    "energy": 0.75,
+    "valence": 0.6,
+    "danceability": 0.75,
+    "acousticness": 0.05,
+    "instrumentalness": 0.7
+   },
+   "bpm": 132,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 14,
+   "title": "Yea!",
+   "artists": [
+    "Psych Montana",
+    "KRS-One"
+   ],
+   "primary_artist": "Psych Montana",
+   "duration": "1:59",
+   "duration_sec": 119,
+   "spotify_track_id": "5pYjhE8cL3MkZzA85tdPZv",
+   "spotify_uri": "spotify:track:5pYjhE8cL3MkZzA85tdPZv",
+   "spotify_url": "https://open.spotify.com/track/5pYjhE8cL3MkZzA85tdPZv",
+   "genres": [
+    "hip-hop"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "boom bap",
+    "golden age",
+    "conscious rap"
+   ],
+   "mood": [
+    "raw",
+    "energetic",
+    "confident"
+   ],
+   "mood_parameters": {
+    "energy": 0.7,
+    "valence": 0.55,
+    "danceability": 0.75,
+    "acousticness": 0.15,
+    "instrumentalness": 0.05
+   },
+   "bpm": 92,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 15,
+   "title": "on the wind (feat. Samora Pinderhughes)",
+   "artists": [
+    "Elena Pinderhughes",
+    "Samora Pinderhughes"
+   ],
+   "primary_artist": "Elena Pinderhughes",
+   "duration": "2:17",
+   "duration_sec": 137,
+   "spotify_track_id": "4w9XbGgNtBPe518556QpbK",
+   "spotify_uri": "spotify:track:4w9XbGgNtBPe518556QpbK",
+   "spotify_url": "https://open.spotify.com/track/4w9XbGgNtBPe518556QpbK",
+   "genres": [
+    "jazz",
+    "neo-soul"
+   ],
+   "genre_primary": "jazz",
+   "subgenres": [
+    "jazz",
+    "flute jazz",
+    "spiritual jazz",
+    "chamber soul"
+   ],
+   "mood": [
+    "airy",
+    "serene",
+    "reflective"
+   ],
+   "mood_parameters": {
+    "energy": 0.3,
+    "valence": 0.5,
+    "danceability": 0.35,
+    "acousticness": 0.75,
+    "instrumentalness": 0.4
+   },
+   "bpm": 72,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 16,
+   "title": "Off The Top",
+   "artists": [
+    "DJ Zeusifer",
+    "Guru"
+   ],
+   "primary_artist": "DJ Zeusifer",
+   "duration": "2:05",
+   "duration_sec": 125,
+   "spotify_track_id": "3NgDs1jgqkXeimjRc2ntCo",
+   "spotify_uri": "spotify:track:3NgDs1jgqkXeimjRc2ntCo",
+   "spotify_url": "https://open.spotify.com/track/3NgDs1jgqkXeimjRc2ntCo",
+   "genres": [
+    "hip-hop",
+    "jazz"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "boom bap",
+    "jazz rap",
+    "golden age"
+   ],
+   "mood": [
+    "smooth",
+    "confident",
+    "nostalgic"
+   ],
+   "mood_parameters": {
+    "energy": 0.6,
+    "valence": 0.55,
+    "danceability": 0.75,
+    "acousticness": 0.25,
+    "instrumentalness": 0.1
+   },
+   "bpm": 92,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 17,
+   "title": "Two. Four. Eight",
+   "artists": [
+    "Christone \"Kingfish\" Ingram",
+    "Yussef Dayes"
+   ],
+   "primary_artist": "Christone \"Kingfish\" Ingram",
+   "duration": "2:48",
+   "duration_sec": 168,
+   "spotify_track_id": "5fylPqgxv6Zs5hJW61Gh3c",
+   "spotify_uri": "spotify:track:5fylPqgxv6Zs5hJW61Gh3c",
+   "spotify_url": "https://open.spotify.com/track/5fylPqgxv6Zs5hJW61Gh3c",
+   "genres": [
+    "uk-jazz",
+    "alt"
+   ],
+   "genre_primary": "uk-jazz",
+   "subgenres": [
+    "blues-jazz",
+    "blues rock",
+    "jazz fusion",
+    "drum-led groove"
+   ],
+   "mood": [
+    "fiery",
+    "intense",
+    "raw"
+   ],
+   "mood_parameters": {
+    "energy": 0.75,
+    "valence": 0.5,
+    "danceability": 0.6,
+    "acousticness": 0.35,
+    "instrumentalness": 0.85
+   },
+   "bpm": 118,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 18,
+   "title": "Fine di un sogno",
+   "artists": [
+    "Piero Piccioni"
+   ],
+   "primary_artist": "Piero Piccioni",
+   "duration": "1:23",
+   "duration_sec": 83,
+   "spotify_track_id": "6Uem9Zf9uZvITKZbYsdZJA",
+   "spotify_uri": "spotify:track:6Uem9Zf9uZvITKZbYsdZJA",
+   "spotify_url": "https://open.spotify.com/track/6Uem9Zf9uZvITKZbYsdZJA",
+   "genres": [
+    "classical"
+   ],
+   "genre_primary": "classical",
+   "subgenres": [
+    "soundtrack",
+    "italian soundtrack",
+    "film score",
+    "orchestral"
+   ],
+   "mood": [
+    "wistful",
+    "romantic",
+    "cinematic"
+   ],
+   "mood_parameters": {
+    "energy": 0.2,
+    "valence": 0.4,
+    "danceability": 0.25,
+    "acousticness": 0.8,
+    "instrumentalness": 0.9
+   },
+   "bpm": null,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 54,
+   "playlist_name": "New Release Playlist #54",
+   "playlist_id": "6LYko01GYXyPXlmNXBkKbS",
+   "position_in_playlist": 19,
+   "title": "Moodism",
+   "artists": [
+    "Andrew Toombs",
+    "J. Ivy",
+    "Maurice \"Mobetta\" Brown",
+    "Makaya McCraven",
+    "Junius Paul"
+   ],
+   "primary_artist": "Andrew Toombs",
+   "duration": "4:51",
+   "duration_sec": 291,
+   "spotify_track_id": "3MtmJ6TG0DZXu6qU8lpl7G",
+   "spotify_uri": "spotify:track:3MtmJ6TG0DZXu6qU8lpl7G",
+   "spotify_url": "https://open.spotify.com/track/3MtmJ6TG0DZXu6qU8lpl7G",
+   "genres": [
+    "jazz",
+    "hip-hop"
+   ],
+   "genre_primary": "jazz",
+   "subgenres": [
+    "jazz",
+    "spiritual jazz",
+    "spoken word",
+    "chicago jazz"
+   ],
+   "mood": [
+    "introspective",
+    "soulful",
+    "hypnotic"
+   ],
+   "mood_parameters": {
+    "energy": 0.5,
+    "valence": 0.5,
+    "danceability": 0.6,
+    "acousticness": 0.5,
+    "instrumentalness": 0.4
+   },
+   "bpm": 90,
    "bpm_source": "estimated"
   }
  ]
