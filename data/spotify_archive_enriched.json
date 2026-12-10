@@ -4,7 +4,7 @@
   "source_account": "Spotify",
   "generated_at": "2026-05-23T12:27:11.266084",
   "description": "Archivio strutturato delle 'New Release Playlist' di Marco Mauro, da consultare via AI per generare playlist tematiche o effettuare analisi.",
-  "playlist_range": "#1 - #56 (56 New Release Playlist consecutive) + 1 extra (#101)",
+  "playlist_range": "#1 - #57 (57 New Release Playlist consecutive) + 1 extra (#101)",
   "note_on_gaps": "Nessuno: il dataset copre integralmente le New Release Playlist da #12 a #36. Le #1-#11 e #13-#17 si chiamano 'New Release Friday #N', dalla #12 e #18 in poi 'New Release Playlist #N'. La '2025 Fav Album Playlist' e' una compilation tematica (extra), spostata fuori dalla sequenza NRP al playlist_number 101.",
   "schema_per_track": {
    "playlist_number": "int (numero progressivo della playlist di origine)",
@@ -27,10 +27,14 @@
    "bpm": "int | null (null = non verificabile, mai inventato)",
    "bpm_source": "string: 'verified' (fonti web) | 'measured' (misurato dall'audio, anteprima Spotify 30 s) | 'estimated' (stima fondata) | 'unavailable'"
   },
-  "total_tracks_with_duplicates": 1213,
-  "unique_tracks": 1187,
-  "unique_artists": 1052,
+  "total_tracks_with_duplicates": 1229,
+  "unique_tracks": 1203,
+  "unique_artists": 1093,
   "top_artists": [
+   [
+    "Peter Gabriel",
+    13
+   ],
    [
     "Brian Jackson",
     12
@@ -41,10 +45,6 @@
    ],
    [
     "Momoko Gill",
-    12
-   ],
-   [
-    "Peter Gabriel",
     12
    ],
    [
@@ -80,6 +80,10 @@
     8
    ],
    [
+    "Nubiyan Twist",
+    8
+   ],
+   [
     "Puma Blue",
     8
    ],
@@ -100,15 +104,11 @@
     8
    ],
    [
+    "Bonobo",
+    8
+   ],
+   [
     "Run Logan Run",
-    7
-   ],
-   [
-    "Nubiyan Twist",
-    7
-   ],
-   [
-    "Ezra Collective",
     7
    ]
   ],
@@ -166,8 +166,8 @@
   "enrichment_note": "Caratterizzazione musicale esperta aggiunta da Claude (giugno 2026): subgenres granulari, mood, mood_parameters (energy/valence/danceability/acousticness/instrumentalness, scala 0-1, stime qualitative da esperto), bpm (int o null) e bpm_source. bpm_source='verified' = confermato da fonti web DJ-pool (Beatsource, BPM Supreme, SongBPM, Tunebat); 'estimated' = stima fondata sul tempo tipico del brano/genere (presente solo dove molto affidabile, es. house 120-126); bpm=null dove non verificabile, mai inventato. I campi 'genres' e 'genre_primary' preesistenti (tassonomia a 12 macro-generi della pipeline new-release-atlas) sono INTOCCATI e restano la classificazione di riferimento.",
   "extended_at": "2026-06-11T09:12:01.887032",
   "extension_note": "Playlist #33 e #34 aggiunte a giugno 2026 con caratterizzazione esperta completa. Per queste 2 playlist anche genres/genre_primary sono assegnati dall'AI (coerenti con la tassonomia a 12 macro-generi della pipeline). Nota: 'Fainted Light' (Indra Lesmana) in #34 è un duplicato cross-playlist di #32 (stesso track ID).",
-  "merged_at": "2026-12-10T13:25:44Z",
-  "merge_note": "add_playlist.py: aggiunte ['#56'] (13 occorrenze, 13 brani nuovi)",
+  "merged_at": "2026-12-10T13:37:49Z",
+  "merge_note": "add_playlist.py: aggiunte ['#57'] (16 occorrenze, 16 brani nuovi)",
   "cross_playlist_duplicates": [
    {
     "spotify_track_id": "0ACrjHByr2GzPVTxKbDBix",
@@ -47716,6 +47716,659 @@
       "instrumentalness": 0.4
      },
      "bpm": 131,
+     "bpm_source": "measured"
+    }
+   ]
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "spotify_url": "https://open.spotify.com/playlist/31P3Iuh8LN1OZl1xkLCHM1",
+   "description": "",
+   "date": null,
+   "track_count": 16,
+   "tracks": [
+    {
+     "position_in_playlist": 1,
+     "title": "I Love You",
+     "artists": [
+      "Snoh Aalegra"
+     ],
+     "primary_artist": "Snoh Aalegra",
+     "duration": "3:18",
+     "duration_sec": 198,
+     "spotify_track_id": "31P54A2UCu7hWuPHOIIbj9",
+     "spotify_uri": "spotify:track:31P54A2UCu7hWuPHOIIbj9",
+     "spotify_url": "https://open.spotify.com/track/31P54A2UCu7hWuPHOIIbj9",
+     "genres": [
+      "neo-soul"
+     ],
+     "genre_primary": "neo-soul",
+     "subgenres": [
+      "r&b",
+      "alt r&b",
+      "contemporary soul",
+      "love song"
+     ],
+     "mood": [
+      "tender",
+      "warm",
+      "romantic"
+     ],
+     "mood_parameters": {
+      "energy": 0.45,
+      "valence": 0.55,
+      "danceability": 0.6,
+      "acousticness": 0.4,
+      "instrumentalness": 0.05
+     },
+     "bpm": 109,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 2,
+     "title": "Mlonje: Voices Joined - Goodmood Remix",
+     "artists": [
+      "Nubiyan Twist",
+      "goodmood"
+     ],
+     "primary_artist": "Nubiyan Twist",
+     "duration": "5:21",
+     "duration_sec": 321,
+     "spotify_track_id": "1iBuv9pGN236R7UhQJyvSM",
+     "spotify_uri": "spotify:track:1iBuv9pGN236R7UhQJyvSM",
+     "spotify_url": "https://open.spotify.com/track/1iBuv9pGN236R7UhQJyvSM",
+     "genres": [
+      "electronic",
+      "world"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "afro house",
+      "remix",
+      "uk jazz"
+     ],
+     "mood": [
+      "uplifting",
+      "communal",
+      "groovy"
+     ],
+     "mood_parameters": {
+      "energy": 0.75,
+      "valence": 0.7,
+      "danceability": 0.8,
+      "acousticness": 0.2,
+      "instrumentalness": 0.4
+     },
+     "bpm": 130,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 3,
+     "title": "avril 14th reversed music not audio [re-recorded 2009 Nagra]",
+     "artists": [
+      "Aphex Twin"
+     ],
+     "primary_artist": "Aphex Twin",
+     "duration": "2:13",
+     "duration_sec": 133,
+     "spotify_track_id": "41QVIiLE27BSSSiE9ieKGT",
+     "spotify_uri": "spotify:track:41QVIiLE27BSSSiE9ieKGT",
+     "spotify_url": "https://open.spotify.com/track/41QVIiLE27BSSSiE9ieKGT",
+     "genres": [
+      "electronic",
+      "classical"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "ambient",
+      "ambient piano",
+      "prepared piano",
+      "experimental"
+     ],
+     "mood": [
+      "fragile",
+      "melancholic",
+      "eerie"
+     ],
+     "mood_parameters": {
+      "energy": 0.15,
+      "valence": 0.4,
+      "danceability": 0.2,
+      "acousticness": 0.85,
+      "instrumentalness": 0.98
+     },
+     "bpm": null,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 4,
+     "title": "Memory Signal",
+     "artists": [
+      "Bonobo"
+     ],
+     "primary_artist": "Bonobo",
+     "duration": "4:46",
+     "duration_sec": 286,
+     "spotify_track_id": "4M6Yq5V4EFhqq12KDpRqAX",
+     "spotify_uri": "spotify:track:4M6Yq5V4EFhqq12KDpRqAX",
+     "spotify_url": "https://open.spotify.com/track/4M6Yq5V4EFhqq12KDpRqAX",
+     "genres": [
+      "electronic",
+      "downtempo"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "electronic",
+      "downtempo",
+      "organic house",
+      "melodic electronic"
+     ],
+     "mood": [
+      "warm",
+      "hypnotic",
+      "wistful"
+     ],
+     "mood_parameters": {
+      "energy": 0.6,
+      "valence": 0.5,
+      "danceability": 0.7,
+      "acousticness": 0.3,
+      "instrumentalness": 0.8
+     },
+     "bpm": 130,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 5,
+     "title": "Situation (feat. Big Sean, Erykah Badu & Aasher Saintt)",
+     "artists": [
+      "2 Chainz",
+      "Big Sean",
+      "Erykah Badu",
+      "Aasher Saintt"
+     ],
+     "primary_artist": "2 Chainz",
+     "duration": "2:39",
+     "duration_sec": 159,
+     "spotify_track_id": "54AVUcddMaglxfEuXcYoXa",
+     "spotify_uri": "spotify:track:54AVUcddMaglxfEuXcYoXa",
+     "spotify_url": "https://open.spotify.com/track/54AVUcddMaglxfEuXcYoXa",
+     "genres": [
+      "hip-hop",
+      "neo-soul"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "southern rap",
+      "soul-sample rap",
+      "posse cut"
+     ],
+     "mood": [
+      "confident",
+      "smooth",
+      "reflective"
+     ],
+     "mood_parameters": {
+      "energy": 0.6,
+      "valence": 0.55,
+      "danceability": 0.75,
+      "acousticness": 0.2,
+      "instrumentalness": 0.0
+     },
+     "bpm": 80,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 6,
+     "title": "Who Are We Talking To? - Bright-Side Mix",
+     "artists": [
+      "Peter Gabriel"
+     ],
+     "primary_artist": "Peter Gabriel",
+     "duration": "5:37",
+     "duration_sec": 337,
+     "spotify_track_id": "1vDDCPU99ThGoM1hzN3SWl",
+     "spotify_uri": "spotify:track:1vDDCPU99ThGoM1hzN3SWl",
+     "spotify_url": "https://open.spotify.com/track/1vDDCPU99ThGoM1hzN3SWl",
+     "genres": [
+      "alt",
+      "electronic"
+     ],
+     "genre_primary": "alt",
+     "subgenres": [
+      "art rock",
+      "atmospheric",
+      "orchestral pop"
+     ],
+     "mood": [
+      "hopeful",
+      "introspective",
+      "cinematic"
+     ],
+     "mood_parameters": {
+      "energy": 0.45,
+      "valence": 0.45,
+      "danceability": 0.45,
+      "acousticness": 0.4,
+      "instrumentalness": 0.1
+     },
+     "bpm": 81,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 7,
+     "title": "Notifications",
+     "artists": [
+      "C-Red",
+      "Blue Lab Beats",
+      "Farah Audhali"
+     ],
+     "primary_artist": "C-Red",
+     "duration": "3:40",
+     "duration_sec": 220,
+     "spotify_track_id": "6SHrAKPW9QKKz0sUpWPxBI",
+     "spotify_uri": "spotify:track:6SHrAKPW9QKKz0sUpWPxBI",
+     "spotify_url": "https://open.spotify.com/track/6SHrAKPW9QKKz0sUpWPxBI",
+     "genres": [
+      "hip-hop",
+      "uk-jazz"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "uk hip-hop",
+      "uk jazz rap",
+      "neo-soul hook",
+      "beat-driven"
+     ],
+     "mood": [
+      "chill",
+      "reflective",
+      "smooth"
+     ],
+     "mood_parameters": {
+      "energy": 0.55,
+      "valence": 0.5,
+      "danceability": 0.7,
+      "acousticness": 0.35,
+      "instrumentalness": 0.05
+     },
+     "bpm": 90,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 8,
+     "title": "Fourteen Reveries: 7",
+     "artists": [
+      "Brad Mehldau"
+     ],
+     "primary_artist": "Brad Mehldau",
+     "duration": "3:15",
+     "duration_sec": 195,
+     "spotify_track_id": "03ROovwUXaNnstUIBq7a6K",
+     "spotify_uri": "spotify:track:03ROovwUXaNnstUIBq7a6K",
+     "spotify_url": "https://open.spotify.com/track/03ROovwUXaNnstUIBq7a6K",
+     "genres": [
+      "jazz",
+      "classical"
+     ],
+     "genre_primary": "jazz",
+     "subgenres": [
+      "jazz",
+      "solo piano",
+      "contemporary classical",
+      "chamber jazz"
+     ],
+     "mood": [
+      "contemplative",
+      "lyrical",
+      "intimate"
+     ],
+     "mood_parameters": {
+      "energy": 0.2,
+      "valence": 0.45,
+      "danceability": 0.2,
+      "acousticness": 0.95,
+      "instrumentalness": 0.98
+     },
+     "bpm": null,
+     "bpm_source": "estimated"
+    },
+    {
+     "position_in_playlist": 9,
+     "title": "Who Is He (And What Is He To You)?",
+     "artists": [
+      "Sweet Relief",
+      "Ben Harper"
+     ],
+     "primary_artist": "Sweet Relief",
+     "duration": "3:59",
+     "duration_sec": 239,
+     "spotify_track_id": "0EysBU4H3Vqe2xswrPa30V",
+     "spotify_uri": "spotify:track:0EysBU4H3Vqe2xswrPa30V",
+     "spotify_url": "https://open.spotify.com/track/0EysBU4H3Vqe2xswrPa30V",
+     "genres": [
+      "alt",
+      "soul-funk"
+     ],
+     "genre_primary": "alt",
+     "subgenres": [
+      "roots rock",
+      "bill withers cover",
+      "roots soul",
+      "blues rock"
+     ],
+     "mood": [
+      "soulful",
+      "earnest",
+      "warm"
+     ],
+     "mood_parameters": {
+      "energy": 0.55,
+      "valence": 0.5,
+      "danceability": 0.6,
+      "acousticness": 0.5,
+      "instrumentalness": 0.05
+     },
+     "bpm": 99,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 10,
+     "title": "Trying To Get There (From \"Snoopy Presents: 12 Days of Snoopy\") (feat. Leon Bridges)",
+     "artists": [
+      "Kamasi Washington",
+      "Leon Bridges",
+      "Peanuts"
+     ],
+     "primary_artist": "Kamasi Washington",
+     "duration": "2:24",
+     "duration_sec": 144,
+     "spotify_track_id": "3SgiN73hnVnb9KSs4Z4iL2",
+     "spotify_uri": "spotify:track:3SgiN73hnVnb9KSs4Z4iL2",
+     "spotify_url": "https://open.spotify.com/track/3SgiN73hnVnb9KSs4Z4iL2",
+     "genres": [
+      "jazz",
+      "soul-funk"
+     ],
+     "genre_primary": "jazz",
+     "subgenres": [
+      "soul jazz",
+      "holiday",
+      "vocal soul"
+     ],
+     "mood": [
+      "warm",
+      "gentle",
+      "nostalgic"
+     ],
+     "mood_parameters": {
+      "energy": 0.4,
+      "valence": 0.65,
+      "danceability": 0.5,
+      "acousticness": 0.6,
+      "instrumentalness": 0.1
+     },
+     "bpm": 75,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 11,
+     "title": "The Daylight (Hiro Ama Remix)",
+     "artists": [
+      "Robin Kester",
+      "Hiro Ama"
+     ],
+     "primary_artist": "Robin Kester",
+     "duration": "3:42",
+     "duration_sec": 222,
+     "spotify_track_id": "2lL7xM3KMK4EEBoedUr20Q",
+     "spotify_uri": "spotify:track:2lL7xM3KMK4EEBoedUr20Q",
+     "spotify_url": "https://open.spotify.com/track/2lL7xM3KMK4EEBoedUr20Q",
+     "genres": [
+      "electronic",
+      "alt"
+     ],
+     "genre_primary": "electronic",
+     "subgenres": [
+      "electronic",
+      "indie electronic",
+      "remix",
+      "dream pop"
+     ],
+     "mood": [
+      "dreamy",
+      "bittersweet",
+      "driving"
+     ],
+     "mood_parameters": {
+      "energy": 0.65,
+      "valence": 0.45,
+      "danceability": 0.7,
+      "acousticness": 0.15,
+      "instrumentalness": 0.2
+     },
+     "bpm": 132,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 12,
+     "title": "If Not Now - Extended Version",
+     "artists": [
+      "Scott Reef",
+      "King Gizzard & The Lizard Wizard",
+      "Jimmy Barnes",
+      "Fred Leone",
+      "Alex Lahey",
+      "Drifting Clouds",
+      "Montaigne",
+      "DOBBY",
+      "Urthboy",
+      "Birdland",
+      "John Butler",
+      "Ruby Rodgers",
+      "Mahalia Barnes and The Soul Mates",
+      "Brinkley Davies",
+      "NIDALA",
+      "Ngaiire",
+      "Leah Senior",
+      "The Moving Stills",
+      "Lipstick Palms",
+      "Tim Shiel"
+     ],
+     "primary_artist": "Scott Reef",
+     "duration": "4:35",
+     "duration_sec": 275,
+     "spotify_track_id": "2XyCErsPyf8qGFjG7I6kFz",
+     "spotify_uri": "spotify:track:2XyCErsPyf8qGFjG7I6kFz",
+     "spotify_url": "https://open.spotify.com/track/2XyCErsPyf8qGFjG7I6kFz",
+     "genres": [
+      "alt"
+     ],
+     "genre_primary": "alt",
+     "subgenres": [
+      "australian rock",
+      "charity single",
+      "indie rock",
+      "anthemic"
+     ],
+     "mood": [
+      "communal",
+      "hopeful",
+      "rousing"
+     ],
+     "mood_parameters": {
+      "energy": 0.7,
+      "valence": 0.65,
+      "danceability": 0.55,
+      "acousticness": 0.3,
+      "instrumentalness": 0.0
+     },
+     "bpm": 104,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 13,
+     "title": "Scrimmage",
+     "artists": [
+      "Heno.",
+      "Mad Keys",
+      "Kelly Moonstone"
+     ],
+     "primary_artist": "Heno.",
+     "duration": "2:19",
+     "duration_sec": 139,
+     "spotify_track_id": "6FHMiM5Eq0IFiaFa3jCaSb",
+     "spotify_uri": "spotify:track:6FHMiM5Eq0IFiaFa3jCaSb",
+     "spotify_url": "https://open.spotify.com/track/6FHMiM5Eq0IFiaFa3jCaSb",
+     "genres": [
+      "hip-hop",
+      "jazz"
+     ],
+     "genre_primary": "hip-hop",
+     "subgenres": [
+      "hip-hop",
+      "jazz rap",
+      "lo-fi hip-hop",
+      "boom bap"
+     ],
+     "mood": [
+      "laid-back",
+      "clever",
+      "smooth"
+     ],
+     "mood_parameters": {
+      "energy": 0.55,
+      "valence": 0.55,
+      "danceability": 0.7,
+      "acousticness": 0.35,
+      "instrumentalness": 0.05
+     },
+     "bpm": 77,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 14,
+     "title": "Set It Free ft. Richie - musclecars Remix",
+     "artists": [
+      "Nubya Garcia",
+      "Richie",
+      "musclecars"
+     ],
+     "primary_artist": "Nubya Garcia",
+     "duration": "7:54",
+     "duration_sec": 474,
+     "spotify_track_id": "1QkXC2xdefG8kAQgmmtnao",
+     "spotify_uri": "spotify:track:1QkXC2xdefG8kAQgmmtnao",
+     "spotify_url": "https://open.spotify.com/track/1QkXC2xdefG8kAQgmmtnao",
+     "genres": [
+      "soulful-house",
+      "uk-jazz"
+     ],
+     "genre_primary": "soulful-house",
+     "subgenres": [
+      "house",
+      "deep house",
+      "jazz house",
+      "remix"
+     ],
+     "mood": [
+      "uplifting",
+      "soulful",
+      "euphoric"
+     ],
+     "mood_parameters": {
+      "energy": 0.7,
+      "valence": 0.65,
+      "danceability": 0.85,
+      "acousticness": 0.2,
+      "instrumentalness": 0.5
+     },
+     "bpm": 122,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 15,
+     "title": "Guns Blazing",
+     "artists": [
+      "Quinn Oulton"
+     ],
+     "primary_artist": "Quinn Oulton",
+     "duration": "2:48",
+     "duration_sec": 168,
+     "spotify_track_id": "1CXNjyIPc2dHQX3vXRDLoM",
+     "spotify_uri": "spotify:track:1CXNjyIPc2dHQX3vXRDLoM",
+     "spotify_url": "https://open.spotify.com/track/1CXNjyIPc2dHQX3vXRDLoM",
+     "genres": [
+      "neo-soul",
+      "alt"
+     ],
+     "genre_primary": "neo-soul",
+     "subgenres": [
+      "uk soul",
+      "alt r&b",
+      "indie soul"
+     ],
+     "mood": [
+      "moody",
+      "confident",
+      "smooth"
+     ],
+     "mood_parameters": {
+      "energy": 0.55,
+      "valence": 0.45,
+      "danceability": 0.65,
+      "acousticness": 0.3,
+      "instrumentalness": 0.05
+     },
+     "bpm": 92,
+     "bpm_source": "measured"
+    },
+    {
+     "position_in_playlist": 16,
+     "title": "Atti(Mi) - Original Cut",
+     "artists": [
+      "Ujig",
+      "Alessio Bertallot",
+      "Marco Rigamonti",
+      "Lorenzo Cimino",
+      "Cesare Pizzetti",
+      "Konstantin Kräutler Horváth",
+      "Edoardo Maggioni",
+      "Marco Ocram Leo"
+     ],
+     "primary_artist": "Ujig",
+     "duration": "23:12",
+     "duration_sec": 1392,
+     "spotify_track_id": "39c9dtmm8GTF0MKIZONVCV",
+     "spotify_uri": "spotify:track:39c9dtmm8GTF0MKIZONVCV",
+     "spotify_url": "https://open.spotify.com/track/39c9dtmm8GTF0MKIZONVCV",
+     "genres": [
+      "jazz",
+      "electronic"
+     ],
+     "genre_primary": "jazz",
+     "subgenres": [
+      "jazz",
+      "improvised jazz",
+      "spoken word",
+      "long-form"
+     ],
+     "mood": [
+      "exploratory",
+      "hypnotic",
+      "meditative"
+     ],
+     "mood_parameters": {
+      "energy": 0.45,
+      "valence": 0.5,
+      "danceability": 0.45,
+      "acousticness": 0.5,
+      "instrumentalness": 0.6
+     },
+     "bpm": 110,
      "bpm_source": "measured"
     }
    ]
@@ -98015,6 +98668,696 @@
     "instrumentalness": 0.4
    },
    "bpm": 131,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 1,
+   "title": "I Love You",
+   "artists": [
+    "Snoh Aalegra"
+   ],
+   "primary_artist": "Snoh Aalegra",
+   "duration": "3:18",
+   "duration_sec": 198,
+   "spotify_track_id": "31P54A2UCu7hWuPHOIIbj9",
+   "spotify_uri": "spotify:track:31P54A2UCu7hWuPHOIIbj9",
+   "spotify_url": "https://open.spotify.com/track/31P54A2UCu7hWuPHOIIbj9",
+   "genres": [
+    "neo-soul"
+   ],
+   "genre_primary": "neo-soul",
+   "subgenres": [
+    "r&b",
+    "alt r&b",
+    "contemporary soul",
+    "love song"
+   ],
+   "mood": [
+    "tender",
+    "warm",
+    "romantic"
+   ],
+   "mood_parameters": {
+    "energy": 0.45,
+    "valence": 0.55,
+    "danceability": 0.6,
+    "acousticness": 0.4,
+    "instrumentalness": 0.05
+   },
+   "bpm": 109,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 2,
+   "title": "Mlonje: Voices Joined - Goodmood Remix",
+   "artists": [
+    "Nubiyan Twist",
+    "goodmood"
+   ],
+   "primary_artist": "Nubiyan Twist",
+   "duration": "5:21",
+   "duration_sec": 321,
+   "spotify_track_id": "1iBuv9pGN236R7UhQJyvSM",
+   "spotify_uri": "spotify:track:1iBuv9pGN236R7UhQJyvSM",
+   "spotify_url": "https://open.spotify.com/track/1iBuv9pGN236R7UhQJyvSM",
+   "genres": [
+    "electronic",
+    "world"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "afro house",
+    "remix",
+    "uk jazz"
+   ],
+   "mood": [
+    "uplifting",
+    "communal",
+    "groovy"
+   ],
+   "mood_parameters": {
+    "energy": 0.75,
+    "valence": 0.7,
+    "danceability": 0.8,
+    "acousticness": 0.2,
+    "instrumentalness": 0.4
+   },
+   "bpm": 130,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 3,
+   "title": "avril 14th reversed music not audio [re-recorded 2009 Nagra]",
+   "artists": [
+    "Aphex Twin"
+   ],
+   "primary_artist": "Aphex Twin",
+   "duration": "2:13",
+   "duration_sec": 133,
+   "spotify_track_id": "41QVIiLE27BSSSiE9ieKGT",
+   "spotify_uri": "spotify:track:41QVIiLE27BSSSiE9ieKGT",
+   "spotify_url": "https://open.spotify.com/track/41QVIiLE27BSSSiE9ieKGT",
+   "genres": [
+    "electronic",
+    "classical"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "ambient",
+    "ambient piano",
+    "prepared piano",
+    "experimental"
+   ],
+   "mood": [
+    "fragile",
+    "melancholic",
+    "eerie"
+   ],
+   "mood_parameters": {
+    "energy": 0.15,
+    "valence": 0.4,
+    "danceability": 0.2,
+    "acousticness": 0.85,
+    "instrumentalness": 0.98
+   },
+   "bpm": null,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 4,
+   "title": "Memory Signal",
+   "artists": [
+    "Bonobo"
+   ],
+   "primary_artist": "Bonobo",
+   "duration": "4:46",
+   "duration_sec": 286,
+   "spotify_track_id": "4M6Yq5V4EFhqq12KDpRqAX",
+   "spotify_uri": "spotify:track:4M6Yq5V4EFhqq12KDpRqAX",
+   "spotify_url": "https://open.spotify.com/track/4M6Yq5V4EFhqq12KDpRqAX",
+   "genres": [
+    "electronic",
+    "downtempo"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "electronic",
+    "downtempo",
+    "organic house",
+    "melodic electronic"
+   ],
+   "mood": [
+    "warm",
+    "hypnotic",
+    "wistful"
+   ],
+   "mood_parameters": {
+    "energy": 0.6,
+    "valence": 0.5,
+    "danceability": 0.7,
+    "acousticness": 0.3,
+    "instrumentalness": 0.8
+   },
+   "bpm": 130,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 5,
+   "title": "Situation (feat. Big Sean, Erykah Badu & Aasher Saintt)",
+   "artists": [
+    "2 Chainz",
+    "Big Sean",
+    "Erykah Badu",
+    "Aasher Saintt"
+   ],
+   "primary_artist": "2 Chainz",
+   "duration": "2:39",
+   "duration_sec": 159,
+   "spotify_track_id": "54AVUcddMaglxfEuXcYoXa",
+   "spotify_uri": "spotify:track:54AVUcddMaglxfEuXcYoXa",
+   "spotify_url": "https://open.spotify.com/track/54AVUcddMaglxfEuXcYoXa",
+   "genres": [
+    "hip-hop",
+    "neo-soul"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "southern rap",
+    "soul-sample rap",
+    "posse cut"
+   ],
+   "mood": [
+    "confident",
+    "smooth",
+    "reflective"
+   ],
+   "mood_parameters": {
+    "energy": 0.6,
+    "valence": 0.55,
+    "danceability": 0.75,
+    "acousticness": 0.2,
+    "instrumentalness": 0.0
+   },
+   "bpm": 80,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 6,
+   "title": "Who Are We Talking To? - Bright-Side Mix",
+   "artists": [
+    "Peter Gabriel"
+   ],
+   "primary_artist": "Peter Gabriel",
+   "duration": "5:37",
+   "duration_sec": 337,
+   "spotify_track_id": "1vDDCPU99ThGoM1hzN3SWl",
+   "spotify_uri": "spotify:track:1vDDCPU99ThGoM1hzN3SWl",
+   "spotify_url": "https://open.spotify.com/track/1vDDCPU99ThGoM1hzN3SWl",
+   "genres": [
+    "alt",
+    "electronic"
+   ],
+   "genre_primary": "alt",
+   "subgenres": [
+    "art rock",
+    "atmospheric",
+    "orchestral pop"
+   ],
+   "mood": [
+    "hopeful",
+    "introspective",
+    "cinematic"
+   ],
+   "mood_parameters": {
+    "energy": 0.45,
+    "valence": 0.45,
+    "danceability": 0.45,
+    "acousticness": 0.4,
+    "instrumentalness": 0.1
+   },
+   "bpm": 81,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 7,
+   "title": "Notifications",
+   "artists": [
+    "C-Red",
+    "Blue Lab Beats",
+    "Farah Audhali"
+   ],
+   "primary_artist": "C-Red",
+   "duration": "3:40",
+   "duration_sec": 220,
+   "spotify_track_id": "6SHrAKPW9QKKz0sUpWPxBI",
+   "spotify_uri": "spotify:track:6SHrAKPW9QKKz0sUpWPxBI",
+   "spotify_url": "https://open.spotify.com/track/6SHrAKPW9QKKz0sUpWPxBI",
+   "genres": [
+    "hip-hop",
+    "uk-jazz"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "uk hip-hop",
+    "uk jazz rap",
+    "neo-soul hook",
+    "beat-driven"
+   ],
+   "mood": [
+    "chill",
+    "reflective",
+    "smooth"
+   ],
+   "mood_parameters": {
+    "energy": 0.55,
+    "valence": 0.5,
+    "danceability": 0.7,
+    "acousticness": 0.35,
+    "instrumentalness": 0.05
+   },
+   "bpm": 90,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 8,
+   "title": "Fourteen Reveries: 7",
+   "artists": [
+    "Brad Mehldau"
+   ],
+   "primary_artist": "Brad Mehldau",
+   "duration": "3:15",
+   "duration_sec": 195,
+   "spotify_track_id": "03ROovwUXaNnstUIBq7a6K",
+   "spotify_uri": "spotify:track:03ROovwUXaNnstUIBq7a6K",
+   "spotify_url": "https://open.spotify.com/track/03ROovwUXaNnstUIBq7a6K",
+   "genres": [
+    "jazz",
+    "classical"
+   ],
+   "genre_primary": "jazz",
+   "subgenres": [
+    "jazz",
+    "solo piano",
+    "contemporary classical",
+    "chamber jazz"
+   ],
+   "mood": [
+    "contemplative",
+    "lyrical",
+    "intimate"
+   ],
+   "mood_parameters": {
+    "energy": 0.2,
+    "valence": 0.45,
+    "danceability": 0.2,
+    "acousticness": 0.95,
+    "instrumentalness": 0.98
+   },
+   "bpm": null,
+   "bpm_source": "estimated"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 9,
+   "title": "Who Is He (And What Is He To You)?",
+   "artists": [
+    "Sweet Relief",
+    "Ben Harper"
+   ],
+   "primary_artist": "Sweet Relief",
+   "duration": "3:59",
+   "duration_sec": 239,
+   "spotify_track_id": "0EysBU4H3Vqe2xswrPa30V",
+   "spotify_uri": "spotify:track:0EysBU4H3Vqe2xswrPa30V",
+   "spotify_url": "https://open.spotify.com/track/0EysBU4H3Vqe2xswrPa30V",
+   "genres": [
+    "alt",
+    "soul-funk"
+   ],
+   "genre_primary": "alt",
+   "subgenres": [
+    "roots rock",
+    "bill withers cover",
+    "roots soul",
+    "blues rock"
+   ],
+   "mood": [
+    "soulful",
+    "earnest",
+    "warm"
+   ],
+   "mood_parameters": {
+    "energy": 0.55,
+    "valence": 0.5,
+    "danceability": 0.6,
+    "acousticness": 0.5,
+    "instrumentalness": 0.05
+   },
+   "bpm": 99,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 10,
+   "title": "Trying To Get There (From \"Snoopy Presents: 12 Days of Snoopy\") (feat. Leon Bridges)",
+   "artists": [
+    "Kamasi Washington",
+    "Leon Bridges",
+    "Peanuts"
+   ],
+   "primary_artist": "Kamasi Washington",
+   "duration": "2:24",
+   "duration_sec": 144,
+   "spotify_track_id": "3SgiN73hnVnb9KSs4Z4iL2",
+   "spotify_uri": "spotify:track:3SgiN73hnVnb9KSs4Z4iL2",
+   "spotify_url": "https://open.spotify.com/track/3SgiN73hnVnb9KSs4Z4iL2",
+   "genres": [
+    "jazz",
+    "soul-funk"
+   ],
+   "genre_primary": "jazz",
+   "subgenres": [
+    "soul jazz",
+    "holiday",
+    "vocal soul"
+   ],
+   "mood": [
+    "warm",
+    "gentle",
+    "nostalgic"
+   ],
+   "mood_parameters": {
+    "energy": 0.4,
+    "valence": 0.65,
+    "danceability": 0.5,
+    "acousticness": 0.6,
+    "instrumentalness": 0.1
+   },
+   "bpm": 75,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 11,
+   "title": "The Daylight (Hiro Ama Remix)",
+   "artists": [
+    "Robin Kester",
+    "Hiro Ama"
+   ],
+   "primary_artist": "Robin Kester",
+   "duration": "3:42",
+   "duration_sec": 222,
+   "spotify_track_id": "2lL7xM3KMK4EEBoedUr20Q",
+   "spotify_uri": "spotify:track:2lL7xM3KMK4EEBoedUr20Q",
+   "spotify_url": "https://open.spotify.com/track/2lL7xM3KMK4EEBoedUr20Q",
+   "genres": [
+    "electronic",
+    "alt"
+   ],
+   "genre_primary": "electronic",
+   "subgenres": [
+    "electronic",
+    "indie electronic",
+    "remix",
+    "dream pop"
+   ],
+   "mood": [
+    "dreamy",
+    "bittersweet",
+    "driving"
+   ],
+   "mood_parameters": {
+    "energy": 0.65,
+    "valence": 0.45,
+    "danceability": 0.7,
+    "acousticness": 0.15,
+    "instrumentalness": 0.2
+   },
+   "bpm": 132,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 12,
+   "title": "If Not Now - Extended Version",
+   "artists": [
+    "Scott Reef",
+    "King Gizzard & The Lizard Wizard",
+    "Jimmy Barnes",
+    "Fred Leone",
+    "Alex Lahey",
+    "Drifting Clouds",
+    "Montaigne",
+    "DOBBY",
+    "Urthboy",
+    "Birdland",
+    "John Butler",
+    "Ruby Rodgers",
+    "Mahalia Barnes and The Soul Mates",
+    "Brinkley Davies",
+    "NIDALA",
+    "Ngaiire",
+    "Leah Senior",
+    "The Moving Stills",
+    "Lipstick Palms",
+    "Tim Shiel"
+   ],
+   "primary_artist": "Scott Reef",
+   "duration": "4:35",
+   "duration_sec": 275,
+   "spotify_track_id": "2XyCErsPyf8qGFjG7I6kFz",
+   "spotify_uri": "spotify:track:2XyCErsPyf8qGFjG7I6kFz",
+   "spotify_url": "https://open.spotify.com/track/2XyCErsPyf8qGFjG7I6kFz",
+   "genres": [
+    "alt"
+   ],
+   "genre_primary": "alt",
+   "subgenres": [
+    "australian rock",
+    "charity single",
+    "indie rock",
+    "anthemic"
+   ],
+   "mood": [
+    "communal",
+    "hopeful",
+    "rousing"
+   ],
+   "mood_parameters": {
+    "energy": 0.7,
+    "valence": 0.65,
+    "danceability": 0.55,
+    "acousticness": 0.3,
+    "instrumentalness": 0.0
+   },
+   "bpm": 104,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 13,
+   "title": "Scrimmage",
+   "artists": [
+    "Heno.",
+    "Mad Keys",
+    "Kelly Moonstone"
+   ],
+   "primary_artist": "Heno.",
+   "duration": "2:19",
+   "duration_sec": 139,
+   "spotify_track_id": "6FHMiM5Eq0IFiaFa3jCaSb",
+   "spotify_uri": "spotify:track:6FHMiM5Eq0IFiaFa3jCaSb",
+   "spotify_url": "https://open.spotify.com/track/6FHMiM5Eq0IFiaFa3jCaSb",
+   "genres": [
+    "hip-hop",
+    "jazz"
+   ],
+   "genre_primary": "hip-hop",
+   "subgenres": [
+    "hip-hop",
+    "jazz rap",
+    "lo-fi hip-hop",
+    "boom bap"
+   ],
+   "mood": [
+    "laid-back",
+    "clever",
+    "smooth"
+   ],
+   "mood_parameters": {
+    "energy": 0.55,
+    "valence": 0.55,
+    "danceability": 0.7,
+    "acousticness": 0.35,
+    "instrumentalness": 0.05
+   },
+   "bpm": 77,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 14,
+   "title": "Set It Free ft. Richie - musclecars Remix",
+   "artists": [
+    "Nubya Garcia",
+    "Richie",
+    "musclecars"
+   ],
+   "primary_artist": "Nubya Garcia",
+   "duration": "7:54",
+   "duration_sec": 474,
+   "spotify_track_id": "1QkXC2xdefG8kAQgmmtnao",
+   "spotify_uri": "spotify:track:1QkXC2xdefG8kAQgmmtnao",
+   "spotify_url": "https://open.spotify.com/track/1QkXC2xdefG8kAQgmmtnao",
+   "genres": [
+    "soulful-house",
+    "uk-jazz"
+   ],
+   "genre_primary": "soulful-house",
+   "subgenres": [
+    "house",
+    "deep house",
+    "jazz house",
+    "remix"
+   ],
+   "mood": [
+    "uplifting",
+    "soulful",
+    "euphoric"
+   ],
+   "mood_parameters": {
+    "energy": 0.7,
+    "valence": 0.65,
+    "danceability": 0.85,
+    "acousticness": 0.2,
+    "instrumentalness": 0.5
+   },
+   "bpm": 122,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 15,
+   "title": "Guns Blazing",
+   "artists": [
+    "Quinn Oulton"
+   ],
+   "primary_artist": "Quinn Oulton",
+   "duration": "2:48",
+   "duration_sec": 168,
+   "spotify_track_id": "1CXNjyIPc2dHQX3vXRDLoM",
+   "spotify_uri": "spotify:track:1CXNjyIPc2dHQX3vXRDLoM",
+   "spotify_url": "https://open.spotify.com/track/1CXNjyIPc2dHQX3vXRDLoM",
+   "genres": [
+    "neo-soul",
+    "alt"
+   ],
+   "genre_primary": "neo-soul",
+   "subgenres": [
+    "uk soul",
+    "alt r&b",
+    "indie soul"
+   ],
+   "mood": [
+    "moody",
+    "confident",
+    "smooth"
+   ],
+   "mood_parameters": {
+    "energy": 0.55,
+    "valence": 0.45,
+    "danceability": 0.65,
+    "acousticness": 0.3,
+    "instrumentalness": 0.05
+   },
+   "bpm": 92,
+   "bpm_source": "measured"
+  },
+  {
+   "playlist_number": 57,
+   "playlist_name": "New Release Playlist #57",
+   "playlist_id": "31P3Iuh8LN1OZl1xkLCHM1",
+   "position_in_playlist": 16,
+   "title": "Atti(Mi) - Original Cut",
+   "artists": [
+    "Ujig",
+    "Alessio Bertallot",
+    "Marco Rigamonti",
+    "Lorenzo Cimino",
+    "Cesare Pizzetti",
+    "Konstantin Kräutler Horváth",
+    "Edoardo Maggioni",
+    "Marco Ocram Leo"
+   ],
+   "primary_artist": "Ujig",
+   "duration": "23:12",
+   "duration_sec": 1392,
+   "spotify_track_id": "39c9dtmm8GTF0MKIZONVCV",
+   "spotify_uri": "spotify:track:39c9dtmm8GTF0MKIZONVCV",
+   "spotify_url": "https://open.spotify.com/track/39c9dtmm8GTF0MKIZONVCV",
+   "genres": [
+    "jazz",
+    "electronic"
+   ],
+   "genre_primary": "jazz",
+   "subgenres": [
+    "jazz",
+    "improvised jazz",
+    "spoken word",
+    "long-form"
+   ],
+   "mood": [
+    "exploratory",
+    "hypnotic",
+    "meditative"
+   ],
+   "mood_parameters": {
+    "energy": 0.45,
+    "valence": 0.5,
+    "danceability": 0.45,
+    "acousticness": 0.5,
+    "instrumentalness": 0.6
+   },
+   "bpm": 110,
    "bpm_source": "measured"
   }
  ]
