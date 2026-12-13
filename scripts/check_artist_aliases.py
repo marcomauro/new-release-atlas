@@ -22,6 +22,9 @@ in ordine di affidabilità:
                 collegati ma di norma da NON unificare;
   3. SIMILI   — nomi quasi uguali (refusi), similarità ≥ 0.92.
 
+Gli alias già registrati in data/artist_aliases.json (applicati da
+build_graph.py) sono considerati risolti e non vengono più segnalati.
+
 Solo report: non modifica nulla. Uso:
     python scripts/check_artist_aliases.py [archivio.json] [--all]
 --all mostra anche i casi deboli (di default nascosti).
@@ -37,6 +40,7 @@ from difflib import SequenceMatcher
 from itertools import combinations
 
 ARCHIVE = "data/spotify_archive_enriched.json"
+ALIASES = "data/artist_aliases.json"
 
 ENSEMBLE = {
     "trio", "quartet", "quintet", "sextet", "septet", "octet", "band",
@@ -67,12 +71,26 @@ def contains_words(short: list, long: list) -> bool:
     return any(long[i:i + n] == short for i in range(len(long) - n + 1))
 
 
-def load(path: str):
+def load_aliases(path: str = ALIASES) -> dict:
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f).get("aliases") or {}
+    except FileNotFoundError:
+        return {}
+
+
+def load(path: str, aliases: dict = None):
+    aliases = aliases or {}
     with open(path, encoding="utf-8") as f:
         tracks = json.load(f)["tracks_flat"]
     by_id = {}
     for t in tracks:
-        by_id.setdefault(t["spotify_track_id"], t)
+        tid = t["spotify_track_id"]
+        if tid not in by_id:
+            # stessi nomi che vedrà il grafo: alias -> canonico
+            t = dict(t, artists=[aliases.get(a, a) for a in t.get("artists") or []],
+                     primary_artist=aliases.get(t.get("primary_artist"), t.get("primary_artist")))
+            by_id[tid] = t
     tracks_of = defaultdict(set)      # artista -> track id
     for tid, t in by_id.items():
         for a in set(t.get("artists") or []) | {t.get("primary_artist")}:
@@ -147,10 +165,12 @@ def analyse(by_id: dict, tracks_of: dict):
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     show_all = "--all" in sys.argv
-    by_id, tracks_of = load(args[0] if args else ARCHIVE)
+    aliases = load_aliases()
+    by_id, tracks_of = load(args[0] if args else ARCHIVE, aliases)
     same_spelling, contained, similar = analyse(by_id, tracks_of)
 
-    print(f"{len(by_id)} brani unici · {len(tracks_of)} nomi d'artista\n")
+    print(f"{len(by_id)} brani unici · {len(tracks_of)} nomi d'artista"
+          f" · {len(aliases)} alias già risolti ({ALIASES})\n")
 
     print(f"1. GRAFIA DIVERSA, STESSO NOME ({len(same_spelling)})")
     for group in same_spelling:
