@@ -1,0 +1,8 @@
+{
+  "_doc": "Nomi alternativi dello stesso artista -> nome canonico. Applicati da scripts/build_graph.py al grafo (l'archivio resta fedele a Spotify). Candidati: python3 scripts/check_artist_aliases.py",
+  "aliases": {
+    "Maurice \"Mobetta\" Brown": "Maurice Mobetta Brown",
+    "Herbert": "Matthew Herbert",
+    "Shabaka": "Shabaka Hutchings"
+  }
+}

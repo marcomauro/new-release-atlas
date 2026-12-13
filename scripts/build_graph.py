@@ -138,6 +138,38 @@ def latest_update(archive: dict) -> str:
 
 SOURCES = "data/sources.json"
 OVERRIDES = "data/source_overrides.json"
+ALIASES = "data/artist_aliases.json"
+
+
+def load_aliases(path: str = ALIASES) -> dict:
+    """{nome alternativo: nome canonico} da data/artist_aliases.json.
+
+    Lo stesso artista scritto in modi diversi ("Herbert" / "Matthew Herbert")
+    spezza i legami "artista condiviso" e i conteggi di diversità delle
+    playlist. L'archivio resta com'è (fedele a Spotify): l'unificazione avviene
+    solo qui, nel grafo. I candidati li trova scripts/check_artist_aliases.py.
+    Un canonico non può essere a sua volta un alias (niente catene)."""
+    if not path or not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        aliases = json.load(f).get("aliases") or {}
+    for alt, canon in aliases.items():
+        if alt == canon:
+            raise ValueError(f"alias su se stesso: {alt!r}")
+        if canon in aliases:
+            raise ValueError(f"catena di alias: {alt!r} -> {canon!r} -> {aliases[canon]!r}")
+    return aliases
+
+
+def apply_aliases(names, aliases: dict) -> list:
+    """Sostituisce gli alias col nome canonico, togliendo i doppioni (ordine
+    preservato): ["Matthew Herbert", "Herbert"] -> ["Matthew Herbert"]."""
+    out = []
+    for a in names:
+        a = aliases.get(a, a)
+        if a not in out:
+            out.append(a)
+    return out
 
 
 def load_sources(sources_path: str = SOURCES, overrides_path: str = OVERRIDES) -> dict:
@@ -160,8 +192,9 @@ def load_sources(sources_path: str = SOURCES, overrides_path: str = OVERRIDES) -
     return {"youtube": yt}
 
 
-def build(archive: dict, sources: dict = None) -> dict:
+def build(archive: dict, sources: dict = None, aliases: dict = None) -> dict:
     tracks = archive["tracks_flat"]
+    aliases = aliases or {}
 
     # --- dedup per track id, accumulando le playlist di apparizione ---
     by_id = {}
@@ -182,8 +215,8 @@ def build(archive: dict, sources: dict = None) -> dict:
             by_id[tid] = {
                 "id": tid,
                 "title": t["title"],
-                "artists": t["artists"],
-                "primary_artist": t["primary_artist"],
+                "artists": apply_aliases(t["artists"], aliases),
+                "primary_artist": aliases.get(t["primary_artist"], t["primary_artist"]),
                 "url": t["spotify_url"],
                 "duration": t["duration"],
                 "duration_sec": t.get("duration_sec"),
@@ -363,6 +396,7 @@ def main():
     ap.add_argument("--output", default="public/graph.json")
     ap.add_argument("--sources", default=SOURCES, help="match per piattaforma (resolve_sources.py)")
     ap.add_argument("--overrides", default=OVERRIDES, help="correzioni manuali dei match")
+    ap.add_argument("--aliases", default=ALIASES, help="alias d'artista -> nome canonico")
     args = ap.parse_args()
 
     inp = args.input
@@ -376,14 +410,15 @@ def main():
     with open(inp, encoding="utf-8") as f:
         archive = json.load(f)
 
-    graph = build(archive, sources=load_sources(args.sources, args.overrides))
+    aliases = load_aliases(args.aliases)
+    graph = build(archive, sources=load_sources(args.sources, args.overrides), aliases=aliases)
 
     with open(args.output, "w", encoding="utf-8") as f:
         json.dump(graph, f, ensure_ascii=False, separators=(",", ":"))
 
     m = graph["meta"]
     print(f"OK  {m['unique_tracks']} nodi · {m['edges']} archi · {m['genres']} generi"
-          f" · {m['sources']['youtube']} su YouTube")
+          f" · {m['sources']['youtube']} su YouTube · {len(aliases)} alias d'artista")
     print(f"    scritto in {args.output}")
 
 
