@@ -321,6 +321,67 @@ function moodLabel(mood) {
   return parts.join(", ");
 }
 
+// --- Diversità d'artista -------------------------------------------------
+// Un artista molto presente nel grafo (tanti brani, featuring, remix) tende a
+// dominare le playlist: ogni suo brano scelto rafforza l'affinità verso tutti
+// gli altri suoi brani. Tre contrappesi:
+//  1. penalità crescente (morbida): il punteggio di un candidato scende di
+//     penalty·k² per ogni suo artista già presente k volte — il 2° brano costa
+//     poco, il 3° molto;
+//  2. tetti rigidi (rete di sicurezza): max `maxPrimary` brani come artista
+//     principale e max `maxCredits` presenze in QUALSIASI ruolo (featuring,
+//     remixer…), non solo come primary;
+//  3. centralità corretta: il grado è diviso per √(brani dell'artista), così
+//     gli artisti prolifici non partono avvantaggiati (vedi hubDegree).
+export const ARTIST_DIVERSITY = { penalty: 2.5, maxPrimary: 2, maxCredits: 3 };
+
+// artisti accreditati di un brano (principale + featuring/remixer), normalizzati
+export function creditsOf(n) {
+  return [...new Set([n.artist, ...(n.artists || [])].filter(Boolean).map(norm))];
+}
+
+export function artistTracker(opts = ARTIST_DIVERSITY) {
+  const primary = new Map(), credits = new Map(), cache = new Map();
+  const cr = (n) => {
+    let c = cache.get(n.id);
+    if (!c) { c = creditsOf(n); cache.set(n.id, c); }
+    return c;
+  };
+  return {
+    canAdd: (n) =>
+      (primary.get(norm(n.artist)) || 0) < opts.maxPrimary &&
+      cr(n).every((a) => (credits.get(a) || 0) < opts.maxCredits),
+    note: (n) => {
+      const pa = norm(n.artist);
+      primary.set(pa, (primary.get(pa) || 0) + 1);
+      for (const a of cr(n)) credits.set(a, (credits.get(a) || 0) + 1);
+    },
+    penalty: (n) => {
+      let p = 0;
+      for (const a of cr(n)) { const k = credits.get(a) || 0; p += k * k; }
+      return opts.penalty * p;
+    },
+  };
+}
+
+// centralità "de-hub": i brani di un artista con molti brani in archivio hanno
+// grado alto per i soli legami artista; la radice ne smorza il vantaggio.
+export const hubDegree = (n) => (n.degree || 0) / Math.sqrt(n.artist_track_count || 1);
+
+// Estrae da `list` ([{n, s}]) il brano con il miglior punteggio s − penalità
+// d'artista corrente. Scarta per sempre chi supera i tetti (i conteggi crescono
+// soltanto) o è già stato scelto. null se la lista è esaurita.
+function takeBest(list, { canAdd, penalty }, skip) {
+  let bi = -1, bv = -Infinity;
+  for (let i = list.length - 1; i >= 0; i--) {
+    const { n, s } = list[i];
+    if ((skip && skip.has(n.id)) || !canAdd(n)) { list.splice(i, 1); if (bi > i) bi--; continue; }
+    const v = s - penalty(n);
+    if (v >= bv) { bv = v; bi = i; }
+  }
+  return bi < 0 ? null : list.splice(bi, 1)[0].n;
+}
+
 // ordina un insieme di id in un "percorso" coerente (nearest-neighbor sui link).
 // Regola: mai lo stesso artista in due posizioni consecutive (se evitabile).
 function routeOrder(ids, adj, byId, startId) {
@@ -363,7 +424,7 @@ function tracksOf(ids, byId) {
   });
 }
 
-export function buildPlaylist(graph, rawMessage, weights, randomness = DEFAULT_RANDOMNESS, moodArg) {
+export function buildPlaylist(graph, rawMessage, weights, randomness = DEFAULT_RANDOMNESS, moodArg, diversity = ARTIST_DIVERSITY) {
   const msg = norm(rawMessage);
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
   const adj = buildAdjacency(graph, weights);
@@ -377,10 +438,9 @@ export function buildPlaylist(graph, rawMessage, weights, randomness = DEFAULT_R
   const inTarget = (n) =>
     !target ? false : (target.has(n.genre) || (n.genres || []).some((g) => target.has(g)));
 
-  const maxDeg = Math.max(1, ...graph.nodes.map((n) => n.degree));
-  const artistCount = new Map();
-  const canAdd = (n, cap = 2) => (artistCount.get(n.artist) || 0) < cap;
-  const note = (n) => artistCount.set(n.artist, (artistCount.get(n.artist) || 0) + 1);
+  const maxDeg = Math.max(1e-9, ...graph.nodes.map(hubDegree));
+  const tracker = artistTracker(diversity);
+  const { canAdd, note, penalty } = tracker;
 
   let chosen = [];
   let theme, interpretation, caveat = "";
@@ -399,14 +459,14 @@ export function buildPlaylist(graph, rawMessage, weights, randomness = DEFAULT_R
         const links = adj.get(cand.id) || new Map();
         for (const cid of chosen) aff += links.get(cid) || 0;
         const gb = target ? (target.has(cand.genre) ? 0.8 : inTarget(cand) ? 0.4 : 0) : 0;
-        const score = aff + gb + 0.04 * (cand.degree / maxDeg) + moodTerm(cand, moodCfg) + randomness * 1.5 * Math.random();
+        const score = aff + gb + 0.04 * (hubDegree(cand) / maxDeg) + moodTerm(cand, moodCfg) - penalty(cand) + randomness * 1.5 * Math.random();
         if (score > bestScore && (aff > 0 || gb > 0)) { bestScore = score; best = cand; }
       }
       if (!best) {
         // fallback: stesso genere primario del seed, per centralita
         best = graph.nodes
           .filter((n) => !chosenSet.has(n.id) && n.genre === seed.genre && canAdd(n))
-          .sort((a, b) => b.degree - a.degree)[0];
+          .sort((a, b) => (hubDegree(b) / maxDeg - penalty(b)) - (hubDegree(a) / maxDeg - penalty(a)))[0];
       }
       if (!best) break;
       chosen.push(best.id); chosenSet.add(best.id); note(best);
@@ -425,28 +485,23 @@ export function buildPlaylist(graph, rawMessage, weights, randomness = DEFAULT_R
     const scored = pool
       .map((n) => ({
         n,
-        s: (target.has(n.genre) ? 2 : 1) + (n.degree / maxDeg) + moodTerm(n, moodCfg) + randomness * 1.5 * Math.random(),
-      }))
-      .sort((a, b) => b.s - a.s);
-    // round-robin per genere richiesto, con diversita d'artista
+        s: (target.has(n.genre) ? 2 : 1) + (hubDegree(n) / maxDeg) + moodTerm(n, moodCfg) + randomness * 1.5 * Math.random(),
+      }));
+    // round-robin per genere richiesto, con diversita d'artista (penalita + tetti)
     const genres = [...target];
     const buckets = new Map(genres.map((g) => [g, []]));
-    scored.forEach(({ n }) => {
+    scored.forEach((item) => {
+      const { n } = item;
       const g = target.has(n.genre) ? n.genre : (n.genres || []).find((x) => target.has(x));
-      if (g && buckets.has(g)) buckets.get(g).push(n);
+      if (g && buckets.has(g)) buckets.get(g).push(item);
     });
     const picked = new Set();
     let progress = true;
     while (chosen.length < size && progress) {
       progress = false;
       for (const g of genres) {
-        const list = buckets.get(g);
-        while (list.length) {
-          const n = list.shift();
-          if (picked.has(n.id) || !canAdd(n)) continue;
-          picked.add(n.id); chosen.push(n.id); note(n); progress = true;
-          break;
-        }
+        const n = takeBest(buckets.get(g), tracker, picked);
+        if (n) { picked.add(n.id); chosen.push(n.id); note(n); progress = true; }
         if (chosen.length >= size) break;
       }
     }
@@ -466,22 +521,15 @@ export function buildPlaylist(graph, rawMessage, weights, randomness = DEFAULT_R
       if (!byComm.has(n.community)) byComm.set(n.community, []);
       byComm.get(n.community).push(n);
     });
-    const discScore = (n) => n.degree / maxDeg + moodTerm(n, moodCfg) + (Math.random() - Math.random()) * randomness * 3;
-    for (const list of byComm.values()) {
-      const sc = new Map(list.map((n) => [n.id, discScore(n)]));
-      list.sort((a, b) => sc.get(b.id) - sc.get(a.id));
-    }
+    const discScore = (n) => hubDegree(n) / maxDeg + moodTerm(n, moodCfg) + (Math.random() - Math.random()) * randomness * 3;
+    for (const [c, list] of byComm) byComm.set(c, list.map((n) => ({ n, s: discScore(n) })));
     const comms = [...byComm.keys()].sort((a, b) => a - b);
     let progress = true;
     while (chosen.length < size && progress) {
       progress = false;
       for (const c of comms) {
-        const list = byComm.get(c);
-        while (list.length) {
-          const n = list.shift();
-          if (!canAdd(n)) continue;
-          chosen.push(n.id); note(n); progress = true; break;
-        }
+        const n = takeBest(byComm.get(c), tracker);
+        if (n) { chosen.push(n.id); note(n); progress = true; }
         if (chosen.length >= size) break;
       }
     }
@@ -522,16 +570,14 @@ export function buildPlaylist(graph, rawMessage, weights, randomness = DEFAULT_R
 // Costruisce una playlist usando un NODO come seed, crescendo SOLO lungo le
 // connessioni del grafo (artista/genere/co-playlist condivisi). Usata dal
 // pannello di dettaglio: "Generate playlist" dal brano selezionato.
-export function buildFromSeed(graph, seedNode, size = 18, weights, randomness = DEFAULT_RANDOMNESS, mood) {
+export function buildFromSeed(graph, seedNode, size = 18, weights, randomness = DEFAULT_RANDOMNESS, mood, diversity = ARTIST_DIVERSITY) {
   if (!seedNode)
     return { ok: false, ids: [], tracks: [], totalSeconds: 0, totalLabel: "", theme: "", interpretation: "", note: "" };
 
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
   const adj = buildAdjacency(graph, weights);
-  const maxDeg = Math.max(1, ...graph.nodes.map((n) => n.degree));
-  const artistCount = new Map();
-  const canAdd = (n, cap = 2) => (artistCount.get(n.artist) || 0) < cap;
-  const note = (n) => artistCount.set(n.artist, (artistCount.get(n.artist) || 0) + 1);
+  const maxDeg = Math.max(1e-9, ...graph.nodes.map(hubDegree));
+  const { canAdd, note, penalty } = artistTracker(diversity);
 
   const chosenSet = new Set([seedNode.id]);
   let chosen = [seedNode.id];
@@ -544,14 +590,14 @@ export function buildFromSeed(graph, seedNode, size = 18, weights, randomness = 
       const links = adj.get(cand.id) || new Map();
       for (const cid of chosen) aff += links.get(cid) || 0;
       if (aff <= 0) continue; // segui SOLO le connessioni del grafo
-      const score = aff + 0.04 * (cand.degree / maxDeg) + moodTerm(cand, mood) + randomness * 1.5 * Math.random();
+      const score = aff + 0.04 * (hubDegree(cand) / maxDeg) + moodTerm(cand, mood) - penalty(cand) + randomness * 1.5 * Math.random();
       if (score > bestScore) { bestScore = score; best = cand; }
     }
     if (!best) {
       // se il seed ha pochi legami, completa col suo stesso genere primario
       best = graph.nodes
         .filter((n) => !chosenSet.has(n.id) && n.genre === seedNode.genre && canAdd(n))
-        .sort((a, b) => b.degree - a.degree)[0];
+        .sort((a, b) => (hubDegree(b) / maxDeg - penalty(b)) - (hubDegree(a) / maxDeg - penalty(a)))[0];
     }
     if (!best) break;
     chosen.push(best.id); chosenSet.add(best.id); note(best);

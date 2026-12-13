@@ -1,0 +1,107 @@
+// Artist diversity in generated playlists: an artist with a heavy presence in
+// the graph (many tracks, features, remixes) must not take over a playlist.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { hydrateGraph } from "../src/graph/hydrate.js";
+import {
+  buildPlaylist, buildFromSeed, artistTracker, creditsOf, hubDegree, ARTIST_DIVERSITY,
+} from "../src/playlist.js";
+
+const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+
+// Credits per artist in a playlist (any role: primary, featuring, remixer).
+function creditCounts(res) {
+  const c = new Map();
+  for (const t of res.tracks)
+    for (const a of new Set([t.artist, ...(t.artists || [])].map(norm)))
+      c.set(a, (c.get(a) || 0) + 1);
+  return c;
+}
+function primaryCounts(res) {
+  const c = new Map();
+  for (const t of res.tracks) c.set(t.artist, (c.get(t.artist) || 0) + 1);
+  return c;
+}
+
+// Synthetic graph: "Hub" is primary on 4 tracks and remixer on 8 more, all in
+// the same genre and linked by shared artist; 12 other artists have one
+// track each, linked by genre only.
+function hubGraph() {
+  const nodes = [];
+  const add = (id, artist, artists, degree, atc) =>
+    nodes.push({ id, title: id, artist, artists, genre: "jazz", genres: ["jazz"],
+      community: 0, degree, artist_track_count: atc, duration: "3:30" });
+  for (let i = 0; i < 4; i++) add(`h${i}`, "Hub", ["Hub"], 40, 4);
+  for (let i = 0; i < 8; i++) add(`r${i}`, `Remixed ${i}`, [`Remixed ${i}`, "Hub"], 30, 1);
+  for (let i = 0; i < 12; i++) add(`o${i}`, `Other ${i}`, [`Other ${i}`], 10, 1);
+  const links = [];
+  for (let i = 0; i < nodes.length; i++)
+    for (let j = i + 1; j < nodes.length; j++) {
+      const a = new Set(creditsOf(nodes[i])), shared = creditsOf(nodes[j]).filter((x) => a.has(x)).length;
+      links.push({ source: nodes[i].id, target: nodes[j].id, c: [shared, 1, 0] });
+    }
+  return { nodes, links, meta: {} };
+}
+
+test("creditsOf merges primary and credited artists, normalized and unique", () => {
+  assert.deepEqual(creditsOf({ artist: "Björk", artists: ["Björk", "Arca", "arca "] }), ["bjork", "arca"]);
+  assert.deepEqual(creditsOf({ artist: "Solo" }), ["solo"]);
+});
+
+test("artistTracker caps primary and any-role credits, penalty grows quadratically", () => {
+  const t = artistTracker({ penalty: 2, maxPrimary: 2, maxCredits: 3 });
+  const feat = (id) => ({ id, artist: `X${id}`, artists: [`X${id}`, "Hub"] });
+  const prim = (id) => ({ id, artist: "Hub", artists: ["Hub"] });
+  assert.equal(t.penalty(prim("a")), 0);
+  t.note(prim("a"));
+  assert.equal(t.penalty(feat("b")), 2);        // Hub seen once: 2·1²
+  t.note(feat("b"));
+  assert.equal(t.penalty(feat("c")), 8);        // Hub seen twice: 2·2²
+  assert.equal(t.canAdd(prim("d")), true);      // primary 1 < 2, credits 2 < 3
+  t.note(feat("c"));
+  assert.equal(t.canAdd(feat("e")), false);     // Hub credited 3 times: cap
+  assert.equal(t.canAdd(prim("f")), false);
+});
+
+test("hubDegree damps the centrality of prolific artists", () => {
+  assert.equal(hubDegree({ degree: 40, artist_track_count: 4 }), 20);
+  assert.equal(hubDegree({ degree: 10, artist_track_count: 1 }), 10);
+  assert.equal(hubDegree({ degree: 10 }), 10);
+});
+
+test("a hub artist cannot dominate a seeded playlist (features count too)", () => {
+  const g = hubGraph();
+  for (let run = 0; run < 20; run++) {
+    const res = buildFromSeed(g, g.nodes[0], 12);
+    assert.equal(res.tracks.length, 12);
+    assert.ok(creditCounts(res).get("hub") <= ARTIST_DIVERSITY.maxCredits);
+    assert.ok(primaryCounts(res).get("Hub") <= ARTIST_DIVERSITY.maxPrimary);
+  }
+});
+
+test("genre playlists spread over artists instead of the most central one", () => {
+  const g = hubGraph();
+  const res = buildPlaylist(g, "jazz 12 tracks", undefined, 0);
+  assert.equal(res.tracks.length, 12);
+  // the penalty keeps Hub to a single appearance when others are available
+  assert.equal(creditCounts(res).get("hub"), 1);
+});
+
+test("limits are configurable (old behaviour reachable with loose limits)", () => {
+  const g = hubGraph();
+  const loose = { penalty: 0, maxPrimary: 99, maxCredits: 99 };
+  const res = buildFromSeed(g, g.nodes[0], 12, undefined, 0, undefined, loose);
+  assert.ok(creditCounts(res).get("hub") > ARTIST_DIVERSITY.maxCredits);
+});
+
+test("on the real graph no artist exceeds the credit cap", () => {
+  const g = hydrateGraph(JSON.parse(fs.readFileSync(new URL("../public/graph.json", import.meta.url), "utf8")));
+  const prompts = ["like Louie Vega", "like Matthew Herbert", "like Nate Smith", "jazz", "soulful house", "surprise me"];
+  for (const p of prompts) {
+    const res = buildPlaylist(g, p);
+    assert.ok(res.ok, p);
+    const max = Math.max(...creditCounts(res).values());
+    assert.ok(max <= ARTIST_DIVERSITY.maxCredits, `${p}: an artist appears ${max} times`);
+  }
+});

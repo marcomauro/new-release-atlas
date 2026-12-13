@@ -123,6 +123,13 @@ How the playlist is built:
   strongest links (shared artist, shared genre), optionally filtered by genre;
 - by **genre/mood**: it selects by genre match + centrality (hub nodes), with
   artist diversity and balancing across the requested genres;
+- **artist diversity**, so an artist with a heavy presence in the graph (many
+  tracks, features, remixes) doesn't take over: each extra appearance of an
+  artist already in the playlist costs a growing penalty (k² per credit, so a
+  2nd track is cheap, a 3rd expensive); hard caps of 2 tracks as primary artist
+  and 3 credits in *any* role (featuring, remixer); and centrality is damped by
+  √(artist's track count), so prolific artists don't start ahead
+  (`ARTIST_DIVERSITY` / `hubDegree` in `src/playlist.js`);
 - the final order is a "nearest-neighbour" path over the links, for a smooth listen.
 
 Click a track in the list to isolate it on the graph. You can also **click any
@@ -319,6 +326,11 @@ reads). Every track carries the full enrichment: `genres`/`genre_primary`
 - **`scripts/check_archive.py`** — CI guard: verifies the enriched archive's
   internal consistency (counts, full enrichment, valid playlists) before the
   graph is generated. A corrupted merge stops the deploy here.
+- **`scripts/check_artist_aliases.py`** — report (not a CI guard) of artist
+  names that are probably the same act written differently: same name up to
+  case/accents/punctuation, a name contained in another ("Herbert" ⊂ "Matthew
+  Herbert", strong when both are credited on the same track), near-duplicate
+  typos. Aliases split the artist-diversity counts and the shared-artist links.
 - **`scripts/check_docs.py`** — CI guard: fails the build if this README's
   "Current state" line drifts from the freshly regenerated `graph.json`.
 - **`tests/`** — stdlib `unittest` suite for the data pipeline
@@ -511,6 +523,7 @@ new-release-atlas/
 │   ├── build_graph.py                   # builds graph.json
 │   ├── resolve_sources.py               # finds the tracks on YouTube (offline)
 │   ├── check_archive.py                 # CI guard: archive consistency
+│   ├── check_artist_aliases.py          # report: likely artist-name aliases
 │   └── check_docs.py                    # CI guard: README ↔ graph.json
 ├── tests/                               # pipeline (unittest) + front-end (node --test) suites
 ├── docs/
