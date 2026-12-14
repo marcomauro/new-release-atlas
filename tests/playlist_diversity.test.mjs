@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { hydrateGraph } from "../src/graph/hydrate.js";
 import {
-  buildPlaylist, buildFromSeed, artistTracker, creditsOf, hubDegree, ARTIST_DIVERSITY,
+  buildPlaylist, buildFromSeed, artistTracker, artistPresence, creditsOf, hubDegree, ARTIST_DIVERSITY,
 } from "../src/playlist.js";
 
 const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
@@ -64,6 +64,26 @@ test("artistTracker caps primary and any-role credits, penalty grows quadratical
   assert.equal(t.canAdd(prim("f")), false);
 });
 
+test("the first repeat is cheaper the more the artist recurs in the graph", () => {
+  const presence = new Map([["hub", 16], ["rare", 1]]);
+  const t = artistTracker({ penalty: 2, maxPrimary: 2, maxCredits: 3 }, presence);
+  const track = (id, ...artists) => ({ id, artist: artists[0], artists });
+  t.note(track("a", "Hub"));
+  t.note(track("b", "Rare"));
+  assert.equal(t.penalty(track("c", "Hub")), 2 / 4);    // 2 / √16
+  assert.equal(t.penalty(track("d", "Rare")), 2);       // 2 / √1
+  t.note(track("e", "Hub"));
+  assert.equal(t.penalty(track("f", "Hub")), 8);        // 2nd repeat: 2·2², full price
+});
+
+test("artistPresence counts credits in any role", () => {
+  const g = hubGraph();
+  const p = artistPresence(g);
+  assert.equal(p.get("hub"), 12);        // 4 as primary + 8 as remixer
+  assert.equal(p.get("other 0"), 1);
+  assert.equal(artistPresence(g), p);    // cached per graph
+});
+
 test("hubDegree damps the centrality of prolific artists", () => {
   assert.equal(hubDegree({ degree: 40, artist_track_count: 4 }), 20);
   assert.equal(hubDegree({ degree: 10, artist_track_count: 1 }), 10);
@@ -77,6 +97,16 @@ test("a hub artist cannot dominate a seeded playlist (features count too)", () =
     assert.equal(res.tracks.length, 12);
     assert.ok(creditCounts(res).get("hub") <= ARTIST_DIVERSITY.maxCredits);
     assert.ok(primaryCounts(res).get("Hub") <= ARTIST_DIVERSITY.maxPrimary);
+  }
+});
+
+test("a recurring artist credited on the seed gets a second track, rarely more", () => {
+  // seed = a remix credited to Hub (like a "Herbert's ... Remix")
+  const g = hubGraph();
+  const seed = g.nodes.find((n) => n.id === "r0");
+  for (let run = 0; run < 20; run++) {
+    const hub = creditCounts(buildFromSeed(g, seed, 12)).get("hub");
+    assert.ok(hub >= 2 && hub <= ARTIST_DIVERSITY.maxCredits, `Hub appears ${hub} times`);
   }
 });
 

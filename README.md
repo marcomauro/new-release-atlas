@@ -125,8 +125,10 @@ How the playlist is built:
   artist diversity and balancing across the requested genres;
 - **artist diversity**, so an artist with a heavy presence in the graph (many
   tracks, features, remixes) doesn't take over: each extra appearance of an
-  artist already in the playlist costs a growing penalty (k² per credit, so a
-  2nd track is cheap, a 3rd expensive); hard caps of 2 tracks as primary artist
+  artist already in the playlist costs a growing penalty (k² per credit). The
+  *first* repeat is cheaper the more the artist recurs in the graph
+  (penalty/√tracks), so a recurring artist usually gets a 2nd track while a
+  3rd stays rare; hard caps of 2 tracks as primary artist
   and 3 credits in *any* role (featuring, remixer); and centrality is damped by
   √(artist's track count), so prolific artists don't start ahead
   (`ARTIST_DIVERSITY` / `hubDegree` in `src/playlist.js`);
