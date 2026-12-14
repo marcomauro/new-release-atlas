@@ -120,7 +120,12 @@ Examples: `relaxing jazz, 15 tracks` · `soulful house for the party` ·
 How the playlist is built:
 
 - with a **seed**: it starts from the track and grows by affinity along the
-  strongest links (shared artist, shared genre), optionally filtered by genre;
+  strongest links (shared artist, shared genre), optionally filtered by genre.
+  Each step picks at random among the 12 best candidates, favouring the top
+  ranks (rank 1 ≈ 47%, 2 ≈ 25%, 3 ≈ 13% at the default variety), so
+  **Regenerate** gives a different playlist instead of the same path every
+  time; the **Variety** slider sets how far down the ranking it goes (0 = always
+  the best, fully repeatable) — `SEED_SAMPLING` / `pickRanked` in `src/playlist.js`;
 - by **genre/mood**: it selects by genre match + centrality (hub nodes), with
   artist diversity and balancing across the requested genres;
 - **artist diversity**, so an artist with a heavy presence in the graph (many

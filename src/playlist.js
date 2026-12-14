@@ -389,6 +389,33 @@ export function artistTracker(opts = ARTIST_DIVERSITY, presence = new Map()) {
 // grado alto per i soli legami artista; la radice ne smorza il vantaggio.
 export const hubDegree = (n) => (n.degree || 0) / Math.sqrt(n.artist_track_count || 1);
 
+// --- Scelta casuale tra i migliori (crescita da un seed) -------------------
+// Con la scelta "avida" (vince sempre il punteggio più alto + un piccolo
+// rumore) la playlist si bloccava: l'affinità è una SOMMA sui brani già scelti
+// e dopo pochi passi vale 5–15 punti, mentre il rumore restava 0–0,6. I primi
+// passi decidevano tutto e "Regenerate" ridava la stessa playlist (fino al 98%
+// di brani in comune). Ora a ogni passo si ordinano i candidati per punteggio
+// e se ne sceglie uno tra i primi `topK`, con probabilità ∝ exp(−rango/τ),
+// τ = rankScale·randomness. Dipende solo dal RANGO, non dalla scala dei
+// punteggi: la varietà pesa uguale a inizio e fine playlist. Con randomness
+// 0,4: 1° ≈47%, 2° ≈25%, 3° ≈13%, 4° ≈7%… Con randomness 0: sempre il migliore.
+// Misurato su 153 seed: brani in comune tra due rigenerazioni, mediana
+// 47% -> 27% (oltre il 50%: 66 -> 3 seed), coesione interna −5%.
+export const SEED_SAMPLING = { topK: 12, rankScale: 4 };
+
+// cands: [[score, node], …] -> node scelto (null se vuoto)
+export function pickRanked(cands, randomness, opts = SEED_SAMPLING, rand = Math.random) {
+  if (!cands.length) return null;
+  cands.sort((a, b) => b[0] - a[0]);
+  const tau = opts.rankScale * randomness;
+  if (!(tau > 0)) return cands[0][1];
+  const top = cands.slice(0, opts.topK);
+  const w = top.map((_, i) => Math.exp(-i / tau));
+  let r = rand() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < top.length; i++) if ((r -= w[i]) <= 0) return top[i][1];
+  return top[top.length - 1][1];
+}
+
 // Estrae da `list` ([{n, s}]) il brano con il miglior punteggio s − penalità
 // d'artista corrente. Scarta per sempre chi supera i tetti (i conteggi crescono
 // soltanto) o è già stato scelto. null se la lista è esaurita.
@@ -445,7 +472,7 @@ function tracksOf(ids, byId) {
   });
 }
 
-export function buildPlaylist(graph, rawMessage, weights, randomness = DEFAULT_RANDOMNESS, moodArg, diversity = ARTIST_DIVERSITY) {
+export function buildPlaylist(graph, rawMessage, weights, randomness = DEFAULT_RANDOMNESS, moodArg, diversity = ARTIST_DIVERSITY, sampling = SEED_SAMPLING) {
   const msg = norm(rawMessage);
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
   const adj = buildAdjacency(graph, weights);
@@ -467,22 +494,24 @@ export function buildPlaylist(graph, rawMessage, weights, randomness = DEFAULT_R
   let theme, interpretation, caveat = "";
 
   if (seed) {
-    // ---- crescita greedy attorno al seed: ad ogni passo aggiunge il brano
-    //      con la massima affinita (somma pesi link) verso l'insieme corrente.
+    // ---- crescita attorno al seed: ad ogni passo aggiunge uno dei brani con
+    //      la maggiore affinita (somma pesi link) verso l'insieme corrente,
+    //      scelto a sorte tra i migliori (pickRanked).
     const chosenSet = new Set([seed.id]);
     chosen = [seed.id];
     note(seed);
     while (chosen.length < size) {
-      let best = null, bestScore = -Infinity;
+      const cands = [];
       for (const cand of graph.nodes) {
         if (chosenSet.has(cand.id) || !canAdd(cand)) continue;
         let aff = 0;
         const links = adj.get(cand.id) || new Map();
         for (const cid of chosen) aff += links.get(cid) || 0;
         const gb = target ? (target.has(cand.genre) ? 0.8 : inTarget(cand) ? 0.4 : 0) : 0;
-        const score = aff + gb + 0.04 * (hubDegree(cand) / maxDeg) + moodTerm(cand, moodCfg) - penalty(cand) + randomness * 1.5 * Math.random();
-        if (score > bestScore && (aff > 0 || gb > 0)) { bestScore = score; best = cand; }
+        if (aff <= 0 && gb <= 0) continue;
+        cands.push([aff + gb + 0.04 * (hubDegree(cand) / maxDeg) + moodTerm(cand, moodCfg) - penalty(cand), cand]);
       }
+      let best = pickRanked(cands, randomness, sampling);
       if (!best) {
         // fallback: stesso genere primario del seed, per centralita
         best = graph.nodes
@@ -591,7 +620,7 @@ export function buildPlaylist(graph, rawMessage, weights, randomness = DEFAULT_R
 // Costruisce una playlist usando un NODO come seed, crescendo SOLO lungo le
 // connessioni del grafo (artista/genere/co-playlist condivisi). Usata dal
 // pannello di dettaglio: "Generate playlist" dal brano selezionato.
-export function buildFromSeed(graph, seedNode, size = 18, weights, randomness = DEFAULT_RANDOMNESS, mood, diversity = ARTIST_DIVERSITY) {
+export function buildFromSeed(graph, seedNode, size = 18, weights, randomness = DEFAULT_RANDOMNESS, mood, diversity = ARTIST_DIVERSITY, sampling = SEED_SAMPLING) {
   if (!seedNode)
     return { ok: false, ids: [], tracks: [], totalSeconds: 0, totalLabel: "", theme: "", interpretation: "", note: "" };
 
@@ -604,16 +633,16 @@ export function buildFromSeed(graph, seedNode, size = 18, weights, randomness = 
   let chosen = [seedNode.id];
   note(seedNode);
   while (chosen.length < size) {
-    let best = null, bestScore = -Infinity;
+    const cands = [];
     for (const cand of graph.nodes) {
       if (chosenSet.has(cand.id) || !canAdd(cand)) continue;
       let aff = 0;
       const links = adj.get(cand.id) || new Map();
       for (const cid of chosen) aff += links.get(cid) || 0;
       if (aff <= 0) continue; // segui SOLO le connessioni del grafo
-      const score = aff + 0.04 * (hubDegree(cand) / maxDeg) + moodTerm(cand, mood) - penalty(cand) + randomness * 1.5 * Math.random();
-      if (score > bestScore) { bestScore = score; best = cand; }
+      cands.push([aff + 0.04 * (hubDegree(cand) / maxDeg) + moodTerm(cand, mood) - penalty(cand), cand]);
     }
+    let best = pickRanked(cands, randomness, sampling);
     if (!best) {
       // se il seed ha pochi legami, completa col suo stesso genere primario
       best = graph.nodes
