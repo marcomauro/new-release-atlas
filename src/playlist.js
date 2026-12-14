@@ -326,8 +326,11 @@ function moodLabel(mood) {
 // dominare le playlist: ogni suo brano scelto rafforza l'affinità verso tutti
 // gli altri suoi brani. Tre contrappesi:
 //  1. penalità crescente (morbida): il punteggio di un candidato scende di
-//     penalty·k² per ogni suo artista già presente k volte — il 2° brano costa
-//     poco, il 3° molto;
+//     penalty·k² per ogni suo artista già presente k volte. La PRIMA ripetizione
+//     costa meno quanto più l'artista ricorre nel grafo: penalty/√(brani
+//     dell'artista). Così un artista molto presente (es. Matthew Herbert, 16
+//     brani) ha di norma un 2° brano in scaletta, mentre il 3° costa
+//     penalty·4 e resta raro;
 //  2. tetti rigidi (rete di sicurezza): max `maxPrimary` brani come artista
 //     principale e max `maxCredits` presenze in QUALSIASI ruolo (featuring,
 //     remixer…), non solo come primary;
@@ -340,7 +343,21 @@ export function creditsOf(n) {
   return [...new Set([n.artist, ...(n.artists || [])].filter(Boolean).map(norm))];
 }
 
-export function artistTracker(opts = ARTIST_DIVERSITY) {
+// quante volte ogni artista è accreditato nel grafo (in qualsiasi ruolo);
+// calcolato una volta per grafo
+const presenceCache = new WeakMap();
+export function artistPresence(graph) {
+  let p = presenceCache.get(graph);
+  if (!p) {
+    p = new Map();
+    for (const n of graph.nodes) for (const a of creditsOf(n)) p.set(a, (p.get(a) || 0) + 1);
+    presenceCache.set(graph, p);
+  }
+  return p;
+}
+
+// `presence`: Map artista normalizzato -> brani nel grafo (artistPresence).
+export function artistTracker(opts = ARTIST_DIVERSITY, presence = new Map()) {
   const primary = new Map(), credits = new Map(), cache = new Map();
   const cr = (n) => {
     let c = cache.get(n.id);
@@ -358,7 +375,11 @@ export function artistTracker(opts = ARTIST_DIVERSITY) {
     },
     penalty: (n) => {
       let p = 0;
-      for (const a of cr(n)) { const k = credits.get(a) || 0; p += k * k; }
+      for (const a of cr(n)) {
+        const k = credits.get(a) || 0;
+        if (k === 1) p += 1 / Math.sqrt(presence.get(a) || 1); // 1ª ripetizione
+        else p += k * k;
+      }
       return opts.penalty * p;
     },
   };
@@ -439,7 +460,7 @@ export function buildPlaylist(graph, rawMessage, weights, randomness = DEFAULT_R
     !target ? false : (target.has(n.genre) || (n.genres || []).some((g) => target.has(g)));
 
   const maxDeg = Math.max(1e-9, ...graph.nodes.map(hubDegree));
-  const tracker = artistTracker(diversity);
+  const tracker = artistTracker(diversity, artistPresence(graph));
   const { canAdd, note, penalty } = tracker;
 
   let chosen = [];
@@ -577,7 +598,7 @@ export function buildFromSeed(graph, seedNode, size = 18, weights, randomness = 
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
   const adj = buildAdjacency(graph, weights);
   const maxDeg = Math.max(1e-9, ...graph.nodes.map(hubDegree));
-  const { canAdd, note, penalty } = artistTracker(diversity);
+  const { canAdd, note, penalty } = artistTracker(diversity, artistPresence(graph));
 
   const chosenSet = new Set([seedNode.id]);
   let chosen = [seedNode.id];
