@@ -6,6 +6,7 @@ import fs from "node:fs";
 import { hydrateGraph } from "../src/graph/hydrate.js";
 import {
   buildPlaylist, buildFromSeed, artistTracker, artistPresence, creditsOf, hubDegree, ARTIST_DIVERSITY,
+  pickRanked, SEED_SAMPLING,
 } from "../src/playlist.js";
 
 const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
@@ -133,5 +134,66 @@ test("on the real graph no artist exceeds the credit cap", () => {
     assert.ok(res.ok, p);
     const max = Math.max(...creditCounts(res).values());
     assert.ok(max <= ARTIST_DIVERSITY.maxCredits, `${p}: an artist appears ${max} times`);
+  }
+});
+
+// --- Regenerate must not return (almost) the same playlist ------------------
+
+const realGraph = () =>
+  hydrateGraph(JSON.parse(fs.readFileSync(new URL("../public/graph.json", import.meta.url), "utf8")));
+const jaccard = (a, b) => {
+  const A = new Set(a), B = new Set(b);
+  let x = 0; for (const v of A) if (B.has(v)) x++;
+  return x / (A.size + B.size - x);
+};
+
+test("pickRanked: randomness 0 always takes the best, otherwise favours top ranks", () => {
+  const cands = () => [[1, "c"], [5, "a"], [3, "b"]];
+  assert.equal(pickRanked(cands(), 0), "a");
+  assert.equal(pickRanked([], 0.4), null);
+  // rand just above 0 -> rank 0; rand just below 1 -> the last rank kept
+  assert.equal(pickRanked(cands(), 0.4, SEED_SAMPLING, () => 0.001), "a");
+  assert.equal(pickRanked(cands(), 0.4, SEED_SAMPLING, () => 0.999), "c");
+  // only the first topK are eligible
+  const many = Array.from({ length: 30 }, (_, i) => [100 - i, i]);
+  for (let k = 0; k < 200; k++) assert.ok(pickRanked(many.slice(), 1, { topK: 5, rankScale: 3 }) < 5);
+  // with the default variety the best candidate wins roughly half the time
+  let first = 0;
+  for (let k = 0; k < 2000; k++) if (pickRanked(cands(), 0.4) === "a") first++;
+  assert.ok(first > 900 && first < 1400, `best picked ${first}/2000`);
+});
+
+test("variety 0 gives the same seeded playlist every time", () => {
+  const g = realGraph();
+  const seed = g.nodes.find((n) => n.title.startsWith("I Hear a String Quartet"));
+  const a = buildFromSeed(g, seed, 18, undefined, 0).ids;
+  assert.deepEqual(buildFromSeed(g, seed, 18, undefined, 0).ids, a);
+});
+
+test("Regenerate gives a different playlist from the same seed", () => {
+  // Before rank sampling these seeds returned 96–98% of the same tracks on
+  // every regeneration. Measured after: ~14% (Herbert remix) and ~51% (Bonobo,
+  // a seed with a small neighbourhood); thresholds leave room for chance.
+  const g = realGraph();
+  for (const [title, max] of [["I Hear a String Quartet", 0.35], ["Talk to Me", 0.75]]) {
+    const seed = g.nodes.find((n) => n.title.startsWith(title));
+    assert.ok(seed, title);
+    let prev = buildFromSeed(g, seed, 18).ids, sum = 0;
+    const R = 30;
+    for (let i = 0; i < R; i++) {
+      const ids = buildFromSeed(g, seed, 18).ids;
+      sum += jaccard(prev, ids);
+      prev = ids;
+    }
+    assert.ok(sum / R < max, `${title}: ${Math.round(100 * sum / R)}% of tracks in common between regenerations`);
+  }
+});
+
+test("the Herbert seed still keeps a second Matthew Herbert track", () => {
+  const g = realGraph();
+  const seed = g.nodes.find((n) => n.title.startsWith("I Hear a String Quartet"));
+  for (let i = 0; i < 20; i++) {
+    const n = creditCounts(buildFromSeed(g, seed, 18)).get("matthew herbert");
+    assert.ok(n >= 2 && n <= ARTIST_DIVERSITY.maxCredits, `Herbert ${n}`);
   }
 });
