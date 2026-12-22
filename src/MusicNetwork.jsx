@@ -4,7 +4,7 @@ import PlaylistHub from "./components/PlaylistHub.jsx";
 import PlayerBar, { preloadSpotifyApi } from "./PlayerBar.jsx";
 import { preloadYouTubeApi } from "./YouTubePlayer.jsx";
 import {
-  completeSpotifyAuthIfNeeded, isSpotifyLoggedIn, loginSpotify, setPendingPlay, takePendingPlay,
+  completeSpotifyAuthIfNeeded, isSpotifyLoggedIn, loginSpotify, logoutSpotify, setPendingPlay, takePendingPlay,
 } from "./spotifyConnect.js";
 import { buildPlaylist, buildFromSeed, DEFAULT_LINK_WEIGHTS, DEFAULT_RANDOMNESS, DEFAULT_MOOD } from "./playlist.js";
 import {
@@ -221,6 +221,18 @@ function MusicNetworkInner() {
     setPendingPlay(playlist || []);
     loginSpotify();
   }, [playlist]);
+  // "Switch account": forget this browser's login, then sign in again with
+  // Spotify's account page forced open (it offers "Not you?").
+  const handleSpotifySwitch = useCallback(() => {
+    logoutSpotify();
+    setPendingPlay(playlist || []);
+    loginSpotify({ chooseAccount: true });
+  }, [playlist]);
+  // Sign out: back to the 30s embed (and YouTube), no Spotify login kept.
+  const handleSpotifyLogout = useCallback(() => {
+    logoutSpotify();
+    setSpotifyConnected(false);
+  }, []);
 
   const neighbors = useMemo(() => {
     const map = new Map();
@@ -1130,6 +1142,8 @@ function MusicNetworkInner() {
           bottomGap={20}
           connected={spotifyConnected}
           onLogin={handleSpotifyLogin}
+          onSwitchAccount={handleSpotifySwitch}
+          onLogout={handleSpotifyLogout}
           source={listenSource}
           sources={sources}
           onSource={setListenSource}

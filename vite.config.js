@@ -20,6 +20,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
       includeAssets: ['favicon.svg', 'apple-touch-icon-180.png'],
+      // Manifest icons are precached through globPatterns below (minus the
+      // 1024s), not all of them by the plugin.
+      includeManifestIcons: false,
       manifest: {
         id: base,
         name: 'New Release Atlas',
@@ -37,13 +40,18 @@ export default defineConfig({
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: 'pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'pwa-1024.png', sizes: '1024x1024', type: 'image/png', purpose: 'any' },
           { src: 'pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'pwa-maskable-1024.png', sizes: '1024x1024', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {
         // Precarica l'app shell e i dati: graph.json incluso così la mappa
         // funziona anche offline dopo la prima visita.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,json,webmanifest,woff2}'],
+        // The 1024px icons are only fetched when the app is installed: not
+        // worth precaching for every visitor.
+        globIgnores: ['**/pwa-*1024.png'],
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,

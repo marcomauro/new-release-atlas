@@ -11,6 +11,7 @@ import {
   ROUTE_PLAYLIST_NAME, ROUTE_PLAYLIST_DESCRIPTION, ROUTE_PLAYLIST_SCOPE,
   hasScope, chunk, findRoutePlaylist,
 } from "./routePlaylist.js";
+import { classifyAccount, parseErrorBody } from "./spotifyAccount.js";
 
 const CLIENT_ID = "90be0fb998cf44b3b3b6560cfd52c5d5";
 // playlist-*: the route plays from a private playlist the app keeps up to
@@ -27,6 +28,8 @@ const LS_VERIFIER = "sp_pkce_verifier";
 const LS_STATE = "sp_oauth_state";
 const LS_PENDING = "sp_pending_play"; // percorso da riprendere dopo il redirect
 const LS_ROUTE_PLAYLIST = "sp_route_playlist"; // id della playlist del percorso
+
+let _account = null; // cached spotifyAccount() promise, reset by logoutSpotify
 
 // ---- util PKCE ----
 function randomString(bytes) {
@@ -78,7 +81,10 @@ export function takePendingPlay() {
 }
 
 // ---- login ----
-export async function loginSpotify() {
+// chooseAccount: ask Spotify to show its consent page again even when the
+// browser already has a Spotify session — that page has "Not you?", so a
+// second person can sign in with their own account ("Switch account").
+export async function loginSpotify({ chooseAccount = false } = {}) {
   const verifier = randomString(48); // 96 hex chars (range valido 43-128)
   const state = randomString(8);
   localStorage.setItem(LS_VERIFIER, verifier);
@@ -92,6 +98,7 @@ export async function loginSpotify() {
     scope: SCOPES,
     state,
   });
+  if (chooseAccount) params.set("show_dialog", "true");
   window.location.href = `${AUTH_URL}?${params.toString()}`;
 }
 
@@ -146,6 +153,17 @@ export async function completeSpotifyAuthIfNeeded() {
     clean();
     return false;
   }
+}
+
+// Forget this browser's Spotify login: tokens, the remembered route playlist
+// (it belongs to that account) and the cached account check. The Spotify
+// session in the browser itself is untouched — that is what "Switch account"
+// (show_dialog) is for.
+export function logoutSpotify() {
+  for (const k of [LS_TOKENS, LS_VERIFIER, LS_STATE, LS_ROUTE_PLAYLIST]) {
+    try { localStorage.removeItem(k); } catch (e) { /* noop */ }
+  }
+  _account = null;
 }
 
 async function getValidToken() {
@@ -217,19 +235,35 @@ async function apiCall(path, method = "GET", body, { timeoutMs = REQUEST_TIMEOUT
     }
     trace(r.status);
     if (r.status === 204) return null;
-    let data = null;
-    try { data = await r.json(); } catch (e) { /* no body */ }
+    let text = "";
+    try { text = await r.text(); } catch (e) { /* no body */ }
     if (!r.ok) {
-      const err = { status: r.status, reason: data && data.error && data.error.reason, message: data && data.error && data.error.message };
+      // parseErrorBody: the Development Mode refusal ("user may not be
+      // registered") comes as plain text, not JSON.
+      const err = { status: r.status, ...parseErrorBody(text) };
       // 429 carries the wait the backend asks for (seconds); cap it.
       if (r.status === 429) err.retryAfterMs = Math.min(5000, (Number(r.headers.get("Retry-After")) || 1) * 1000);
       throw err;
     }
-    return data;
+    try { return text ? JSON.parse(text) : null; } catch (e) { return null; }
   }, { retries: budget, delayMs: (e) => e.retryAfterMs || 1200 });
 }
 
 // ---- reads (bypass the command queue) ----
+
+// Who is signed in, and may this account use Connect? (see spotifyAccount.js)
+// Asked once per login: { kind: "premium" | "free" | "unknown", id, name } or
+// { kind: "unregistered" } when the account is not on the app's allowlist.
+// Resolves null when Spotify could not tell (network): asked again next time.
+export function spotifyAccount() {
+  if (!_account) {
+    _account = apiCall("/me").then(
+      (me) => classifyAccount(me, null),
+      (e) => classifyAccount(null, e),
+    ).then((acc) => { if (!acc) _account = null; return acc; });
+  }
+  return _account;
+}
 
 export async function spotifyDevices() {
   const d = await apiCall("/me/player/devices");
