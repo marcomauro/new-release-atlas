@@ -196,12 +196,24 @@ The **Spotify** source works in two modes:
   change lacks the playlist scope; the player then asks to **Reconnect** once.
   Request-by-request trace in the browser console:
   `localStorage.nra_debug = "1"`, then reload.
+  **Several people, one app:** each person signs in with their own Spotify
+  account on their own browser (tokens and the route playlist are per account).
+  The 🔊 panel shows who is signed in, with **Switch account** (forgets this
+  browser's login and reopens Spotify's account page with `show_dialog`, which
+  offers “Not you?”) and **Sign out** (back to previews).
+  **Allowlist:** the Spotify app is in Development Mode, so Connect only works
+  for the accounts added in the dashboard's *User Management* (max 5) — Premium
+  alone is not enough. Any other account logs in but every API call answers
+  403; the player detects it (`GET /me` → 403, [`src/spotifyAccount.js`](src/spotifyAccount.js))
+  and says so, offering **Switch account** or **Previews** instead of failing
+  silently.
 - **Embed mode** (not logged in): the official Spotify embed plays a **~30s
   preview** and auto-advances along the route, with an opt-in
   **“Listen full · Spotify Premium”** button to switch to Connect mode.
 
 > Connect mode needs the deployment's **redirect URI** to be registered in the
-> Spotify app dashboard. The redirect is computed as
+> Spotify app dashboard, and each listener's Spotify **email** in its
+> *User Management* list. The redirect is computed as
 > `window.location.origin + import.meta.env.BASE_URL` (so it follows `base`).
 > The client id lives in [`src/spotifyConnect.js`](src/spotifyConnect.js).
 
@@ -235,8 +247,13 @@ configured in [`vite.config.js`](vite.config.js)):
 - A **service worker** (Workbox, `registerType: 'autoUpdate'`) that precaches the
   app shell **and `graph.json`** → the map is available offline. It updates itself
   on every new deploy. Google Fonts are cached at runtime (cache-first).
-- **Icons** in `public/`: `pwa-192.png`, `pwa-512.png`, `pwa-maskable-512.png`,
-  `apple-touch-icon-180.png` and `favicon.svg`.
+- **Icons** in `public/`: `pwa-192.png`, `pwa-512.png`, `pwa-1024.png`,
+  `pwa-maskable-512.png`, `pwa-maskable-1024.png`, `apple-touch-icon-180.png`
+  and `favicon.svg`. The PNGs are rendered from the vector masters
+  [`assets/icon.svg`](assets/icon.svg) and [`assets/icon-maskable.svg`](assets/icon-maskable.svg)
+  with `swift scripts/render_icons.swift` (macOS), opaque (no alpha — macOS
+  puts a non-opaque icon on a grey plate in the Dock). The 1024s serve Retina
+  docks and launchers and are not precached.
 
 > Installing requires **HTTPS** (or `localhost`). In `npm run dev` the service
 > worker is disabled by default.
