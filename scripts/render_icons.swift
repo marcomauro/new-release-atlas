@@ -18,7 +18,16 @@ let jobs: [(String, String, Int)] = [
   ("icon-maskable.svg", "pwa-maskable-512.png", 512),
   ("icon-maskable.svg", "pwa-maskable-1024.png", 1024),
 ]
-let bg = CGColor(red: 0x2b / 255.0, green: 0x27 / 255.0, blue: 0x24 / 255.0, alpha: 1)
+// Background = the fill of the full-size <rect> in assets/icon.svg, so the
+// colour lives in one place (the PNG is pre-filled with it: no alpha edge).
+func svgBackground(_ url: URL) -> CGColor {
+  let svg = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
+  guard let r = svg.range(of: ##"<rect width="512" height="512" fill="#([0-9a-fA-F]{6})""##, options: .regularExpression),
+        let h = svg[r].range(of: #"[0-9a-fA-F]{6}"#, options: .regularExpression),
+        let v = UInt32(svg[r][h], radix: 16) else { fatalError("no background <rect> in \(url.path)") }
+  return CGColor(red: CGFloat((v >> 16) & 0xff) / 255, green: CGFloat((v >> 8) & 0xff) / 255, blue: CGFloat(v & 0xff) / 255, alpha: 1)
+}
+let bg = svgBackground(root.appendingPathComponent("assets/icon.svg"))
 
 for (src, dst, px) in jobs {
   let srcURL = root.appendingPathComponent("assets/\(src)")
