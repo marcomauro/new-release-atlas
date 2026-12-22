@@ -2,7 +2,9 @@ import React, { useEffect, useRef, useState, useMemo, useCallback } from "react"
 import {
   spotifyStartOn, spotifyPause, spotifyResume, spotifyDevices, spotifyState, spotifyTransfer,
   spotifyNext, spotifyPrevious, spotifySeek, spotifyShuffle, spotifyRepeat, connectBusy,
+  spotifyAccount,
 } from "./spotifyConnect.js";
+import { isUnregisteredError } from "./spotifyAccount.js";
 import { INK, PAPER, MUTED } from "./theme.js";
 import {
   Shell, Marquee, ProgressRow, TransportRow, SourceSwitch, navBtn, tglBtn,
@@ -43,8 +45,8 @@ export function preloadSpotifyApi() {
    - SPOTIFY · EMBED (non loggato): l'embed ufficiale, anteprima ~30s, con
      pulsante opt-in "Ascolta intero" per attivare il Connect. */
 export default function PlayerBar({
-  tracks, index, setIndex, onClose, bottomGap = 0, connected, onLogin, isMobile, onOpenTrack, onHeight,
-  source = "spotify", sources = ["spotify"], onSource,
+  tracks, index, setIndex, onClose, bottomGap = 0, connected, onLogin, onSwitchAccount, onLogout,
+  isMobile, onOpenTrack, onHeight, source = "spotify", sources = ["spotify"], onSource,
 }) {
   const sw = { sources, onSource };
   if (source === "youtube") {
@@ -59,7 +61,8 @@ export default function PlayerBar({
     return (
       <ConnectPlayer
         tracks={tracks} index={index} setIndex={setIndex} onClose={onClose} bottomGap={bottomGap}
-        isMobile={isMobile} onOpenTrack={onOpenTrack} onHeight={onHeight} onLogin={onLogin} {...sw}
+        isMobile={isMobile} onOpenTrack={onOpenTrack} onHeight={onHeight} onLogin={onLogin}
+        onSwitchAccount={onSwitchAccount} onLogout={onLogout} {...sw}
       />
     );
   }
@@ -73,7 +76,10 @@ export default function PlayerBar({
 // ---------------------------------------------------------------------------
 //  CONNECT: full track sul device dell'utente (Premium)
 // ---------------------------------------------------------------------------
-function ConnectPlayer({ tracks, index, setIndex, onClose, bottomGap, isMobile, onOpenTrack, onHeight, onLogin, sources, onSource }) {
+function ConnectPlayer({
+  tracks, index, setIndex, onClose, bottomGap, isMobile, onOpenTrack, onHeight, onLogin, onSwitchAccount, onLogout,
+  sources, onSource,
+}) {
   const uris = useMemo(() => tracks.map((t) => `spotify:track:${t.id}`), [tracks]);
   const [paused, setPaused] = useState(false);
   const [liveIdx, setLiveIdx] = useState(index);
@@ -82,8 +88,11 @@ function ConnectPlayer({ tracks, index, setIndex, onClose, bottomGap, isMobile, 
   const [deviceId, setDeviceId] = useState(null);
   const [devicesOpen, setDevicesOpen] = useState(false); // device row hidden until asked
   // reconnect CTA: "expired" = token died mid-session; "scope" = token from
-  // before the route playlist, it cannot write it
+  // before the route playlist, it cannot write it; "unregistered" = account
+  // not on the Spotify app's allowlist (Development Mode, see spotifyAccount.js)
   const [authErr, setAuthErr] = useState(null);
+  const [account, setAccount] = useState(null); // { kind, id, name } from /me
+  const unregisteredRef = useRef(false);  // stop polling an account Spotify refuses
   const [cover, setCover] = useState(null);
   const [shuffle, setShuffle] = useState(false);
   const [repeat, setRepeat] = useState("off"); // off | all | one
@@ -127,6 +136,12 @@ function ConnectPlayer({ tracks, index, setIndex, onClose, bottomGap, isMobile, 
     setMsg("");
     let dev = null;
     try {
+      // An account outside the allowlist logs in fine but every call 403s:
+      // say so plainly instead of "requires Premium" or a silent player.
+      const acc = await spotifyAccount();
+      if (gen !== startGenRef.current) return;
+      if (acc) setAccount(acc);
+      if (acc && acc.kind === "unregistered") { unregisteredRef.current = true; setAuthErr("unregistered"); return; }
       dev = await resolveDevice();
       if (gen !== startGenRef.current) return;
       if (!dev) {
@@ -140,6 +155,7 @@ function ConnectPlayer({ tracks, index, setIndex, onClose, bottomGap, isMobile, 
     } catch (e) {
       if (gen !== startGenRef.current) return;
       if (e.reason === "PLAYLIST_SCOPE") { setAuthErr("scope"); return; }
+      if (isUnregisteredError(e)) { unregisteredRef.current = true; setAuthErr("unregistered"); return; }
       setMsg(describeError(e, dev, "start"));
       if (e.status === 404 || e.reason === "NO_ACTIVE_DEVICE") { refreshDevices(); setDevicesOpen(true); }
     }
@@ -165,7 +181,7 @@ function ConnectPlayer({ tracks, index, setIndex, onClose, bottomGap, isMobile, 
       // Skip the read while a command is in flight: the answer would describe
       // the state the device is leaving, and stacking requests on a client
       // that is switching context is what makes the desktop app freeze.
-      if (connectBusy()) return;
+      if (connectBusy() || unregisteredRef.current) return;
       try {
         const c = await spotifyState();
         if (stop || !c) return;
@@ -190,6 +206,9 @@ function ConnectPlayer({ tracks, index, setIndex, onClose, bottomGap, isMobile, 
         // silence: after 2 consecutive 401s surface the reconnect CTA.
         if (e && e.status === 401) {
           if (++auth401Ref.current >= 2) setAuthErr("expired");
+        } else if (isUnregisteredError(e)) {
+          unregisteredRef.current = true;
+          setAuthErr("unregistered");
         }
       }
     };
@@ -218,7 +237,10 @@ function ConnectPlayer({ tracks, index, setIndex, onClose, bottomGap, isMobile, 
   // waits its turn instead of colliding with it.
   const deviceById = (id) => devices.find((d) => d.id === id) || null;
   const cmd = (fn, dev = deviceById(deviceId)) =>
-    fn().then(() => setMsg("")).catch((e) => setMsg(describeError(e, dev, "command")));
+    fn().then(() => setMsg("")).catch((e) => {
+      if (isUnregisteredError(e)) { unregisteredRef.current = true; setAuthErr("unregistered"); return; }
+      setMsg(describeError(e, dev, "command"));
+    });
 
   const toggle = () => cmd(async () => {
     if (paused) { await spotifyResume(); setPaused(false); }
@@ -251,6 +273,12 @@ function ConnectPlayer({ tracks, index, setIndex, onClose, bottomGap, isMobile, 
   const closePlayer = () => {
     spotifyPause().catch(() => {});
     onClose();
+  };
+  // Leaving this account (switch / sign out) silences its device first — best
+  // effort and short: an account Spotify refuses cannot pause anything.
+  const leaveAccount = (then) => {
+    const pause = unregisteredRef.current ? Promise.resolve() : spotifyPause().catch(() => {});
+    Promise.race([pause, new Promise((r) => setTimeout(r, 1500))]).then(then);
   };
   // Switching to another source silences the Spotify device first, like ✕.
   const switchSource = onSource && ((s) => {
@@ -337,8 +365,44 @@ function ConnectPlayer({ tracks, index, setIndex, onClose, bottomGap, isMobile, 
           <button onClick={refreshDevices} title="Refresh devices" aria-label="Refresh devices" style={navBtn}>⟳</button>
         </div>
       )}
+      {/* who is signed in, and a way out: several people may use Atlas from
+          the same browser, each with their own Spotify account */}
+      {devicesOpen && (
+        <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "0 12px 10px", fontSize: 11, color: MUTED }}>
+          <span style={{ flex: 1, minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            {account && account.name ? <>Spotify: <span style={{ color: INK }}>{account.name}</span></> : "Spotify account"}
+          </span>
+          {onSwitchAccount && (
+            <button onClick={() => leaveAccount(onSwitchAccount)} title="Sign in with another Spotify account" style={{ ...navBtn, fontSize: 11 }}>
+              Switch account
+            </button>
+          )}
+          {onLogout && (
+            <button onClick={() => leaveAccount(onLogout)} title="Sign out of Spotify (back to previews)" style={{ ...navBtn, fontSize: 11 }}>
+              Sign out
+            </button>
+          )}
+        </div>
+      )}
 
-      {authErr ? (
+      {authErr === "unregistered" ? (
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, padding: "0 12px 10px", fontSize: 11, color: "#9a5b3a" }}>
+          <span style={{ flex: "1 1 220px" }}>
+            This Spotify account isn't enabled for full playback in Atlas — only a few invited accounts are.
+            Ask the owner to add it, or listen to the previews.
+          </span>
+          {onSwitchAccount && (
+            <button onClick={() => leaveAccount(onSwitchAccount)} title="Sign in with another Spotify account" style={{ ...navBtn, fontSize: 11 }}>
+              Switch account
+            </button>
+          )}
+          {onLogout && (
+            <button onClick={() => leaveAccount(onLogout)} title="Sign out and play 30s previews" style={{ ...navBtn, fontSize: 11, color: PAPER, background: GREEN, borderColor: GREEN }}>
+              Previews
+            </button>
+          )}
+        </div>
+      ) : authErr ? (
         <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "0 12px 10px", fontSize: 11, color: "#9a5b3a" }}>
           <span style={{ flex: 1 }}>
             {authErr === "scope"
