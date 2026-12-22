@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Maskable variant: same artwork scaled to 80% so it stays inside the 80% safe circle -->
+  <rect width="512" height="512" fill="#2b2724"/>
+  <g transform="translate(256 256) scale(0.8) translate(-256 -256)">
+    <g stroke="#f4f1ea" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round">
+      <line x1="319.8" y1="120.2" x2="347.8" y2="168.1"/>
+      <line x1="319.8" y1="120.2" x2="256" y2="159.9"/>
+      <line x1="200.2" y1="128.2" x2="256" y2="159.9"/>
+      <line x1="200.2" y1="128.2" x2="164.1" y2="180.1"/>
+      <line x1="347.8" y1="168.1" x2="403.7" y2="232.2"/>
+      <line x1="347.8" y1="168.1" x2="256" y2="256"/>
+      <line x1="256" y1="159.9" x2="256" y2="256"/>
+      <line x1="164.1" y1="180.1" x2="108.3" y2="216"/>
+      <line x1="164.1" y1="180.1" x2="256" y2="256"/>
+      <line x1="108.3" y1="216" x2="128.2" y2="295.8"/>
+      <line x1="403.7" y1="232.2" x2="375.8" y2="311.8"/>
+      <line x1="256" y1="256" x2="128.2" y2="295.8"/>
+      <line x1="256" y1="256" x2="375.8" y2="311.8"/>
+      <line x1="256" y1="256" x2="212" y2="359.9"/>
+      <line x1="256" y1="256" x2="307.9" y2="371.7"/>
+      <line x1="212" y1="359.9" x2="307.9" y2="371.7"/>
+    </g>
+    <g stroke="#f4f1ea" stroke-width="3.5">
+      <circle cx="319.8" cy="120.2" r="14.8" fill="#9e6b52"/>
+      <circle cx="200.2" cy="128.2" r="14.2" fill="#4f9e9e"/>
+      <circle cx="347.8" cy="168.1" r="20.2" fill="#d39a3e"/>
+      <circle cx="256" cy="159.9" r="11.2" fill="#b8b0a4"/>
+      <circle cx="164.1" cy="180.1" r="18.2" fill="#3a7d8c"/>
+      <circle cx="108.3" cy="216" r="13.2" fill="#7d8c4f"/>
+      <circle cx="403.7" cy="232.2" r="14.1" fill="#7a8aa0"/>
+      <circle cx="256" cy="256" r="32.2" fill="#c75b4a"/>
+      <circle cx="128.2" cy="295.8" r="16.2" fill="#8a6d9e"/>
+      <circle cx="375.8" cy="311.8" r="18.2" fill="#6b8e5a"/>
+      <circle cx="212" cy="359.9" r="17.2" fill="#b5697e"/>
+      <circle cx="307.9" cy="371.7" r="15.6" fill="#bf8b4a"/>
+    </g>
+  </g>
+</svg>
