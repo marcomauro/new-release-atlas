@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <!-- New Release Atlas app icon — master artwork; PNGs in public/ are rendered from it by scripts/render_icons.swift -->
-  <rect width="512" height="512" fill="#2b2724"/>
+  <rect width="512" height="512" fill="#413b37"/>
   <g stroke="#f4f1ea" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round">
     <line x1="319.8" y1="120.2" x2="347.8" y2="168.1"/>
     <line x1="319.8" y1="120.2" x2="256" y2="159.9"/>
